@@ -167,44 +167,45 @@
   --accent-ink: #1d1d1f;     /* Steep sienna brown - 11.6:1 */
   --accent-deep: #1d1d1f;    /* sienna on peach - 9.3:1 */
 
-  /* ---- Cases: four surfaces the references actually contain ----
-     base = dots, bars, chart strokes; soft = the case's surface;
-     ink = text on that surface; action/action-text = a primary button
-     placed on that surface (Darren's surface is dark, so his inverts). */
-  --domain-psychosis: #ffc933;        /* sienna */
-  --domain-psychosis-soft: #ffc933;   /* blush peach */
-  --domain-psychosis-ink: #1d1d1f;    /* sienna - 9.3:1 */
+  /* ---- Patients: Dennis blue, Darren yellow, Alex orange, Jordan mint ----
+     Inside a case only that patient's colour appears; all four are seen
+     together only on shared pages (start page, dashboard, library).
+     soft = the patient's colour as a surface; ink = text on it;
+     action = a button placed on it. */
+  --domain-psychosis: #2b68e0;
+  --domain-psychosis-soft: #2b68e0;
+  --domain-psychosis-ink: #ffffff;
   --domain-psychosis-action: #1d1d1f;
   /* line = the case's stroke colour: progress bars, chart lines, dots.
      Always the darker member of the pair, so it reads on paper. */
-  --domain-psychosis-line: #1d1d1f;
+  --domain-psychosis-line: #2459cf;
   --domain-mood-line: #1d1d1f;
-  --domain-anxiety-line: #1d1d1f;
-  --domain-substance-line: #1d1d1f;
+  --domain-anxiety-line: #a84a0b;
+  --domain-substance-line: #1f6b5c;
   /* tint = a light surface that always takes the line colour as text:
      semantic badges and marks on a case page. Darren's own surface is
      graphite, so his tint is Ventriloc mist. */
-  --domain-psychosis-tint: #fff3cc;
+  --domain-psychosis-tint: #dfe9fd;
   --domain-mood-tint: #fff3cc;
-  --domain-anxiety-tint: #fff3cc;
-  --domain-substance-tint: #fff3cc;
+  --domain-anxiety-tint: #fde6d3;
+  --domain-substance-tint: #dcf1ec;
   --domain-psychosis-action-text: #ffffff;
 
-  --domain-mood: #ffc933;             /* graphite */
-  --domain-mood-soft: #ffc933;        /* graphite surface */
-  --domain-mood-ink: #1d1d1f;         /* paper - 16.3:1 */
+  --domain-mood: #ffc933;
+  --domain-mood-soft: #ffc933;
+  --domain-mood-ink: #1d1d1f;
   --domain-mood-action: #1d1d1f;
   --domain-mood-action-text: #ffffff;
 
-  --domain-anxiety: #ffc933;          /* slate gray */
-  --domain-anxiety-soft: #ffc933;     /* Ventriloc mist */
-  --domain-anxiety-ink: #1d1d1f;      /* steel - 7.0:1 */
+  --domain-anxiety: #f58a3c;
+  --domain-anxiety-soft: #f58a3c;
+  --domain-anxiety-ink: #1d1d1f;
   --domain-anxiety-action: #1d1d1f;
   --domain-anxiety-action-text: #ffffff;
 
-  --domain-substance: #ffc933;        /* brass */
-  --domain-substance-soft: #ffc933;   /* ivory */
-  --domain-substance-ink: #1d1d1f;    /* brass on ivory - 4.3:1 */
+  --domain-substance: #8fd0c0;
+  --domain-substance-soft: #8fd0c0;
+  --domain-substance-ink: #1d1d1f;
   --domain-substance-action: #1d1d1f;
   --domain-substance-action-text: #ffffff;
 
@@ -330,31 +331,31 @@ html[data-theme="dark"] {
   --accent-ink: #ffe28a;
   --accent-deep: #ffe28a;
 
-  --domain-psychosis: #ffc933;
-  --domain-psychosis-soft: #ffc933;
-  --domain-psychosis-ink: #1d1d1f;
+  --domain-psychosis: #2b68e0;
+  --domain-psychosis-soft: #2b68e0;
+  --domain-psychosis-ink: #ffffff;
   --domain-psychosis-action: #1d1d1f;
-  --domain-psychosis-line: #ffd35c;
+  --domain-psychosis-line: #9dbcff;
   --domain-mood-line: #ffd35c;
-  --domain-anxiety-line: #ffd35c;
-  --domain-substance-line: #ffd35c;
-  --domain-psychosis-tint: #3a3115;
+  --domain-anxiety-line: #ffb685;
+  --domain-substance-line: #a3dfd1;
+  --domain-psychosis-tint: #1c2b4f;
   --domain-mood-tint: #3a3115;
-  --domain-anxiety-tint: #3a3115;
-  --domain-substance-tint: #3a3115;
+  --domain-anxiety-tint: #472c19;
+  --domain-substance-tint: #1d3b35;
   --domain-psychosis-action-text: #ffffff;
   --domain-mood: #ffc933;
   --domain-mood-soft: #ffc933;
   --domain-mood-ink: #1d1d1f;
   --domain-mood-action: #1d1d1f;
   --domain-mood-action-text: #ffffff;
-  --domain-anxiety: #ffc933;
-  --domain-anxiety-soft: #ffc933;
+  --domain-anxiety: #f58a3c;
+  --domain-anxiety-soft: #f58a3c;
   --domain-anxiety-ink: #1d1d1f;
   --domain-anxiety-action: #1d1d1f;
   --domain-anxiety-action-text: #ffffff;
-  --domain-substance: #ffc933;
-  --domain-substance-soft: #ffc933;
+  --domain-substance: #8fd0c0;
+  --domain-substance-soft: #8fd0c0;
   --domain-substance-ink: #1d1d1f;
   --domain-substance-action: #1d1d1f;
   --domain-substance-action-text: #ffffff;
@@ -401,31 +402,31 @@ html[data-theme="dark"] {
     --accent-ink: #ffe28a;
     --accent-deep: #ffe28a;
 
-    --domain-psychosis: #ffc933;
-    --domain-psychosis-soft: #ffc933;
-    --domain-psychosis-ink: #1d1d1f;
+    --domain-psychosis: #2b68e0;
+    --domain-psychosis-soft: #2b68e0;
+    --domain-psychosis-ink: #ffffff;
     --domain-psychosis-action: #1d1d1f;
-    --domain-psychosis-line: #ffd35c;
+    --domain-psychosis-line: #9dbcff;
     --domain-mood-line: #ffd35c;
-    --domain-anxiety-line: #ffd35c;
-    --domain-substance-line: #ffd35c;
-    --domain-psychosis-tint: #3a3115;
+    --domain-anxiety-line: #ffb685;
+    --domain-substance-line: #a3dfd1;
+    --domain-psychosis-tint: #1c2b4f;
     --domain-mood-tint: #3a3115;
-    --domain-anxiety-tint: #3a3115;
-    --domain-substance-tint: #3a3115;
+    --domain-anxiety-tint: #472c19;
+    --domain-substance-tint: #1d3b35;
     --domain-psychosis-action-text: #ffffff;
     --domain-mood: #ffc933;
     --domain-mood-soft: #ffc933;
     --domain-mood-ink: #1d1d1f;
     --domain-mood-action: #1d1d1f;
     --domain-mood-action-text: #ffffff;
-    --domain-anxiety: #ffc933;
-    --domain-anxiety-soft: #ffc933;
+    --domain-anxiety: #f58a3c;
+    --domain-anxiety-soft: #f58a3c;
     --domain-anxiety-ink: #1d1d1f;
     --domain-anxiety-action: #1d1d1f;
     --domain-anxiety-action-text: #ffffff;
-    --domain-substance: #ffc933;
-    --domain-substance-soft: #ffc933;
+    --domain-substance: #8fd0c0;
+    --domain-substance-soft: #8fd0c0;
     --domain-substance-ink: #1d1d1f;
     --domain-substance-action: #1d1d1f;
     --domain-substance-action-text: #ffffff;

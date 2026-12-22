@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-studio-page="read" data-tone="sun">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
@@ -22,68 +22,42 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/components.css">
 <link rel="stylesheet" href="/shell.css">
-<style>
-  /* Prose-heavy page: narrow the column so running text fills its box
-     instead of stopping short inside a wide one. */
-  :root { --shell-content-max: 940px; }
-
-  .adopt-form { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 22px; }
-  .adopt-field label { display: block; font-size: var(--text-xs); font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
-  .adopt-field .hint { font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: 8px; line-height: 1.5; }
-  /* Troubleshooting for whoever is wiring the credentials up - it used to
-     sit on the CDDR guide, which students read and instructors do not. */
-  .adopt-note { margin-top: 14px; padding: 10px 14px; background: var(--bg-surface-alt); border-radius: var(--radius-md); font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.7; }
-  .adopt-note code { font-size: .92em; }
-  .adopt-field input { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px;
-    font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-primary); background: var(--bg-surface); box-sizing: border-box; }
-  .adopt-field input:focus { outline: none; border-color: var(--accent); }
-  .adopt-status { display: flex; align-items: center; gap: 8px; font-size: var(--text-xs); font-weight: 600; padding: 4px 0; }
-  .adopt-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); flex-shrink: 0; }
-  .adopt-status.on .dot { background: var(--accent); }
-  .adopt-status.on { color: var(--accent-ink); }
-  .adopt-status.off { color: var(--text-secondary); }
-  .adopt-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
-  .adopt-section { border-top: 1px solid var(--border); padding-top: 24px; margin-top: 24px; }
-  .adopt-section:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
-  .adopt-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0 24px; }
-  @media (max-width: 640px) { .adopt-compare { grid-template-columns: 1fr; } }
-  .adopt-compare-card { border: 1px solid var(--border); border-radius: 14px; padding: 20px; background: var(--bg-surface); display: flex; flex-direction: column; }
-  .adopt-compare-label { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 8px; }
-  .adopt-compare-card h3 { font-size: var(--text-sm); margin-bottom: 10px; }
-  .adopt-compare-card ul { margin: 0 0 16px; padding-left: 18px; font-size: var(--text-xs); color: var(--text-secondary); display: flex; flex-direction: column; gap: 6px; }
-  .adopt-compare-card .btn { margin-top: auto; text-align: center; }
-  .provider-toggle { display: flex; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
-  .provider-btn { padding: 8px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-surface);
-    color: var(--text-secondary); font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 600; cursor: pointer; transition: all .15s; }
-  .provider-btn:hover { border-color: var(--accent); color: var(--text-primary); }
-  .provider-btn.active { background: var(--ink); border-color: transparent; color: var(--ink-text); }
-  .adopt-select { width: 100%; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px;
-    font-family: var(--font-sans); font-size: var(--text-sm); color: var(--text-primary); background: var(--bg-surface); box-sizing: border-box; cursor: pointer; }
-  .adopt-select:focus { outline: none; border-color: var(--accent); }
-</style>
 <link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/studio-pages.css">
+<style>
+  .ad-tile:hover { translate: none; } .ad-label { font-size: 17px; font-weight: 500; } .rd-body .ad-tile ul { margin: 14px 0 22px; padding-left: 20px; } .rd-body .ad-tile li { color: inherit; font-size: 17.5px; line-height: 1.45; } .ad-tile li + li { margin-top: 6px; } .ad-tile .btn { margin-top: auto; align-self: flex-start; border-color: currentColor; background: transparent; color: inherit; } .ad-tile .btn:hover { background: rgba(255,255,255,.22); }
+  .rd-body .ad-cont { margin: 34px 0 20px; font-size: 18px; scroll-margin-top: 24px; } .adopt-form { margin-top: 20px; }
+  .adopt-status { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600; } .adopt-status .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--mist-strong); box-shadow: inset 0 0 0 3px var(--text-tertiary); } .adopt-status.on .dot { background: var(--domain-substance); box-shadow: none; }
+  .adopt-note { background: var(--paper); font-size: 16.5px; } .adopt-note code { overflow-wrap: anywhere; }
+</style>
 </head>
 <body>
 
 <div id="shell-content">
-  <div style="margin-bottom:var(--sp-5);">
-    <span class="text-eyebrow">For instructors</span>
-    <h2 class="text-page-title" style="font-size:var(--text-lg);margin-top:4px;">Adopt this platform</h2>
-  </div>
-  <div class="card"><div class="card-body">
-    <p>
+
+  <header class="rd-cover">
+    <div class="rd-cover-copy">
+      <p class="rd-cover-sub" style="margin:0 0 8px">For instructors</p>
+      <h1>Adopt with your own keys</h1>
+      <p class="rd-cover-full">Adopt this platform</p>
+    </div>
+    <div class="rd-cover-art"><div class="rd-four" aria-hidden="true"><span data-portrait="schizophrenia" data-size="120" data-decorative></span><span data-portrait="depression" data-size="120" data-decorative></span><span data-portrait="anxiety" data-size="120" data-decorative></span><span data-portrait="addiction" data-size="120" data-decorative></span></div></div>
+  </header>
+
+  <article class="rd-body ad" style="max-width:1000px;margin-top:36px">
+      <p class="rd-lead">
       ClinCog is free to try, right here on this domain – but every conversation
       you have on this page draws from the author's own API budget, which is why
       it's kept deliberately modest for casual use.
-    </p>
-    <p>
+      </p>
+      <p>
       There are two different ways to adopt ClinCog for a real class, depending
       on how much control you want.
-    </p>
+      </p>
 
-    <div class="adopt-compare">
-      <div class="adopt-compare-card">
-        <span class="adopt-compare-label">Option A · Quick</span>
+    <div class="rd-tiles">
+      <div class="rd-tile ad-tile" data-tone="sun">
+        <span class="ad-label">Option A · Quick</span>
         <h3>Bring your own key, right here</h3>
         <ul>
           <li>Two minutes, no account beyond an Anthropic API key</li>
@@ -92,8 +66,8 @@
         </ul>
         <a class="btn btn-secondary" href="#adopt-form-section">Use this option ↓</a>
       </div>
-      <div class="adopt-compare-card">
-        <span class="adopt-compare-label">Option B · Full independence</span>
+      <div class="rd-tile ad-tile" data-tone="ink">
+        <span class="ad-label">Option B · Full independence</span>
         <h3>Deploy your own copy</h3>
         <ul>
           <li>~30-45 minutes, no coding experience needed</li>
@@ -104,33 +78,33 @@
       </div>
     </div>
 
-    <p style="font-size: var(--text-xs); color: var(--text-secondary);" id="adopt-form-section">
+    <p class="ad-cont" id="adopt-form-section">
       Continuing below sets up <strong>Option A</strong>. Your keys are stored
       only in this browser's local storage. They're sent to ClinCog's server
       with each request – used for that single call, then discarded – never
       logged, never saved anywhere server-side.
     </p>
 
-    <div class="adopt-section">
+    <div class="rd-panel adopt-section">
       <div class="adopt-status" id="status-llm">
         <span class="dot"></span><span id="status-llm-text">Checking…</span>
       </div>
       <div class="adopt-form">
-        <div class="adopt-field">
+        <div class="rd-field adopt-field">
           <label>Which model provider?</label>
           <div class="hint">Pick whichever you already have (or want) an API key for – the conversation with each simulated patient runs on this.</div>
-          <div class="provider-toggle" id="provider-toggle">
+          <div class="rd-choice provider-toggle" id="provider-toggle">
             <button type="button" class="provider-btn active" data-provider="anthropic">Anthropic</button>
             <button type="button" class="provider-btn" data-provider="gemini">Google Gemini</button>
             <button type="button" class="provider-btn" data-provider="openai">OpenAI</button>
           </div>
         </div>
-        <div class="adopt-field">
+        <div class="rd-field adopt-field">
           <label>Which model?</label>
           <div class="hint" id="model-hint">Faster/cheaper models work well for this – the patient's replies are short by design.</div>
           <select id="model-select" class="adopt-select"></select>
         </div>
-        <div class="adopt-field">
+        <div class="rd-field adopt-field">
           <label for="llm-key" id="llm-key-label">Anthropic API key</label>
           <div class="hint" id="llm-key-hint">Get one at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>.</div>
           <input type="password" id="llm-key" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" />
@@ -138,36 +112,38 @@
       </div>
     </div>
 
-    <div class="adopt-section">
+    <div class="rd-panel adopt-section">
       <div class="adopt-status" id="status-icd">
         <span class="dot"></span><span id="status-icd-text">Checking…</span>
       </div>
       <div class="adopt-form">
-        <div class="adopt-field">
+        <div class="rd-field adopt-field">
           <label for="icd-client-id">WHO ICD-11 client ID</label>
           <div class="hint">Powers the diagnosis search widget after each conversation. Free to register at <a href="https://icd.who.int/icdapi" target="_blank" rel="noopener">icd.who.int/icdapi</a>. Optional – if left blank, the demo's shared ICD-11 access is used instead.</div>
           <input type="text" id="icd-client-id" placeholder="client_id" autocomplete="off" spellcheck="false" />
         </div>
-        <div class="adopt-field">
+        <div class="rd-field adopt-field">
           <label for="icd-client-secret">WHO ICD-11 client secret</label>
           <input type="password" id="icd-client-secret" placeholder="client_secret" autocomplete="off" spellcheck="false" />
         </div>
       </div>
-      <div class="adopt-note">If the ICD-11 search box on the <a href="/cddr-guide.html">CDDR criteria guide</a> stays empty after you type, the most likely cause is the token request to <code>/api/icd/token</code> failing &ndash; check that <code>ICD_CLIENT_ID</code> / <code>ICD_CLIENT_SECRET</code> (or the demo pair) are set as Worker secrets, and that you&rsquo;re not offline.</div>
+      <div class="rd-note adopt-note">If the ICD-11 search box on the <a href="/cddr-guide.html">CDDR criteria guide</a> stays empty after you type, the most likely cause is the token request to <code>/api/icd/token</code> failing &ndash; check that <code>ICD_CLIENT_ID</code> / <code>ICD_CLIENT_SECRET</code> (or the demo pair) are set as Worker secrets, and that you&rsquo;re not offline.</div>
     </div>
 
-    <div class="adopt-row">
+    <div class="rd-row adopt-row">
       <button class="btn btn-primary" id="save-btn">Save and adopt</button>
       <button class="btn btn-secondary" id="clear-btn">Clear my keys</button>
       <a class="btn btn-secondary" href="/dashboard.html">Back to dashboard</a>
     </div>
-    <div id="save-confirm" style="display:none; margin-top:14px; font-size:var(--text-xs); color: var(--accent-ink); font-weight:600;">✓ Saved to this browser.</div>
-  </div></div>
+    <div id="save-confirm" style="display:none; margin-top:16px; font-size:18px; font-weight:600;" role="status">✓ Saved to this browser.</div>
+  </article>
+
 </div>
 
 <script>window.CLINCOG_SHELL = { activeNav: "adopt", breadcrumb: [{ label: "Adopt with your own keys" }] };</script>
 <script src="/storage.js"></script>
 <script src="/icons.js"></script>
+<script src="/portraits.js"></script>
 <script src="/shell.js?v=3"></script>
 <script src="/a11y.js"></script>
 <script>
@@ -290,5 +266,6 @@
     paintStatus();
   });
 </script>
+<script src="/studio-pages.js"></script>
 </body>
 </html>

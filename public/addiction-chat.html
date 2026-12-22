@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-studio-page="talk">
+<html lang="en" data-studio-page="talk" data-case="addiction">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
@@ -31,7 +31,7 @@
 
 <div id="shell-content">
   <section class="st-room" id="st-room" aria-label="Interview with Jordan">
-    <div class="st-who" style="--c:var(--domain-substance-soft);--c-ink:var(--domain-substance-ink)">
+    <div class="st-who">
       <div class="st-who-text">
         <h1>Jordan, 25</h1>
         <p class="st-who-summary" id="case-summary">Jordan is a 25-year-old software engineer. He refers himself after a formal performance review in which his manager noted missed deadlines, late starts and a clear drop in the quality of his work over the past six months. He works from home most days. He is articulate and friendly but plays the problem down: “Everyone in my job drinks to unwind. I just need to dial it back a little.” He rates his motivation to change at five out of ten.</p>
@@ -56,8 +56,12 @@
         <div id="chat-status" role="status" class="text-secondary"></div>
       </div>
     </div>
+
+    <!-- The diagnosis step takes the conversation's place, beside the patient. -->
+    <div class="st-dx" id="st-next">
+      <div class="st-talk-top"><button type="button" class="btn btn-secondary" id="st-back"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Back to Jordan</button></div>
+    </div>
   </section>
-  <section class="st-next" id="st-next"></section>
 </div>
 
 <dialog class="st-dialog" id="case-dialog" aria-labelledby="case-dialog-h">

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-studio-page="read" data-tone="sun">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
@@ -25,98 +25,65 @@
 <script>
   if (!localStorage.getItem("clincog_name")) { location.replace("/"); }
 </script>
-<style>
-  /* Prose-heavy page: narrow the column so running text fills its box
-     instead of stopping short inside a wide one. */
-  :root { --shell-content-max: 1040px; }
-
-  .bk-card { margin-top: var(--sp-4); }
-  .bk-note { font-size: var(--text-base); color: var(--text-secondary); line-height: 1.65; margin: 0 0 var(--sp-5); max-width: var(--measure); }
-  .bk-actions { display: flex; gap: var(--sp-3); flex-wrap: wrap; align-items: center; }
-  .bk-small { font-size: var(--text-sm); color: var(--text-tertiary); line-height: 1.6; margin: var(--sp-4) 0 0; max-width: var(--measure); }
-
-  .bk-preview { margin-top: var(--sp-5); background: var(--bg-surface-alt); border-radius: var(--radius-md); padding: var(--sp-5); }
-  .bk-preview-title { font-size: var(--text-base); font-weight: 600; letter-spacing: -.008em; color: var(--text-primary); }
-  .bk-preview-meta { font-size: var(--text-sm); color: var(--text-tertiary); margin-top: 2px; }
-  .bk-list { list-style: none; margin: var(--sp-4) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
-  .bk-list li { font-size: var(--text-sm); color: var(--text-secondary); display: flex; gap: var(--sp-3); align-items: baseline; }
-  .bk-list .bk-case { color: var(--text-primary); font-weight: 600; min-width: 96px; }
-  .bk-warn { font-size: var(--text-sm); color: var(--text-primary); line-height: 1.6; margin: var(--sp-5) 0 var(--sp-4); }
-  .bk-confirm { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
-
-  .prog-header { margin-bottom: var(--sp-6); }
-  .prog-header .text-secondary { margin-top: 4px; display: block; }
-
-  .prog-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0; margin-bottom: var(--sp-6); overflow: hidden; }
-  @media (max-width: 768px) { .prog-stats { grid-template-columns: repeat(2, 1fr); } }
-  .prog-stats .stat-card { border-right: 1px solid var(--border); }
-  .prog-stats .stat-card:last-child, .prog-stats .stat-card:nth-child(2n) { border-right: none; }
-  @media (min-width: 769px) { .prog-stats .stat-card:nth-child(2n) { border-right: 1px solid var(--border); } .prog-stats .stat-card:last-child { border-right: none; } }
-
-  .case-detail-row { display: grid; grid-template-columns: 40px 1fr auto; gap: var(--sp-4); align-items: flex-start; padding: var(--sp-4) 0; border-bottom: 1px solid var(--border); }
-  .case-detail-row:last-child { border-bottom: none; }
-  .case-detail-icon { width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; }
-  .case-detail-name { font-size: var(--text-base); font-weight: 600; color: var(--text-primary); }
-  .case-detail-meta { font-size: var(--text-sm); color: var(--text-tertiary); margin-top: 2px; }
-  .case-detail-timeline { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
-  .case-detail-timeline .badge { font-weight: 500; }
-  .case-reflection {
-    margin-top: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--bg-surface-alt);
-    border-radius: var(--radius-md); font-size: var(--text-base); color: var(--text-secondary); font-style: italic; line-height: 1.6;
-  }
-  .case-reflection::before { content: "“"; font-style: normal; font-weight: 700; color: var(--text-tertiary); margin-right: 2px; }
-
-  .timeline-full { display: flex; flex-direction: column; }
-  .timeline-full .activity-row { padding: var(--sp-3) 0; }
-</style>
 <link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/studio-pages.css">
+<style>
+  .pg-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 18px 0 0; } @media (max-width: 900px) { .pg-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pg-stat { display: flex; flex-direction: column; padding: 22px 26px 24px; border-radius: 28px; background: var(--mist); } .pg-stat strong { font-size: clamp(2.6rem, 2rem + 2vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -.045em; } .pg-stat span { margin-top: 8px; font-size: 17px; color: var(--text-secondary); }
+  .pg-h { margin: 48px 0 18px; font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.5rem); line-height: 1.06; letter-spacing: -.035em; }
+  .pg-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 18px; }
+  .pg-case { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-content: start; min-height: 190px; padding: 26px 24px 0 30px; border-radius: 32px; background: var(--c); color: var(--c-ink); overflow: hidden; }
+  .pg-case h3 { margin: 0; font-size: 32px; line-height: 1.05; letter-spacing: -.035em; } .pg-case-meta { margin: 4px 0 0; font-size: 17px; } .pg-case-copy { padding-bottom: 26px; }
+  .pg-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; } .pg-badges span { padding: 6px 14px; border-radius: 14px; background: #1d1d1f; color: #fff; font-size: 16px; font-weight: 500; } .pg-badges span:first-child { background: rgba(0,0,0,.16); color: inherit; }
+  .pg-case .portrait { align-self: end; width: 150px; margin-bottom: -1px; } .case-reflection { grid-column: 1 / -1; margin: 0 -6px 22px -10px; padding: 18px 22px; border-radius: 22px; background: var(--paper); color: var(--text-primary); font-size: 18px; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; } .case-reflection::before { content: "“"; } .case-reflection::after { content: "”"; }
+  .pg-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 18px; margin-top: 18px; align-items: start; } .pg-two h2 { margin: 0 0 14px; font-size: 28px; letter-spacing: -.03em; } .pg-two p { margin: 0; font-size: 18px; line-height: 1.55; }
+  .timeline-full .activity-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border: 0; } .timeline-full .activity-row + .activity-row { border-top: 2px solid var(--mist-strong); } .activity-row .activity-dot { width: 16px; height: 16px; margin: 0; flex-shrink: 0; border-radius: 50%; } .activity-row > div { display: flex; flex: 1; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; } .activity-row .activity-text { font-size: 18px; font-weight: 500; color: var(--text-primary); } .activity-row .activity-time { font-size: 16px; color: var(--text-secondary); }
+  .empty-state { padding: 6px 0 !important; text-align: left; align-items: flex-start; } .empty-state svg { display: none; } .empty-title { font-size: 20px; font-weight: 600; } .empty-note { font-size: 17px; color: var(--text-secondary); }
+  .bk-actions, .bk-confirm { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; } .pg-two .bk-small { margin-top: 18px; font-size: 16px; color: var(--text-secondary); }
+  .bk-preview { margin-top: 22px; padding: 22px 26px; border-radius: 24px; background: var(--paper); } .bk-preview-title { font-size: 22px; font-weight: 600; letter-spacing: -.02em; } .bk-preview-meta { font-size: 16px; color: var(--text-secondary); } .bk-list { list-style: none; margin: 16px 0 0; padding: 0; } .bk-list li { display: flex; gap: 14px; padding: 6px 0; font-size: 17px; } .bk-list .bk-case { min-width: 100px; font-weight: 600; } .pg-two .bk-warn { margin-top: 18px; font-size: 17px; font-weight: 500; }
+</style>
 </head>
 <body>
 
 <div id="shell-content">
 
-  <div class="prog-header">
-    <span class="text-secondary">A full record of what you've actually done across all four cases - including your own end-of-case reflections. Nothing here is graded; it's for your own reference.</span>
-  </div>
-
-  <div class="card prog-stats" id="prog-stats"></div>
-
-  <div class="grid-2-col">
-    <div class="card">
-      <div class="card-header"><span class="text-card-title">Case by case</span></div>
-      <div class="card-body" id="case-details"></div>
+  <header class="rd-cover">
+    <div class="rd-cover-copy">
+      <a class="rd-up" href="/dashboard.html">Dashboard</a>
+      <h1>My progress</h1>
+      <p class="rd-cover-sub">A full record of what you've actually done across all four cases - including your own end-of-case reflections. Nothing here is graded; it's for your own reference.</p>
     </div>
-    <div class="card">
-      <div class="card-header"><span class="text-card-title">Full activity history</span></div>
-      <div class="card-body timeline-full" id="full-timeline"></div>
-    </div>
-  </div>
+    <div class="rd-cover-art"><div class="rd-four" aria-hidden="true"><span data-portrait="schizophrenia" data-size="120" data-decorative></span><span data-portrait="depression" data-size="120" data-decorative></span><span data-portrait="anxiety" data-size="120" data-decorative></span><span data-portrait="addiction" data-size="120" data-decorative></span></div></div>
+  </header>
 
-  <!-- Backup. Everything on this page lives in this browser only, so
-       clearing site data or switching machine loses it. -->
-  <div class="card bk-card">
-    <div class="card-header" id="backup" style="scroll-margin-top:24px;"><span class="text-card-title">Back up your progress</span></div>
-    <div class="card-body">
-      <p class="bk-note">
+  <div class="pg-stats" id="prog-stats"></div>
+
+  <h2 class="pg-h">Case by case</h2>
+  <div class="pg-cases" id="case-details"></div>
+
+  <div class="pg-two">
+    <section class="rd-panel" aria-labelledby="tl-h"><h2 id="tl-h">Full activity history</h2><div class="timeline-full" id="full-timeline"></div></section>
+
+    <!-- Backup. Everything on this page lives in this browser only, so
+         clearing site data or switching machine loses it. -->
+    <section class="rd-panel" id="backup" aria-labelledby="bk-h" style="scroll-margin-top:24px;"><h2 id="bk-h">Back up your progress</h2>
+      <p>
         Your conversations, ratings and reflections are stored in this browser and
         nowhere else. Clearing your browsing data, using a different computer, or
         opening ClinCog in a private window all start you from scratch. A backup file
         carries everything across.
       </p>
-
       <div class="bk-actions">
         <button type="button" class="btn btn-primary" id="bk-export">Download backup</button>
         <button type="button" class="btn btn-secondary" id="bk-import-btn">Restore from a file</button>
         <input type="file" id="bk-file" accept="application/json,.json" hidden>
       </div>
-
       <p class="bk-small">
         The file is plain JSON. API keys are never included, so a backup is safe to
         email to yourself or keep in a shared drive.
       </p>
-
       <div class="bk-preview" id="bk-preview" hidden></div>
-    </div>
+    </section>
   </div>
 
 </div>
@@ -124,6 +91,7 @@
 <script>window.CLINCOG_SHELL = { activeNav: "progress", breadcrumb: [{ label: "Dashboard", href: "/dashboard.html" }, { label: "My progress" }] };</script>
 <script src="/storage.js"></script>
 <script src="/icons.js"></script>
+<script src="/portraits.js"></script>
 <script src="/shell.js?v=3"></script>
 <script src="/toast.js"></script>
 <script src="/a11y.js"></script>
@@ -135,44 +103,37 @@
   const avgExchanges = metrics.casesExplored > 0 ? Math.round(metrics.totalExchanges / metrics.casesExplored) : 0;
 
   document.getElementById("prog-stats").innerHTML = `
-    <div class="stat-card"><span class="text-label">CASES EXPLORED</span><span class="text-metric stat-value">${metrics.casesExplored}/${metrics.totalCases}</span></div>
-    <div class="stat-card"><span class="text-label">CASES COMPLETE</span><span class="text-metric stat-value">${metrics.casesCompleted}/${metrics.totalCases}</span></div>
-    <div class="stat-card"><span class="text-label">TOTAL EXCHANGES</span><span class="text-metric stat-value">${metrics.totalExchanges}</span></div>
-    <div class="stat-card"><span class="text-label">AVG. PER EXPLORED CASE</span><span class="text-metric stat-value">${avgExchanges}</span></div>`;
+    <div class="pg-stat"><strong>${metrics.casesExplored}/${metrics.totalCases}</strong><span>Cases explored</span></div>
+    <div class="pg-stat"><strong>${metrics.casesCompleted}/${metrics.totalCases}</strong><span>Cases complete</span></div>
+    <div class="pg-stat"><strong>${metrics.totalExchanges}</strong><span>Total exchanges</span></div>
+    <div class="pg-stat"><strong>${avgExchanges}</strong><span>Average per explored case</span></div>`;
 
   // ---- case-by-case detail, with real reflections where they exist ----
   const detailsEl = document.getElementById("case-details");
   detailsEl.innerHTML = ClinCog.MODULES.map((m) => {
     const s = ClinCog.getCaseStatus(m.id);
-    const domain = DOMAIN_CLASS[m.id];
-    const evalStatus = ClinCog.getEvalStatus(m.id);
     const complete = ClinCog.getCaseComplete(m.id);
     const dateFmt = (t) => new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 
     // Two badges, matching the dashboard: how much was said, and where the
-    // case stands. It used to show a blue "Complete - <date>" for reaching
-    // the evaluation and a green "Completed - <date>" for finishing the
-    // case, side by side, which read as the same thing twice.
-    const caseVars = `--case-color:var(--domain-${domain});--case-ink:var(--domain-${domain}-ink);`;
-    const stateCls = s.state === "complete" ? "is-complete" : s.state === "in-progress" ? "is-progress" : "";
-    const stateLbl = s.state === "complete"
+    // case stands.
+    const state = s.state === "complete"
       ? `Completed · ${dateFmt(complete.completedAt)}`
       : s.state === "in-progress" ? `In progress · ${s.stageLabel}` : "Not started";
-    let badges = `<span class="badge badge-neutral">${s.exchanges} exchange${s.exchanges === 1 ? "" : "s"}</span>`;
-    badges += `<span class="badge badge-case ${stateCls}" style="${caseVars}">${stateLbl}</span>`;
 
     return `
-      <div class="case-detail-row">
-        <div class="case-detail-icon" style="background:var(--domain-${domain}-soft);color:var(--domain-${domain}-ink);" data-icon-slot="brain"></div>
-        <div>
-          <div class="case-detail-name">${m.patient}, ${m.age}</div>
-          <div class="case-detail-meta">Week ${m.week} · ${DOMAIN_LABEL[m.id]}</div>
-          <div class="case-detail-timeline">${badges}</div>
-          ${complete && complete.reflection ? `<div class="case-reflection">${complete.reflection}</div>` : ""}
+      <article class="pg-case" data-case="${m.id}">
+        <div class="pg-case-copy">
+          <h3>${m.patient}, ${m.age}</h3>
+          <p class="pg-case-meta">Week ${m.week} · ${DOMAIN_LABEL[m.id]}</p>
+          <div class="pg-badges"><span>${s.exchanges} exchange${s.exchanges === 1 ? "" : "s"}</span><span>${state}</span></div>
         </div>
-        <div></div>
-      </div>`;
+        ${ClinPortrait.svg(m.id, { size: 150, bare: true, decorative: true })}
+        ${complete && complete.reflection ? '<div class="case-reflection" data-reflection="' + m.id + '"></div>' : ""}
+      </article>`;
   }).join("");
+  // What the student wrote goes in as text, never as markup.
+  detailsEl.querySelectorAll("[data-reflection]").forEach((e) => { e.textContent = ClinCog.getCaseComplete(e.dataset.reflection).reflection; });
 
   // ---- full activity history, not capped at 8 like the dashboard ----
   const events = [];
@@ -320,7 +281,6 @@
     }
   })();
 
-  document.querySelectorAll('[data-icon-slot="brain"]').forEach(el => el.innerHTML = ClinIcons.get("brain", 20));
   const timelineEmpty = document.getElementById("timeline-empty");
   if (timelineEmpty) {
     timelineEmpty.innerHTML = ClinIcons.get("inbox", 32) +
@@ -328,5 +288,6 @@
   }
 </script>
 
+<script src="/studio-pages.js"></script>
 </body>
 </html>

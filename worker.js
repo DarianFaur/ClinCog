@@ -483,6 +483,10 @@ const SITE_SECRETS = {
   demo: { gemini: "GEMINI_API_KEY_DEMO" },
   admin: { gemini: "GEMINI_API_KEY_DEMO" },
 };
+// The public demo answers through this model when Google turns the chosen one
+// away as overloaded or out of quota. Never used on the seminar: there the
+// model is the seminar leader's choice and part of the study record.
+const DEMO_BACKUP_MODEL = "gemini-3.1-flash-lite";
 const SITE_DEFAULT_MODEL = { gemini: "gemini-3.6-flash", anthropic: "claude-haiku-4-5-20251001", openai: "gpt-5.6-luna" };
 function siteHost(site) { return site === "uvt" ? STUDENT_HOSTNAME : site === "admin" ? ADMIN_HOSTNAME : "clincog.net"; }
 function siteOf(cfg, site) { return Object.assign({ provider: "gemini", models: {} }, (cfg.sites || {})[site] || {}); }
@@ -2385,19 +2389,22 @@ export default {
       // which model, how many tokens, what it cost. Recorded after the
       // stream ends, without holding up the student's reply.
       const started = Date.now();
-      const usedModel = model || DEFAULT_MODEL[provider];
+      let usedModel = model || DEFAULT_MODEL[provider], lastFailure = "";
       const lane = { demo: "demo", student: "seminar", admin: "admin", adopted: "byok" }[tier] || "demo";
       const participant = studentId || (tier === "admin" ? "admin" : "v:" + visitorLabel(body.visitorId));
       const meter = (usage, ok, reason) => {
+        // Fixed here: usedModel can change before the cost is worked out below.
+        const answeredBy = usedModel;
+        if (!ok) lastFailure = String(reason || "");
         const ev = {
-          ts: Date.now(), lane, participant, caseId: moduleId, model: usedModel,
+          ts: Date.now(), lane, participant, caseId: moduleId, model: answeredBy,
           tin: usage ? usage.in : 0, tout: usage ? usage.out : 0,
           ok: ok ? 1 : 0, ms: Date.now() - started, err: ok ? null : (reason || "Failed"),
         };
         const p = (async () => {
           let c = cfg;
           if (!c) { try { c = await seminarConfig(env); } catch { c = null; } }
-          ev.cost = lane === "byok" ? null : priceOf(usedModel, ev.tin, ev.tout, env, c);
+          ev.cost = lane === "byok" ? null : priceOf(answeredBy, ev.tin, ev.tout, env, c);
           const after = await recordUsage(env, ev);
           if (lane === "seminar" && after) await watchSeminar(env, after, ev);
           // The study counts the message (its length, never its text).
@@ -2413,6 +2420,13 @@ export default {
       if (provider === "gemini") reply = await respondAsPatientGemini(body.history, key, vignette, model, meter);
       else if (provider === "openai") reply = await respondAsPatientOpenAI(body.history, key, vignette, model, meter);
       else reply = await respondAsPatient(body.history, key, vignette, model, meter);
+
+      // The first attempt stays in the console's records as a failure, with
+      // Google's reason; the second is recorded under the backup model.
+      if (tier === "demo" && provider === "gemini" && !reply.ok && usedModel !== DEMO_BACKUP_MODEL && /^(429|500|503)\b/.test(lastFailure)) {
+        usedModel = DEMO_BACKUP_MODEL;
+        reply = await respondAsPatientGemini(body.history, key, vignette, usedModel, meter);
+      }
 
       if (demoDay && !reply.ok) await quotaStub(env, DEMO_QUOTA[0], DEMO_QUOTA[1]).refund("demo", demoDay);
       if (!quota) return reply;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-studio-page="read" data-tone="blue">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
@@ -22,389 +22,295 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/components.css">
 <link rel="stylesheet" href="/shell.css">
-<style>
-  :root { --shell-content-max: 1120px; }
-
-  .gl-intro { color: var(--text-secondary); margin: 0 0 var(--sp-6); }
-
-  /* Search and the section jump-list travel with the reader. The topbar
-     is sticky at 0 and exactly --topbar-h tall, so this sits directly
-     beneath it. */
-  .gl-toolbar {
-    position: sticky;
-    top: var(--topbar-h);
-    z-index: 20;
-    margin: 0 calc(-1 * var(--sp-4)) var(--sp-6);
-    padding: var(--sp-4);
-    background: color-mix(in srgb, var(--bg-app) 88%, transparent);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-  }
-  .gl-search-wrap { position: relative; }
-  .gl-search-wrap input {
-    width: 100%; box-sizing: border-box; padding: 14px 18px 14px 46px; font-size: var(--text-base);
-    border: 1px solid var(--border); border-radius: var(--radius-pill); font-family: var(--font-sans);
-    background: var(--bg-surface); color: var(--text-primary);
-  }
-  .gl-search-wrap input:focus { outline: 2px solid var(--text-primary); outline-offset: -2px; border-color: transparent; }
-  .gl-search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-tertiary); pointer-events: none; display: flex; }
-
-  .gl-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--sp-3); }
-  .gl-jump a {
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: var(--text-xs); font-weight: 500;
-    padding: 6px 12px; border-radius: var(--radius-pill);
-    background: var(--bg-surface-alt); color: var(--text-secondary); text-decoration: none;
-    transition: background var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard);
-  }
-  .gl-jump a:hover { background: var(--border); color: var(--text-primary); }
-  .gl-jump a .gl-dot { width: 7px; height: 7px; }
-  .gl-jump a .gl-count { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-tertiary); }
-  .gl-jump a.gl-empty { opacity: .38; pointer-events: none; }
-
-  /* ---- sections ---- */
-  .gl-section { margin-bottom: var(--sp-8); scroll-margin-top: calc(var(--topbar-h) + 132px); }
-  .gl-section-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
-  .gl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: var(--gl-color, var(--accent)); align-self: center; }
-  /* Sits next to its heading, not pushed to the far edge, where it
-     read as a stray number floating in the margin. */
-  .gl-section-count { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-tertiary); }
-  .gl-section-sub { font-size: var(--text-sm); color: var(--text-tertiary); margin: 4px 0 var(--sp-5) 20px; }
-
-  /* Two columns on a wide screen: these are short definitions, and one
-     column of 46 of them is what made the page read as a scroll with no
-     shape. minmax(0,1fr) so a long word cannot widen a track. */
-  .gl-term-list > div {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-3);
-    align-items: start;
-  }
-  @media (max-width: 820px) { .gl-term-list > div { grid-template-columns: minmax(0, 1fr); } }
-
-  .gl-term {
-    background: var(--bg-surface);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--gl-color, var(--accent));
-    border-radius: var(--radius-md);
-    padding: var(--sp-4) var(--sp-5);
-  }
-  .gl-term-name { font-weight: 600; color: var(--text-primary); font-size: var(--text-base); letter-spacing: -.008em; }
-  .gl-term-def { color: var(--text-secondary); margin-top: 5px; font-size: var(--text-sm); line-height: 1.6; }
-  .gl-term-example { margin-top: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--bg-surface-alt); border-radius: var(--radius-sm); font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.6; }
-  .gl-term-example strong { color: var(--text-tertiary); text-transform: uppercase; font-size: 10.5px; letter-spacing: .04em; }
-  /* A term that matched the search, highlighted so the eye lands on it
-     rather than on whichever card happens to be first. */
-  .gl-term.gl-hit { border-color: var(--gl-color, var(--accent)); box-shadow: var(--shadow-sm); }
-  .gl-term.gl-hidden { display: none; }
-
-  .gl-no-results { display: none; padding: 24px 0; text-align: center; color: var(--text-tertiary); font-size: var(--text-sm); }
-  .gl-no-results.on { display: block; }
-
-  .gl-links { display: flex; flex-direction: column; gap: 6px; margin: 12px 0 0; }
-  .gl-links a { font-size: var(--text-sm); color: var(--accent-ink); text-decoration: none; }
-  .gl-links a:hover { text-decoration: underline; }
-  .gl-refs { margin: 10px 0 0; padding-left: 18px; font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.9; }
-  .gl-refs li { margin-bottom: 6px; }
-  li, li a { overflow-wrap: break-word; }
-
-  .gl-attrib {
-    margin-top: var(--sp-7);
-    padding-top: var(--sp-5);
-    border-top: 1px solid var(--border);
-    font-size: var(--text-xs);
-    color: var(--text-tertiary);
-    line-height: 1.7;
-  }
-  .gl-attrib a { color: inherit; }
-</style>
 <link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/studio-pages.css">
+<style>
+  /* A dictionary: the term on the left, WHO's words on the right. */
+  .gl-search { position: relative; margin-top: 22px; max-width: 640px; color: var(--text-primary); } .gl-search svg { position: absolute; left: 22px; top: 50%; translate: 0 -50%; pointer-events: none; }
+  .gl-search input { width: 100%; box-sizing: border-box; min-height: 68px; padding: 0 22px 0 60px; border: 3px solid transparent; border-radius: 22px; background: var(--paper); color: var(--text-primary); font: 400 19px/1.3 var(--font-sans); } .gl-search input:focus { outline: 3px solid var(--c-ink); outline-offset: 3px; }
+  .rd-body .gl-section-sub { font-size: 18px; color: var(--text-secondary); margin: -6px 0 18px; }
+  .gl-term { display: grid; grid-template-columns: minmax(180px, 270px) minmax(0, 1fr); gap: 6px 32px; padding: 20px 0; border-top: 2px solid var(--mist-strong); }
+  .gl-term-name { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: break-word; } .rd-body .gl-term-def { font-size: 18.5px; line-height: 1.55; }
+  .gl-term-example { margin-top: 14px; padding: 16px 20px; border-radius: 20px; background: var(--c-tint); font-size: 17px; line-height: 1.5; }
+  .gl-term.gl-hidden, .gl-section.gl-hidden { display: none; } .gl-term.gl-hit .gl-term-name { color: var(--c-line); }
+  .rd-toc a.gl-empty { opacity: .45; pointer-events: none; }
+  .gl-refs-h { margin: 34px 0 6px; font-size: 24px; } .gl-section .rd-links { margin-top: 22px; }
+  .gl-no-results { display: none; padding: 26px 30px; border-radius: 28px; background: var(--mist); font-size: 19px; } .gl-no-results.on { display: block; }
+  .rd-body .gl-attrib { margin-top: 48px; padding-top: 24px; border-top: 2px solid var(--mist-strong); font-size: 16px; line-height: 1.55; color: var(--text-secondary); max-width: none; }
+  @media (max-width: 760px) { .gl-term { grid-template-columns: minmax(0, 1fr); } .gl-search input { font-size: 17px; padding-right: 12px; } }
+</style>
 </head>
 <body>
 
 <div id="shell-content">
 
-  <div>
-    <p class="text-secondary gl-intro">The vocabulary ICD-11 and its CDDR diagnostic manual use for their own structure – what a "linearization" is, what "essential features" means, why some categories don't have codes – collected in one place instead of scattered across documentation. Search or scroll; terms are grouped by what they describe.</p>
-  </div>
-
-  <div class="gl-toolbar">
-    <div class="gl-search-wrap">
-      <span class="gl-search-icon">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5.5"/><path d="M11.5 11.5L15 15" stroke-linecap="round"/></svg>
-      </span>
-      <input type="text" id="gl-search" autocomplete="off" placeholder="Search {0} terms, e.g. &quot;anhedonia&quot; or &quot;essential features&quot;…">
+  <header class="rd-cover no-art-small">
+    <div class="rd-cover-copy">
+      <a class="rd-up" href="/library.html">Library</a>
+      <h1>ICD-11 glossary</h1>
+      <p class="rd-cover-sub">The vocabulary ICD-11 and its CDDR diagnostic manual use for their own structure – what a "linearization" is, what "essential features" means, why some categories don't have codes – collected in one place instead of scattered across documentation. Search or scroll; terms are grouped by what they describe.</p>
+      <div class="gl-search"><label class="sr-only" for="gl-search">Search the glossary</label><svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="5.5"/><path d="M11.5 11.5L15 15" stroke-linecap="round"/></svg><input type="text" id="gl-search" autocomplete="off" placeholder="Search {0} terms, e.g. &quot;anhedonia&quot; or &quot;essential features&quot;…"></div>
     </div>
-    <nav class="gl-jump" id="gl-jump" aria-label="Jump to a section">
-      <a href="#thought" data-jump="thought"><span class="gl-dot" style="background:var(--domain-psychosis);"></span><span class="gl-jump-label"></span><span class="gl-count"></span></a>
-      <a href="#affect" data-jump="affect"><span class="gl-dot" style="background:var(--domain-mood);"></span><span class="gl-jump-label"></span><span class="gl-count"></span></a>
-      <a href="#drive" data-jump="drive"><span class="gl-dot" style="background:var(--domain-substance);"></span><span class="gl-jump-label"></span><span class="gl-count"></span></a>
-      <a href="#anxiety" data-jump="anxiety"><span class="gl-dot" style="background:var(--domain-anxiety);"></span><span class="gl-jump-label"></span><span class="gl-count"></span></a>
-      <a href="#cognition" data-jump="cognition"><span class="gl-dot" style="background:var(--info);"></span><span class="gl-jump-label"></span><span class="gl-count"></span></a>
-      <a href="#risk" data-jump="risk"><span class="gl-dot" style="background:var(--danger);"></span><span class="gl-jump-label"></span><span class="gl-count"></span></a>
-      <a href="#cddr-structure" data-jump="cddr-structure"><span class="gl-dot" style="background:var(--accent);"></span><span class="gl-jump-label"></span><span class="gl-count"></span></a>
-    </nav>
-  </div>
+    <div class="rd-cover-art"><p class="rd-cover-aa" aria-hidden="true">Aa</p></div>
+  </header>
 
-  <div id="gl-no-results" class="gl-no-results">No terms match that search.</div>
+  <div class="rd is-wide">
+    <nav class="rd-toc" aria-label="Sections"></nav>
+    <article class="rd-body">
+  <div id="gl-no-results" class="gl-no-results" role="status">No terms match that search.</div>
 
-  <!-- ============ HOW ICD-11 IS BUILT ============ -->
-  <div class="gl-section" id="thought" style="--gl-color:var(--domain-psychosis);">
-    <div class="gl-section-head"><span class="gl-dot"></span><span class="text-card-title" style="font-size:var(--text-base)">Thought and its content</span><span class="gl-section-count"></span></div>
-    <div class="gl-section-sub">What the person believes and how the thinking is organised.</div>
-    <div class="gl-term-list"><div>
+  <section class="gl-section rd-sec" id="thought">
+    <h2>Thought and its content</h2>
+    <p class="gl-section-sub">What the person believes and how the thinking is organised.</p>
+    <div class="gl-term-list">
       <div class="gl-term" data-term="delusion">
-        <div class="gl-term-name">Delusion</div>
-        <div class="gl-term-def">a belief that is demonstrably untrue or not shared by others, usually based on incorrect inference about external reality. The belief is firmly held with conviction and is not, or is only briefly, susceptible to modification by experience or evidence that contradicts it. The belief is not ordinarily accepted by other members or the person&rsquo;s culture or subculture (i.e. it is not an article of religious faith).</div>
+        <h3 class="gl-term-name">Delusion</h3>
+        <div><p class="gl-term-def">a belief that is demonstrably untrue or not shared by others, usually based on incorrect inference about external reality. The belief is firmly held with conviction and is not, or is only briefly, susceptible to modification by experience or evidence that contradicts it. The belief is not ordinarily accepted by other members or the person&rsquo;s culture or subculture (i.e. it is not an article of religious faith).</p></div>
       </div>
       <div class="gl-term" data-term="referential thinking">
-        <div class="gl-term-name">Referential thinking</div>
-        <div class="gl-term-def">ideation, not held with delusional intensity, that random or coincidental events are of particular and unusual significance to the person.</div>
+        <h3 class="gl-term-name">Referential thinking</h3>
+        <div><p class="gl-term-def">ideation, not held with delusional intensity, that random or coincidental events are of particular and unusual significance to the person.</p></div>
       </div>
       <div class="gl-term" data-term="suspiciousness">
-        <div class="gl-term-name">Suspiciousness</div>
-        <div class="gl-term-def">ideation in which the behaviour of others is viewed with anxiety, mistrust or hostility, and perceived as potentially threatening.</div>
+        <h3 class="gl-term-name">Suspiciousness</h3>
+        <div><p class="gl-term-def">ideation in which the behaviour of others is viewed with anxiety, mistrust or hostility, and perceived as potentially threatening.</p></div>
       </div>
       <div class="gl-term" data-term="paranoid ideation">
-        <div class="gl-term-name">Paranoid ideation</div>
-        <div class="gl-term-def">ideation, not held with delusional intensity, involving suspiciousness or beliefs of being harassed, persecuted or unfairly treated by others.</div>
+        <h3 class="gl-term-name">Paranoid ideation</h3>
+        <div><p class="gl-term-def">ideation, not held with delusional intensity, involving suspiciousness or beliefs of being harassed, persecuted or unfairly treated by others.</p></div>
       </div>
       <div class="gl-term" data-term="disorganized thinking">
-        <div class="gl-term-name">Disorganized thinking</div>
-        <div class="gl-term-def">a disturbance in the associative thought process, typically manifested in speech, in which the person shifts suddenly from one topic to another that is unrelated or minimally related to the first, and gives no indication of being aware of the disconnectedness or illogicality of their thinking.</div>
+        <h3 class="gl-term-name">Disorganized thinking</h3>
+        <div><p class="gl-term-def">a disturbance in the associative thought process, typically manifested in speech, in which the person shifts suddenly from one topic to another that is unrelated or minimally related to the first, and gives no indication of being aware of the disconnectedness or illogicality of their thinking.</p></div>
       </div>
       <div class="gl-term" data-term="disorganized behaviour">
-        <div class="gl-term-name">Disorganized behaviour</div>
-        <div class="gl-term-def">behaviour including posture, gait and other activity that is unpredictable or not goal-directed (e.g. shouting at strangers on the street).</div>
+        <h3 class="gl-term-name">Disorganized behaviour</h3>
+        <div><p class="gl-term-def">behaviour including posture, gait and other activity that is unpredictable or not goal-directed (e.g. shouting at strangers on the street).</p></div>
       </div>
       <div class="gl-term" data-term="thought withdrawal">
-        <div class="gl-term-name">Thought withdrawal</div>
-        <div class="gl-term-def">the experience that the person’s thoughts are being removed by an outside person or force.</div>
+        <h3 class="gl-term-name">Thought withdrawal</h3>
+        <div><p class="gl-term-def">the experience that the person’s thoughts are being removed by an outside person or force.</p></div>
       </div>
-    </div></div>
-  </div>
+    </div>
+  </section>
 
-  <div class="gl-section" id="affect" style="--gl-color:var(--domain-mood);">
-    <div class="gl-section-head"><span class="gl-dot"></span><span class="text-card-title" style="font-size:var(--text-base)">Affect and mood</span><span class="gl-section-count"></span></div>
-    <div class="gl-section-sub">How feeling is experienced and how it shows.</div>
-    <div class="gl-term-list"><div>
+  <section class="gl-section rd-sec" id="affect">
+    <h2>Affect and mood</h2>
+    <p class="gl-section-sub">How feeling is experienced and how it shows.</p>
+    <div class="gl-term-list">
       <div class="gl-term" data-term="depressed mood">
-        <div class="gl-term-name">Depressed mood</div>
-        <div class="gl-term-def">a negative affective state characterized by low mood, sadness, emptiness, hopelessness or dejection.</div>
+        <h3 class="gl-term-name">Depressed mood</h3>
+        <div><p class="gl-term-def">a negative affective state characterized by low mood, sadness, emptiness, hopelessness or dejection.</p></div>
       </div>
       <div class="gl-term" data-term="elevated mood">
-        <div class="gl-term-name">Elevated mood</div>
-        <div class="gl-term-def">a positive mood state typically characterized by increased energy and self-esteem, which may be out of proportion to the individual’s life circumstances.</div>
+        <h3 class="gl-term-name">Elevated mood</h3>
+        <div><p class="gl-term-def">a positive mood state typically characterized by increased energy and self-esteem, which may be out of proportion to the individual’s life circumstances.</p></div>
       </div>
       <div class="gl-term" data-term="anhedonia">
-        <div class="gl-term-name">Anhedonia</div>
-        <div class="gl-term-def">an inability to experience pleasure from normally pleasurable activities.</div>
+        <h3 class="gl-term-name">Anhedonia</h3>
+        <div><p class="gl-term-def">an inability to experience pleasure from normally pleasurable activities.</p></div>
       </div>
       <div class="gl-term" data-term="irritability">
-        <div class="gl-term-name">Irritability</div>
-        <div class="gl-term-def">a mood state characterized by being easily annoyed and provoked to anger, out of proportion to the circumstances.</div>
+        <h3 class="gl-term-name">Irritability</h3>
+        <div><p class="gl-term-def">a mood state characterized by being easily annoyed and provoked to anger, out of proportion to the circumstances.</p></div>
       </div>
       <div class="gl-term" data-term="blunted affect">
-        <div class="gl-term-name">Blunted affect</div>
-        <div class="gl-term-def">a severe reduction in the expressive range and intensity of affect, but less than is observed in Flat affect.</div>
+        <h3 class="gl-term-name">Blunted affect</h3>
+        <div><p class="gl-term-def">a severe reduction in the expressive range and intensity of affect, but less than is observed in Flat affect.</p></div>
       </div>
       <div class="gl-term" data-term="flat affect">
-        <div class="gl-term-name">Flat affect</div>
-        <div class="gl-term-def">absence or near absence of any sign of affective expression.</div>
+        <h3 class="gl-term-name">Flat affect</h3>
+        <div><p class="gl-term-def">absence or near absence of any sign of affective expression.</p></div>
       </div>
       <div class="gl-term" data-term="labile affect">
-        <div class="gl-term-name">Labile affect</div>
-        <div class="gl-term-def">marked variability in emotional expression, with repeated, rapid and abrupt shifts.</div>
+        <h3 class="gl-term-name">Labile affect</h3>
+        <div><p class="gl-term-def">marked variability in emotional expression, with repeated, rapid and abrupt shifts.</p></div>
       </div>
       <div class="gl-term" data-term="constricted affect">
-        <div class="gl-term-name">Constricted affect</div>
-        <div class="gl-term-def">a marked reduction in the expressive range and intensity of affect, but less than is observed in Blunted affect.</div>
+        <h3 class="gl-term-name">Constricted affect</h3>
+        <div><p class="gl-term-def">a marked reduction in the expressive range and intensity of affect, but less than is observed in Blunted affect.</p></div>
       </div>
       <div class="gl-term" data-term="inappropriate affect">
-        <div class="gl-term-name">Inappropriate affect</div>
-        <div class="gl-term-def">affective expression that is discordant with the content of the person’s speech or ideation, or incompatible with the demands of a particular situation.</div>
+        <h3 class="gl-term-name">Inappropriate affect</h3>
+        <div><p class="gl-term-def">affective expression that is discordant with the content of the person’s speech or ideation, or incompatible with the demands of a particular situation.</p></div>
       </div>
       <div class="gl-term" data-term="apathy">
-        <div class="gl-term-name">Apathy</div>
-        <div class="gl-term-def">a reduction or lack of feeling, emotion, interest or concern – a state of indifference.</div>
+        <h3 class="gl-term-name">Apathy</h3>
+        <div><p class="gl-term-def">a reduction or lack of feeling, emotion, interest or concern – a state of indifference.</p></div>
       </div>
       <div class="gl-term" data-term="demoralization">
-        <div class="gl-term-name">Demoralization</div>
-        <div class="gl-term-def">loss of confidence in one’s ability to cope, with associated feelings of helplessness, hopelessness and discouragement.</div>
+        <h3 class="gl-term-name">Demoralization</h3>
+        <div><p class="gl-term-def">loss of confidence in one’s ability to cope, with associated feelings of helplessness, hopelessness and discouragement.</p></div>
       </div>
       <div class="gl-term" data-term="hopelessness">
-        <div class="gl-term-name">Hopelessness</div>
-        <div class="gl-term-def">little or no belief in a positive future.</div>
+        <h3 class="gl-term-name">Hopelessness</h3>
+        <div><p class="gl-term-def">little or no belief in a positive future.</p></div>
       </div>
-    </div></div>
-  </div>
+    </div>
+  </section>
 
-  <div class="gl-section" id="drive" style="--gl-color:var(--domain-substance);">
-    <div class="gl-section-head"><span class="gl-dot"></span><span class="text-card-title" style="font-size:var(--text-base)">Drive and psychomotor activity</span><span class="gl-section-count"></span></div>
-    <div class="gl-section-sub">Motivation, movement and the pace of behaviour.</div>
-    <div class="gl-term-list"><div>
+  <section class="gl-section rd-sec" id="drive">
+    <h2>Drive and psychomotor activity</h2>
+    <p class="gl-section-sub">Motivation, movement and the pace of behaviour.</p>
+    <div class="gl-term-list">
       <div class="gl-term" data-term="avolition">
-        <div class="gl-term-name">Avolition</div>
-        <div class="gl-term-def">a general lack of drive, or lack of motivation to pursue meaningful goals (e.g. as evidenced by limited participation in work, school or socializing with others).</div>
+        <h3 class="gl-term-name">Avolition</h3>
+        <div><p class="gl-term-def">a general lack of drive, or lack of motivation to pursue meaningful goals (e.g. as evidenced by limited participation in work, school or socializing with others).</p></div>
       </div>
       <div class="gl-term" data-term="psychomotor agitation">
-        <div class="gl-term-name">Psychomotor agitation</div>
-        <div class="gl-term-def">excessive motor activity, usually manifested in purposeless behaviours such as fidgeting, shifting, fiddling, inability to sit or stand still, or wringing of the hands.</div>
+        <h3 class="gl-term-name">Psychomotor agitation</h3>
+        <div><p class="gl-term-def">excessive motor activity, usually manifested in purposeless behaviours such as fidgeting, shifting, fiddling, inability to sit or stand still, or wringing of the hands.</p></div>
       </div>
       <div class="gl-term" data-term="psychomotor retardation">
-        <div class="gl-term-name">Psychomotor retardation</div>
-        <div class="gl-term-def">a visible generalized slowing of movements and speech.</div>
+        <h3 class="gl-term-name">Psychomotor retardation</h3>
+        <div><p class="gl-term-def">a visible generalized slowing of movements and speech.</p></div>
       </div>
       <div class="gl-term" data-term="tiredness">
-        <div class="gl-term-name">Tiredness</div>
-        <div class="gl-term-def">a feeling of reduced alertness and an accompanying decrease in mental acuity, in some cases resulting in an impulse or tendency to fall asleep.</div>
+        <h3 class="gl-term-name">Tiredness</h3>
+        <div><p class="gl-term-def">a feeling of reduced alertness and an accompanying decrease in mental acuity, in some cases resulting in an impulse or tendency to fall asleep.</p></div>
       </div>
       <div class="gl-term" data-term="social withdrawal">
-        <div class="gl-term-name">Social withdrawal</div>
-        <div class="gl-term-def">a retreat from relationships and other social interactions.</div>
+        <h3 class="gl-term-name">Social withdrawal</h3>
+        <div><p class="gl-term-def">a retreat from relationships and other social interactions.</p></div>
       </div>
       <div class="gl-term" data-term="mutism">
-        <div class="gl-term-name">Mutism</div>
-        <div class="gl-term-def">a lack of verbal output that may be generalized or restricted to specific situations.</div>
+        <h3 class="gl-term-name">Mutism</h3>
+        <div><p class="gl-term-def">a lack of verbal output that may be generalized or restricted to specific situations.</p></div>
       </div>
-    </div></div>
-  </div>
+    </div>
+  </section>
 
-  <div class="gl-section" id="anxiety" style="--gl-color:var(--domain-anxiety);">
-    <div class="gl-section-head"><span class="gl-dot"></span><span class="text-card-title" style="font-size:var(--text-base)">Anxiety and fear</span><span class="gl-section-count"></span></div>
-    <div class="gl-section-sub">The terms that separate fear, anxiety and worry from one another.</div>
-    <div class="gl-term-list"><div>
+  <section class="gl-section rd-sec" id="anxiety">
+    <h2>Anxiety and fear</h2>
+    <p class="gl-section-sub">The terms that separate fear, anxiety and worry from one another.</p>
+    <div class="gl-term-list">
       <div class="gl-term" data-term="fear">
-        <div class="gl-term-name">Fear</div>
-        <div class="gl-term-def">an emotional response to perceived imminent threat or danger associated with urges to flee or fight.</div>
+        <h3 class="gl-term-name">Fear</h3>
+        <div><p class="gl-term-def">an emotional response to perceived imminent threat or danger associated with urges to flee or fight.</p></div>
       </div>
       <div class="gl-term" data-term="anxiety">
-        <div class="gl-term-name">Anxiety</div>
-        <div class="gl-term-def">apprehensiveness or anticipation of future danger or misfortune accompanied by a feeling of worry, distress or somatic symptoms of tension. The focus of anticipated danger may be internal or external.</div>
+        <h3 class="gl-term-name">Anxiety</h3>
+        <div><p class="gl-term-def">apprehensiveness or anticipation of future danger or misfortune accompanied by a feeling of worry, distress or somatic symptoms of tension. The focus of anticipated danger may be internal or external.</p></div>
       </div>
       <div class="gl-term" data-term="worry">
-        <div class="gl-term-name">Worry</div>
-        <div class="gl-term-def">unpleasant thoughts that are difficult to control, related to anticipated potential negative events.</div>
+        <h3 class="gl-term-name">Worry</h3>
+        <div><p class="gl-term-def">unpleasant thoughts that are difficult to control, related to anticipated potential negative events.</p></div>
       </div>
       <div class="gl-term" data-term="panic attack">
-        <div class="gl-term-name">Panic attack</div>
-        <div class="gl-term-def">a discrete episode of intense fear or apprehension accompanied by the rapid and concurrent onset of a number of characteristic symptoms. These symptoms may include &ndash; but are not limited to &ndash; palpitations or increased heart rate, sweating, trembling, sensations of shortness of breath, feelings of choking, chest pain, nausea or abdominal distress, feelings of dizziness or lightheadedness, chills or hot flushes, tingling or lack of sensation in extremities (i.e. paraesthesias), depersonalization or derealization, fear of losing control or going mad, and fear of imminent death. Panic attacks can appear &ldquo;out of the blue&rdquo; or can be triggered by particular situations.</div>
+        <h3 class="gl-term-name">Panic attack</h3>
+        <div><p class="gl-term-def">a discrete episode of intense fear or apprehension accompanied by the rapid and concurrent onset of a number of characteristic symptoms. These symptoms may include &ndash; but are not limited to &ndash; palpitations or increased heart rate, sweating, trembling, sensations of shortness of breath, feelings of choking, chest pain, nausea or abdominal distress, feelings of dizziness or lightheadedness, chills or hot flushes, tingling or lack of sensation in extremities (i.e. paraesthesias), depersonalization or derealization, fear of losing control or going mad, and fear of imminent death. Panic attacks can appear &ldquo;out of the blue&rdquo; or can be triggered by particular situations.</p></div>
       </div>
       <div class="gl-term" data-term="avoidance behaviour">
-        <div class="gl-term-name">Avoidance behaviour</div>
-        <div class="gl-term-def">the act of keeping away from circumstances, situations or stimuli that cause anxiety or other negative emotions in the individual.</div>
+        <h3 class="gl-term-name">Avoidance behaviour</h3>
+        <div><p class="gl-term-def">the act of keeping away from circumstances, situations or stimuli that cause anxiety or other negative emotions in the individual.</p></div>
       </div>
-    </div></div>
-  </div>
+    </div>
+  </section>
 
-  <div class="gl-section" id="cognition" style="--gl-color:var(--info);">
-    <div class="gl-section-head"><span class="gl-dot"></span><span class="text-card-title" style="font-size:var(--text-base)">Cognition</span><span class="gl-section-count"></span></div>
-    <div class="gl-section-sub">What the cognitive layer of each case is trying to measure.</div>
-    <div class="gl-term-list"><div>
+  <section class="gl-section rd-sec" id="cognition">
+    <h2>Cognition</h2>
+    <p class="gl-section-sub">What the cognitive layer of each case is trying to measure.</p>
+    <div class="gl-term-list">
       <div class="gl-term" data-term="poor concentration">
-        <div class="gl-term-name">Poor concentration</div>
-        <div class="gl-term-def">difficulty focusing attention and sustaining the mental energy necessary to accomplish a task or goal.</div>
+        <h3 class="gl-term-name">Poor concentration</h3>
+        <div><p class="gl-term-def">difficulty focusing attention and sustaining the mental energy necessary to accomplish a task or goal.</p></div>
       </div>
       <div class="gl-term" data-term="distractibility">
-        <div class="gl-term-name">Distractibility</div>
-        <div class="gl-term-def">difficulty focusing on tasks, with attention being easily diverted by extraneous stimuli.</div>
+        <h3 class="gl-term-name">Distractibility</h3>
+        <div><p class="gl-term-def">difficulty focusing on tasks, with attention being easily diverted by extraneous stimuli.</p></div>
       </div>
       <div class="gl-term" data-term="impaired executive functioning">
-        <div class="gl-term-name">Impaired executive functioning</div>
-        <div class="gl-term-def">impairment in higher-level cognitive abilities, such as planning, sequencing, concept formation, abstracting and decision-making.</div>
+        <h3 class="gl-term-name">Impaired executive functioning</h3>
+        <div><p class="gl-term-def">impairment in higher-level cognitive abilities, such as planning, sequencing, concept formation, abstracting and decision-making.</p></div>
       </div>
       <div class="gl-term" data-term="perseveration">
-        <div class="gl-term-name">Perseveration</div>
-        <div class="gl-term-def">the persistent repetition of previously used words, phrases or details that are not responsive to the demands of the situation.</div>
+        <h3 class="gl-term-name">Perseveration</h3>
+        <div><p class="gl-term-def">the persistent repetition of previously used words, phrases or details that are not responsive to the demands of the situation.</p></div>
       </div>
       <div class="gl-term" data-term="impaired abstract thinking">
-        <div class="gl-term-name">Impaired abstract thinking</div>
-        <div class="gl-term-def">an inability to use concepts and to make and understand generalizations, such as the identifying the properties or pattern shared by a variety of specific items or events.</div>
+        <h3 class="gl-term-name">Impaired abstract thinking</h3>
+        <div><p class="gl-term-def">an inability to use concepts and to make and understand generalizations, such as the identifying the properties or pattern shared by a variety of specific items or events.</p></div>
       </div>
       <div class="gl-term" data-term="impaired judgement">
-        <div class="gl-term-name">Impaired judgement</div>
-        <div class="gl-term-def">a deficit in the capacity to make sound, reasoned and responsible decisions.</div>
+        <h3 class="gl-term-name">Impaired judgement</h3>
+        <div><p class="gl-term-def">a deficit in the capacity to make sound, reasoned and responsible decisions.</p></div>
       </div>
-    </div></div>
-  </div>
+    </div>
+  </section>
 
-  <div class="gl-section" id="risk" style="--gl-color:var(--danger);">
-    <div class="gl-section-head"><span class="gl-dot"></span><span class="text-card-title" style="font-size:var(--text-base)">Risk</span><span class="gl-section-count"></span></div>
-    <div class="gl-section-sub">Terms that carry clinical weight and are easy to use loosely.</div>
-    <div class="gl-term-list"><div>
+  <section class="gl-section rd-sec" id="risk">
+    <h2>Risk</h2>
+    <p class="gl-section-sub">Terms that carry clinical weight and are easy to use loosely.</p>
+    <div class="gl-term-list">
       <div class="gl-term" data-term="suicidal ideation">
-        <div class="gl-term-name">Suicidal ideation</div>
-        <div class="gl-term-def">thoughts, ideas or ruminations about the possibility of ending one’s life, ranging from thinking that one would be better off dead to formulation of elaborate plans.</div>
+        <h3 class="gl-term-name">Suicidal ideation</h3>
+        <div><p class="gl-term-def">thoughts, ideas or ruminations about the possibility of ending one’s life, ranging from thinking that one would be better off dead to formulation of elaborate plans.</p></div>
       </div>
       <div class="gl-term" data-term="non-suicidal self-injury">
-        <div class="gl-term-name">Non-suicidal self-injury</div>
-        <div class="gl-term-def">intentional self-inflicted injury to the body – most commonly cutting, scraping, burning, biting or hitting – with the expectation that the injury will lead to only minor physical harm.</div>
+        <h3 class="gl-term-name">Non-suicidal self-injury</h3>
+        <div><p class="gl-term-def">intentional self-inflicted injury to the body – most commonly cutting, scraping, burning, biting or hitting – with the expectation that the injury will lead to only minor physical harm.</p></div>
       </div>
-    </div></div>
-  </div>
+    </div>
+  </section>
 
-  <div class="gl-section" id="cddr-structure" style="--gl-color:var(--accent);">
-    <div class="gl-section-head"><span class="gl-dot"></span><span class="text-card-title" style="font-size:var(--text-base);">The parts of a CDDR diagnostic write-up</span><span class="gl-section-count"></span></div>
-    <div class="gl-section-sub">Every disorder in the CDDR manual is described using this same set of headings. Unlike the clinical sections above, the descriptions here are this course’s own summaries, not WHO wording.</div>
+  <section class="gl-section rd-sec" id="cddr-structure">
+    <h2>The parts of a CDDR diagnostic write-up</h2>
+    <p class="gl-section-sub">Every disorder in the CDDR manual is described using this same set of headings. Unlike the clinical sections above, the descriptions here are this course’s own summaries, not WHO wording.</p>
 
-    <div class="gl-term-list"><div>
+    <div class="gl-term-list">
 
       <div class="gl-term" data-term="essential required features">
-        <div class="gl-term-name">Essential (Required) Features</div>
-        <div class="gl-term-def">The features a clinician should expect to see in every case of the disorder – the closest thing CDDR has to "criteria," though written as clinical description rather than a rigid checklist.</div>
-        <div class="gl-term-example"><strong>In this course</strong> – the "Diagnostic criteria reproduced verbatim from World Health Organization…" text on each case's ICD-11 step is the Essential Features section for that disorder.</div>
+        <h3 class="gl-term-name">Essential (Required) Features</h3>
+        <div><p class="gl-term-def">The features a clinician should expect to see in every case of the disorder – the closest thing CDDR has to "criteria," though written as clinical description rather than a rigid checklist.</p><div class="gl-term-example"><strong>In this course</strong> – the "Diagnostic criteria reproduced verbatim from World Health Organization…" text on each case's ICD-11 step is the Essential Features section for that disorder.</div></div>
       </div>
 
       <div class="gl-term" data-term="additional clinical features">
-        <div class="gl-term-name">Additional Clinical Features</div>
-        <div class="gl-term-def">Features commonly seen in some, but not all, cases of the disorder – useful for recognition, but not required for the diagnosis to apply.</div>
+        <h3 class="gl-term-name">Additional Clinical Features</h3>
+        <div><p class="gl-term-def">Features commonly seen in some, but not all, cases of the disorder – useful for recognition, but not required for the diagnosis to apply.</p></div>
       </div>
 
       <div class="gl-term" data-term="boundary with normality threshold">
-        <div class="gl-term-name">Boundary with Normality (Threshold)</div>
-        <div class="gl-term-def">Where CDDR draws the line between an ordinary human experience (sadness, worry, unusual belief) and the disorder – the severity, duration, or impairment threshold that has to be crossed before a diagnosis is appropriate.</div>
+        <h3 class="gl-term-name">Boundary with Normality (Threshold)</h3>
+        <div><p class="gl-term-def">Where CDDR draws the line between an ordinary human experience (sadness, worry, unusual belief) and the disorder – the severity, duration, or impairment threshold that has to be crossed before a diagnosis is appropriate.</p></div>
       </div>
 
       <div class="gl-term" data-term="differential diagnosis boundaries other disorders">
-        <div class="gl-term-name">Differential Diagnosis (Boundaries with Other Disorders and Conditions)</div>
-        <div class="gl-term-def">How to tell this disorder apart from others it's commonly confused with, including other mental disorders and relevant medical conditions – the section that matters most when two diagnoses both seem to fit.</div>
+        <h3 class="gl-term-name">Differential Diagnosis (Boundaries with Other Disorders and Conditions)</h3>
+        <div><p class="gl-term-def">How to tell this disorder apart from others it's commonly confused with, including other mental disorders and relevant medical conditions – the section that matters most when two diagnoses both seem to fit.</p></div>
       </div>
 
       <div class="gl-term" data-term="course features">
-        <div class="gl-term-name">Course Features</div>
-        <div class="gl-term-def">How the disorder typically unfolds over time – onset pattern, typical duration, episodic vs. persistent course, and common trajectories.</div>
+        <h3 class="gl-term-name">Course Features</h3>
+        <div><p class="gl-term-def">How the disorder typically unfolds over time – onset pattern, typical duration, episodic vs. persistent course, and common trajectories.</p></div>
       </div>
 
       <div class="gl-term" data-term="developmental presentations">
-        <div class="gl-term-name">Developmental Presentations</div>
-        <div class="gl-term-def">How the disorder can look different at different ages – for instance, presentations more typical in children or adolescents versus adults.</div>
+        <h3 class="gl-term-name">Developmental Presentations</h3>
+        <div><p class="gl-term-def">How the disorder can look different at different ages – for instance, presentations more typical in children or adolescents versus adults.</p></div>
       </div>
 
       <div class="gl-term" data-term="culture related features">
-        <div class="gl-term-name">Culture-Related Features</div>
-        <div class="gl-term-def">How cultural context can shape how symptoms are expressed, interpreted, or reported, and what a clinician should account for across different cultural settings.</div>
+        <h3 class="gl-term-name">Culture-Related Features</h3>
+        <div><p class="gl-term-def">How cultural context can shape how symptoms are expressed, interpreted, or reported, and what a clinician should account for across different cultural settings.</p></div>
       </div>
 
       <div class="gl-term" data-term="sex gender related features">
-        <div class="gl-term-name">Sex- and/or Gender-Related Features</div>
-        <div class="gl-term-def">Known differences in presentation, prevalence, or expression of the disorder associated with sex or gender.</div>
+        <h3 class="gl-term-name">Sex- and/or Gender-Related Features</h3>
+        <div><p class="gl-term-def">Known differences in presentation, prevalence, or expression of the disorder associated with sex or gender.</p></div>
       </div>
 
-    </div></div>
-
-    <div class="gl-links" style="margin-top:14px;">
-      <a href="/cddr-guide.html">This course's CDDR criteria guide – what CDDR is, and a live ICD-11 search tool</a>
     </div>
 
-    <div style="margin-top:18px;">
-      <span class="text-card-title" style="font-size:var(--text-sm);">Selective bibliography</span>
-      <ul class="gl-refs">
+    <div class="rd-links"><a class="rd-link" href="/cddr-guide.html">This course's CDDR criteria guide – what CDDR is, and a live ICD-11 search tool</a>
+    </div>
+
+    <h3 class="gl-refs-h">Selective bibliography</h3>
+    <ul class="rd-refs">
         <li>Pezzella, A. (2022). The ICD-11 is now officially in effect. <em>World Psychiatry, 21</em>(2), 331–332. <a href="https://doi.org/10.1002/wps.20982" target="_blank" rel="noopener">https://doi.org/10.1002/wps.20982</a></li>
         <li>Kestel, D., &amp; Reed, G. M. (2024). Global launch of the ICD-11 Clinical Descriptions and Diagnostic Requirements (CDDR). <em>World Psychiatry, 23</em>(3), 310–311. <a href="https://doi.org/10.1002/wps.21223" target="_blank" rel="noopener">https://doi.org/10.1002/wps.21223</a></li>
         <li>Reed, G.M., First, M.B., Kogan, C.S., et al. (2019). Innovations and changes in the ICD-11 classification of mental, behavioural and neurodevelopmental disorders. <em>World Psychiatry, 18</em>(1), 3–19. <a href="https://doi.org/10.1002/wps.20611" target="_blank" rel="noopener">https://doi.org/10.1002/wps.20611</a></li>
       </ul>
-    </div>
-  </div>
+  </section>
 
   <p class="gl-attrib">
     Definitions in the clinical sections are reproduced from the symptom glossary of the World Health
@@ -413,15 +319,15 @@
     <a href="https://creativecommons.org/licenses/by-nc-nd/3.0/igo/" target="_blank" rel="noopener">CC BY-NC-ND 3.0 IGO</a>.
     Clinical terms not defined in that glossary are not listed rather than paraphrased. The final section, on the structure of a CDDR write-up, is written by this course and is not WHO text.
   </p>
+    </article>
+  </div>
 
 </div>
-
-<!-- theme-init.js is already loaded in <head>, where it must run before
-     the first paint; the second copy here was a duplicate request. -->
 
 <script>window.CLINCOG_SHELL = { activeNav: "icd-glossary", breadcrumb: [{ label: "ICD-11 glossary" }] };</script>
 <script src="/storage.js"></script>
 <script src="/icons.js"></script>
+<script src="/portraits.js"></script>
 <script src="/shell.js?v=3"></script>
 <script src="/a11y.js"></script>
 <script>
@@ -430,55 +336,47 @@
   const terms = Array.from(document.querySelectorAll('.gl-term'));
   const noResults = document.getElementById('gl-no-results');
   const sections = Array.from(document.querySelectorAll('.gl-section'));
-  const jump = document.getElementById('gl-jump');
+  const toc = document.querySelector('.rd-toc');
 
-  // Section labels and counts are read off the page rather than written
+  // Section names and counts are read off the page rather than written
   // twice, so adding a term cannot leave a stale number behind.
-  const chips = new Map();
-  sections.forEach((section) => {
-    const label = section.querySelector('.gl-section-head .text-card-title').textContent.trim();
-    const chip = jump.querySelector('[data-jump="' + section.id + '"]');
-    if (chip) {
-      chip.querySelector('.gl-jump-label').textContent = label;
-      chips.set(section.id, chip);
-    }
-  });
+  const links = new Map(sections.map((section) => {
+    const a = document.createElement('a'), name = document.createElement('span'), count = document.createElement('span');
+    a.href = '#' + section.id;
+    name.textContent = section.querySelector('h2').textContent.trim();
+    a.append(name, count);
+    toc.append(a);
+    return [section.id, { a, count }];
+  }));
 
   const render = (q) => {
     let total = 0;
     terms.forEach((term) => {
-      const haystack = (term.dataset.term + ' ' + term.textContent).toLowerCase();
-      const match = q === '' || haystack.includes(q);
+      const match = q === '' || (term.dataset.term + ' ' + term.textContent).toLowerCase().includes(q);
       term.classList.toggle('gl-hidden', !match);
       term.classList.toggle('gl-hit', match && q !== '');
       if (match) total += 1;
     });
     sections.forEach((section) => {
-      const n = section.querySelectorAll('.gl-term:not(.gl-hidden)').length;
-      section.style.display = n ? '' : 'none';
-      section.querySelector('.gl-section-count').textContent =
-        n + (q === '' ? '' : ' of ' + section.querySelectorAll('.gl-term').length);
-      const chip = chips.get(section.id);
-      if (chip) {
-        chip.querySelector('.gl-count').textContent = n;
-        chip.classList.toggle('gl-empty', n === 0);
-      }
+      const n = section.querySelectorAll('.gl-term:not(.gl-hidden)').length, link = links.get(section.id);
+      section.classList.toggle('gl-hidden', n === 0);
+      link.count.textContent = n;
+      link.a.classList.toggle('gl-empty', n === 0);
     });
     noResults.classList.toggle('on', total === 0 && q !== '');
-    return total;
   };
 
   input.placeholder = input.placeholder.replace('{0}', terms.length);
   render('');
-  input.addEventListener('input', () => render(input.value.trim().toLowerCase()));
+  const search = () => render(input.value.trim().toLowerCase());
+  input.addEventListener('input', search);
   // The library links to one term with ?q=...
   const asked = new URLSearchParams(location.search).get('q');
-  if (asked) { input.value = asked.slice(0, 80); render(input.value.trim().toLowerCase()); }
+  if (asked) { input.value = asked.slice(0, 80); search(); }
   // Escape clears, which is what a search field is expected to do.
-  input.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && input.value !== '') { input.value = ''; render(''); }
-  });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && input.value !== '') { input.value = ''; render(''); } });
 })();
 </script>
+<script src="/studio-pages.js"></script>
 </body>
 </html>

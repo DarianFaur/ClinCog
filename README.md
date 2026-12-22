@@ -164,6 +164,7 @@ public/
   studio.css          the Studio look, last stylesheet on every page
   studio-eval.*       one question at a time on the evaluation pages
   studio-talk.js      the interview page around the chat
+  studio-pages.*      the pages one reads: library, help, progress, benchmarks
   portraits.js        the four drawn patients
   storage.js          all client-side state (localStorage) lives here
   shell.js            the menu strip shared by every page

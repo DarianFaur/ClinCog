@@ -954,7 +954,7 @@ a:not([class]):focus-visible, .text-link:focus-visible {
 }
 
 /* ---- Announcements from the seminar leader (uvt.clincog.net, shell.js) ---- */
-.announce-stack { display: flex; flex-direction: column; gap: var(--sp-2); max-width: var(--shell-content-max, 1200px); margin: 0 auto calc(-1 * var(--sp-4)); padding: var(--sp-5) clamp(24px, 16px + 2vw, 48px) 0; }
+.announce-stack { display: flex; flex-direction: column; gap: var(--sp-2); max-width: var(--shell-content-max, 1360px); margin: 0 auto calc(-1 * var(--sp-4)); padding: var(--sp-5) clamp(24px, 16px + 2vw, 48px) 0; }
 @media (max-width: 1023px) { .announce-stack { padding: var(--sp-4) var(--sp-4) var(--sp-2); margin-bottom: 0; } }
 .announce { display: flex; align-items: flex-start; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-radius: var(--radius-md, 10px); background: var(--paper); box-shadow: inset 0 0 0 1px var(--border); color: var(--text-primary); font-size: 14px; line-height: 1.5; }
 .announce.is-important { background: var(--ink); color: var(--ink-text); box-shadow: none; }

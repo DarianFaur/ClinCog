@@ -89,10 +89,10 @@
     const assess = started
       ? `<a href="${talkNext ? m.eval : n.href}"${talkNext ? "" : ' class="is-next"'}>${s.complete || s.stage === "report" ? "Report" : "Assess"}</a>`
       : `<a href="${m.eval}" aria-disabled="true" title="Talk with ${m.patient} first">Assess</a>`;
-    return `<li class="st-poster${current && current.id === m.id ? " is-now" : ""}">
+    return `<li class="st-poster${current && current.id === m.id ? " is-now" : ""}" data-case="${m.id}">
       <div class="st-poster-head"><p>Week ${m.week}, ${DOMAIN[m.id].toLowerCase()}</p><h2>${m.patient}, ${m.age}</h2><p>${m.role}</p><p class="st-poster-state" data-case-state="${m.id}">${state}</p></div>
       <div class="st-poster-art">${ClinPortrait.svg(m.id, { size: 300, bare: true, decorative: true })}</div>
-      <div class="st-poster-bar" role="img" aria-label="${s.pct}% of the case done"><i style="width:${s.pct}%"></i></div>
+      <div class="st-poster-bar" role="img" aria-label="${s.pct}% of the case done"><span><i style="width:${s.pct}%"></i></span></div>
       <div class="st-poster-foot"><a href="${m.chat}"${talkNext ? ' class="is-next"' : ""}>Talk</a>${assess}</div>
     </li>`;
   }).join("");

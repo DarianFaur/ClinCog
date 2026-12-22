@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-studio-page="read" data-tone="orange">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
@@ -22,129 +22,57 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/components.css">
 <link rel="stylesheet" href="/shell.css">
-<style>
-  :root { --shell-content-max: 1080px; }
-
-  .ct-intro { margin-bottom: var(--sp-7); }
-
-  .ct-group-head { margin: var(--sp-8) 0 var(--sp-5); }
-  .ct-group-head:first-of-type { margin-top: 0; }
-  .ct-group-head h2 { font-size: var(--text-lg); font-weight: 600; letter-spacing: -.012em; margin: 4px 0 6px; }
-  .ct-group-head p { font-size: var(--text-sm); color: var(--text-secondary); margin: 0; }
-
-  /* minmax(0,1fr) rather than 1fr: a plain 1fr track refuses to shrink
-     below its content's minimum width and overflows narrow phones. */
-  .ct-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
-  .ct-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ct-grid-1 { grid-template-columns: minmax(0, 1fr); }
-  @media (max-width: 1000px) { .ct-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 860px) { .ct-grid, .ct-grid-3 { grid-template-columns: minmax(0, 1fr); } }
-
-  /* The single card in a row reads as a stray unless it uses the width:
-     art beside the text rather than above it. */
-  /* a.ct-card sets flex-direction: column and outranks a bare class, so
-     this selector has to match its specificity. */
-  a.ct-card.ct-card-wide { flex-direction: row; }
-  .ct-card-wide .ct-art { height: auto; width: 280px; flex-shrink: 0; border-bottom: none; border-right: 1px solid var(--border); }
-  @media (max-width: 700px) {
-    a.ct-card.ct-card-wide { flex-direction: column; }
-    .ct-card-wide .ct-art { width: auto; height: 132px; border-right: none; border-bottom: 1px solid var(--border); }
-  }
-
-  /* The whole card is the link, so the hit target is the card and not
-     just its title. */
-  a.ct-card {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    color: inherit;
-    overflow: hidden;
-    padding: 0;
-  }
-  a.ct-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  /* Illustration band. Each drawing is an original schematic of the
-     paradigm - a diagram of what the task asks you to do, not a
-     screenshot of any product's interface. */
-  .ct-art {
-    position: relative;
-    height: 132px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--domain-soft, var(--accent-soft));
-    border-bottom: 1px solid var(--border);
-  }
-  .ct-art svg { width: 190px; height: 92px; display: block; }
-  .ct-art-stroke { stroke: var(--domain-ink, var(--accent-ink)); }
-  .ct-art-fill { fill: var(--domain-ink, var(--accent-ink)); }
-
-  .ct-card-body { padding: var(--sp-5) var(--sp-5) var(--sp-6); display: flex; flex-direction: column; flex: 1; }
-  .ct-card-eyebrow {
-    display: flex; align-items: center; gap: 8px;
-    font-family: var(--font-mono);
-    font-size: var(--text-eyebrow-size);
-    letter-spacing: var(--text-eyebrow-spacing);
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-bottom: var(--sp-3);
-  }
-  .ct-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--domain-color, var(--accent)); }
-  .ct-card-title { font-size: var(--text-base); font-weight: 600; letter-spacing: -.008em; margin: 0 0 6px; }
-  .ct-card-desc { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.6; margin: 0; }
-
-</style>
 <link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/studio-pages.css">
 </head>
 <body>
 
 <div id="shell-content">
 
-  <p class="text-secondary ct-intro">
-    Every case closes with a cognitive task. Each page below covers one of them: what it asks the
-    person to do, what the score is meant to represent, the empirical literature behind it, and the
-    official source to go to next. These are starting points for your own reading, not substitutes
-    for the primary sources cited on each page.
-  </p>
+  <header class="rd-cover">
+    <div class="rd-cover-copy">
+      <a class="rd-up" href="/library.html">Library</a>
+      <h1>Cognitive tasks</h1>
+      <p class="rd-cover-sub">Every case closes with a cognitive task. Each page below covers one of them: what it asks the person to do, what the score is meant to represent, the empirical literature behind it, and the official source to go to next. These are starting points for your own reading, not substitutes for the primary sources cited on each page.</p>
+    </div>
+    <div class="rd-cover-art"><svg aria-hidden="true" viewBox="0 0 300 120"><path d="M30 95 100 30l70 55 90-60" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/><g fill="#fff"><circle cx="30" cy="95" r="24"/><circle cx="100" cy="30" r="24"/><circle cx="170" cy="85" r="24"/><circle cx="262" cy="26" r="24"/></g><g font-family="Outfit,sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#1d1d1f"><text x="30" y="103">1</text><text x="100" y="38">2</text><text x="170" y="93">3</text><text x="262" y="34">4</text></g></svg></div>
+  </header>
 
-  <div class="ct-group-head">
+
+  
+
+  <div class="rd-group">
     <span class="text-eyebrow">Batteries</span>
     <h2>Standardised test batteries</h2>
     <p>Commercial, licence-restricted instruments. The versions inside ClinCog are open re-implementations written for teaching, not the batteries themselves.</p>
   </div>
 
-  <div class="ct-grid">
+  <div class="rd-tiles">
 
-    <a class="card card-hoverable ct-card" href="/cognitive-matrics.html"
-       style="--domain-color:var(--domain-psychosis);--domain-soft:var(--domain-psychosis-soft);--domain-ink:var(--domain-psychosis-ink);">
-      <div class="ct-art">
-        <!-- Trail Making: numbered nodes joined in ascending order -->
+    <a class="rd-tile" data-case="schizophrenia" href="/cognitive-matrics.html">
+        <span class="rd-tile-who"><span data-portrait="schizophrenia" data-size="58" data-decorative></span>Dennis · Psychosis</span>
+        <h3>MATRICS Consensus Cognitive Battery</h3>
+        <p>The NIMH consensus battery for measuring cognitive change in schizophrenia: seven domains, ten tests. Dennis's case uses Trail Making A and Letter–Number Span.</p>
         <svg viewBox="0 0 190 92" role="img" aria-label="Numbered circles joined by a path in ascending order">
           <path class="ct-art-stroke" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 stroke-dasharray="4 5" d="M24 68 L58 24 L104 60 L150 20"/>
           <!-- opaque discs, drawn over the path so the dashes do not run
                through the numerals -->
-          <g class="ct-art-stroke" fill="var(--bg-surface)" stroke-width="2">
+          <g class="ct-art-stroke" fill="var(--c)" stroke-width="2">
             <circle cx="24" cy="68" r="11"/><circle cx="58" cy="24" r="11"/>
             <circle cx="104" cy="60" r="11"/><circle cx="150" cy="20" r="11"/>
           </g>
-          <g class="ct-art-fill" font-size="11" font-weight="700" font-family="monospace" text-anchor="middle">
+          <g class="ct-art-fill" font-size="11" font-weight="700" font-family="Outfit, sans-serif" text-anchor="middle">
             <text x="24" y="72">1</text><text x="58" y="28">2</text>
             <text x="104" y="64">3</text><text x="150" y="24">4</text>
           </g>
         </svg>
-      </div>
-      <div class="ct-card-body">
-        <div class="ct-card-eyebrow"><span class="ct-dot"></span>Dennis · Psychosis</div>
-        <h3 class="ct-card-title">MATRICS Consensus Cognitive Battery</h3>
-        <p class="ct-card-desc">The NIMH consensus battery for measuring cognitive change in schizophrenia: seven domains, ten tests. Dennis's case uses Trail Making A and Letter–Number Span.</p>
-      </div>
-    </a>
+      </a>
 
-    <a class="card card-hoverable ct-card" href="/cognitive-cantab.html"
-       style="--domain-color:var(--domain-mood);--domain-soft:var(--domain-mood-soft);--domain-ink:var(--domain-mood-ink);">
-      <div class="ct-art">
-        <!-- Spatial Working Memory: a search array of boxes, one holding a token -->
+    <a class="rd-tile" data-case="depression" href="/cognitive-cantab.html">
+        <span class="rd-tile-who"><span data-portrait="depression" data-size="58" data-decorative></span>Darren · Depression</span>
+        <h3>CANTAB</h3>
+        <p>Cambridge Neuropsychological Test Automated Battery. Darren's case uses Spatial Working Memory and One Touch Stockings of Cambridge, with the evidence on which deficits persist into remission.</p>
         <svg viewBox="0 0 190 92" role="img" aria-label="A grid of boxes, one of them holding a token">
           <g class="ct-art-stroke" fill="none" stroke-width="2">
             <rect x="26" y="18" width="30" height="24" rx="4"/><rect x="68" y="18" width="30" height="24" rx="4"/>
@@ -154,28 +82,22 @@
           <circle class="ct-art-fill" cx="83" cy="64" r="7"/>
           <path class="ct-art-stroke" fill="none" stroke-width="2" stroke-linecap="round" d="M154 30 v32 M148 56 l6 6 6-6"/>
         </svg>
-      </div>
-      <div class="ct-card-body">
-        <div class="ct-card-eyebrow"><span class="ct-dot"></span>Darren · Depression</div>
-        <h3 class="ct-card-title">CANTAB</h3>
-        <p class="ct-card-desc">Cambridge Neuropsychological Test Automated Battery. Darren's case uses Spatial Working Memory and One Touch Stockings of Cambridge, with the evidence on which deficits persist into remission.</p>
-      </div>
-    </a>
+      </a>
 
   </div>
 
-  <div class="ct-group-head">
+  <div class="rd-group">
     <span class="text-eyebrow">Paradigms</span>
     <h2>Individual experimental paradigms</h2>
     <p>Single tasks from the experimental literature rather than commercial batteries, each built natively into the case it belongs to.</p>
   </div>
 
-  <div class="ct-grid ct-grid-3">
+  <div class="rd-tiles">
 
-    <a class="card card-hoverable ct-card" href="/cognitive-dot-probe.html"
-       style="--domain-color:var(--domain-anxiety);--domain-soft:var(--domain-anxiety-soft);--domain-ink:var(--domain-anxiety-ink);">
-      <div class="ct-art">
-        <!-- Dot-probe: a word pair, then a probe replacing one of them -->
+    <a class="rd-tile" data-case="anxiety" href="/cognitive-dot-probe.html">
+        <span class="rd-tile-who"><span data-portrait="anxiety" data-size="58" data-decorative></span>Alex · Anxiety</span>
+        <h3>Dot-probe task</h3>
+        <p>A reaction-time measure of attentional bias towards threat: the probe replaces either the threatening or the neutral word, and the difference in response speed is the index.</p>
         <svg viewBox="0 0 190 92" role="img" aria-label="Two words side by side with a probe dot appearing behind one of them">
           <g class="ct-art-stroke" fill="none" stroke-width="2">
             <rect x="24" y="20" width="54" height="18" rx="4"/><rect x="112" y="20" width="54" height="18" rx="4"/>
@@ -189,36 +111,24 @@
           <circle class="ct-art-fill" cx="139" cy="66" r="6"/>
           <circle class="ct-art-stroke" fill="none" stroke-width="2" cx="51" cy="66" r="6" opacity=".3"/>
         </svg>
-      </div>
-      <div class="ct-card-body">
-        <div class="ct-card-eyebrow"><span class="ct-dot"></span>Alex · Anxiety</div>
-        <h3 class="ct-card-title">Dot-probe task</h3>
-        <p class="ct-card-desc">A reaction-time measure of attentional bias towards threat: the probe replaces either the threatening or the neutral word, and the difference in response speed is the index.</p>
-      </div>
-    </a>
+      </a>
 
-    <a class="card card-hoverable ct-card" href="/cognitive-stop-signal.html"
-       style="--domain-color:var(--domain-substance);--domain-soft:var(--domain-substance-soft);--domain-ink:var(--domain-substance-ink);">
-      <div class="ct-art">
-        <!-- Stop-signal: a go arrow interrupted by a stop signal -->
+    <a class="rd-tile" data-case="addiction" href="/cognitive-stop-signal.html">
+        <span class="rd-tile-who"><span data-portrait="addiction" data-size="58" data-decorative></span>Jordan · Substance use</span>
+        <h3>Stop-signal task</h3>
+        <p>A measure of response inhibition. SSRT estimates how long it takes to cancel an action already under way – with an honest account of how inconsistent the substance-use findings actually are.</p>
         <svg viewBox="0 0 190 92" role="img" aria-label="A go arrow interrupted by a stop signal">
           <path class="ct-art-stroke" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 d="M28 46 h74 M88 32 l14 14 -14 14"/>
           <circle class="ct-art-stroke" fill="none" stroke-width="2" cx="140" cy="46" r="20"/>
           <path class="ct-art-stroke" fill="none" stroke-width="2" stroke-linecap="round" d="M132 46 h16"/>
         </svg>
-      </div>
-      <div class="ct-card-body">
-        <div class="ct-card-eyebrow"><span class="ct-dot"></span>Jordan · Substance use</div>
-        <h3 class="ct-card-title">Stop-signal task</h3>
-        <p class="ct-card-desc">A measure of response inhibition. SSRT estimates how long it takes to cancel an action already under way – with an honest account of how inconsistent the substance-use findings actually are.</p>
-      </div>
-    </a>
+      </a>
 
-    <a class="card card-hoverable ct-card" href="/cognitive-apt.html"
-       style="--domain-color:var(--domain-substance);--domain-soft:var(--domain-substance-soft);--domain-ink:var(--domain-substance-ink);">
-      <div class="ct-art">
-        <!-- Alcohol Purchase Task: a demand curve falling as price rises -->
+    <a class="rd-tile" data-case="addiction" href="/cognitive-apt.html">
+        <span class="rd-tile-who"><span data-portrait="addiction" data-size="58" data-decorative></span>Jordan · Substance use</span>
+        <h3>Alcohol Purchase Task</h3>
+        <p>A behavioural-economics measure: how much a person says they would drink across a rising price ladder, summarised as intensity, breakpoint, Omax, Pmax and elasticity.</p>
         <svg viewBox="0 0 190 92" role="img" aria-label="A demand curve falling as price rises">
           <g class="ct-art-stroke" fill="none" stroke-width="2" stroke-linecap="round" opacity=".35">
             <path d="M34 16 v58 h122"/>
@@ -229,28 +139,22 @@
             <circle cx="40" cy="26" r="3.5"/><circle cx="96" cy="56" r="3.5"/><circle cx="150" cy="73" r="3.5"/>
           </g>
         </svg>
-      </div>
-      <div class="ct-card-body">
-        <div class="ct-card-eyebrow"><span class="ct-dot"></span>Jordan · Substance use</div>
-        <h3 class="ct-card-title">Alcohol Purchase Task</h3>
-        <p class="ct-card-desc">A behavioural-economics measure: how much a person says they would drink across a rising price ladder, summarised as intensity, breakpoint, Omax, Pmax and elasticity.</p>
-      </div>
-    </a>
+      </a>
 
   </div>
 
-  <div class="ct-group-head">
+  <div class="rd-group">
     <span class="text-eyebrow">Build your own</span>
     <h2>Making a task of your own</h2>
     <p>You do not need a licensed battery to run a reaction-time paradigm.</p>
   </div>
 
-  <div class="ct-grid ct-grid-1">
+  <div class="rd-tiles is-one">
 
-    <a class="card card-hoverable ct-card ct-card-wide" href="/cognitive-build-your-own.html"
-       style="--domain-color:var(--accent);--domain-soft:var(--accent-soft);--domain-ink:var(--accent-ink);">
-      <div class="ct-art">
-        <!-- An editor window: code on the left, a trial rendered on the right -->
+    <a class="rd-tile" data-tone="ink" href="/cognitive-build-your-own.html">
+        <span class="rd-tile-who">Open platforms</span>
+        <h3>Programming a cognitive task yourself</h3>
+        <p>PsyToolkit and the free alternatives to licensed batteries – what they can do, and the part that does not change with the platform: deciding what a score entitles you to say about a person.</p>
         <svg viewBox="0 0 190 92" role="img" aria-label="An editor window with code on one side and a trial on the other">
           <rect class="ct-art-stroke" fill="none" stroke-width="2" x="26" y="16" width="138" height="60" rx="6"/>
           <path class="ct-art-stroke" fill="none" stroke-width="2" d="M26 30 h138 M95 30 v46"/>
@@ -261,13 +165,7 @@
           <g class="ct-art-fill"><circle cx="34" cy="23" r="2.5"/><circle cx="43" cy="23" r="2.5"/><circle cx="52" cy="23" r="2.5"/></g>
           <path class="ct-art-stroke" fill="none" stroke-width="2" stroke-linecap="round" d="M116 46 h28 M136 38 l8 8 -8 8"/>
         </svg>
-      </div>
-      <div class="ct-card-body">
-        <div class="ct-card-eyebrow"><span class="ct-dot"></span>Open platforms</div>
-        <h3 class="ct-card-title">Programming a cognitive task yourself</h3>
-        <p class="ct-card-desc">PsyToolkit and the free alternatives to licensed batteries – what they can do, and the part that does not change with the platform: deciding what a score entitles you to say about a person.</p>
-      </div>
-    </a>
+      </a>
 
   </div>
 
@@ -276,7 +174,9 @@
 <script>window.CLINCOG_SHELL = { activeNav: "cognitive-tests", breadcrumb: [{ label: "Cognitive tasks" }] };</script>
 <script src="/storage.js"></script>
 <script src="/icons.js"></script>
+<script src="/portraits.js"></script>
 <script src="/shell.js?v=3"></script>
 <script src="/a11y.js"></script>
+<script src="/studio-pages.js"></script>
 </body>
 </html>

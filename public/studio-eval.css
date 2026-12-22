@@ -82,13 +82,13 @@ html.se-sheet .page.on .ctx-scroll-area, html.se-sheet .page.active .ctx-scroll-
 .se-q.is-mid { font-size: clamp(1.8rem, 1.2rem + 2.1vw, 3.4rem); line-height: 1.08; letter-spacing: -.035em; } .se-q.is-long { font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.2rem); line-height: 1.2; letter-spacing: -.025em; text-wrap: pretty; }
 .se-hint { font-size: 18px; line-height: 1.45; max-width: 80ch; }
 .is-sort.se-card { background: #1d1d1f; color: #fff; } .is-sort .se-q { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); line-height: 1.18; letter-spacing: -.025em; font-weight: 500 !important; text-wrap: pretty; } .is-sort .se-hint, .is-sort .se-kicker { color: #d9dae0; }
-.se-code { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; height: 1.5em; padding: 0 .3em; border-radius: .4em; background: #ffc933; color: #1d1d1f; font-size: .72em; font-weight: 700; letter-spacing: 0; vertical-align: .12em; }
+.se-code { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5em; height: 1.5em; padding: 0 .3em; border-radius: .4em; background: var(--sun); color: var(--sun-ink); font-size: .72em; font-weight: 700; letter-spacing: 0; vertical-align: .12em; }
 .is-scale.se-card { background: var(--mist); color: var(--text-primary); min-height: 510px; } .is-scale .se-answers { margin-top: auto; }
 .is-quiet.se-card { background: var(--mist); color: var(--text-primary); } .is-quiet .se-code { background: var(--ink); color: var(--ink-text); } .is-quiet .se-hint, .is-quiet .se-kicker { color: var(--text-secondary); }
 .se-answers { display: flex; flex-wrap: wrap; gap: 12px; }
 .se-a { cursor: pointer; font-family: var(--font-sans); } .se-a:focus-visible, .se-chip:focus-visible, .se-tool:focus-visible { outline: 4px solid currentColor; outline-offset: 3px; }
 .is-sort .se-a { min-height: 66px; padding: 10px 34px; border: 3px solid #fff; border-radius: 20px; background: transparent; color: #fff; font-size: 21px; font-weight: 600; }
-.is-sort .se-a:first-child { background: #ffc933; border-color: #ffc933; color: #1d1d1f; } .is-sort .se-a:nth-child(2) { background: #fff; color: #1d1d1f; }
+.is-sort .se-a:first-child { background: var(--sun); border-color: var(--sun); color: var(--sun-ink); } .is-sort .se-a:nth-child(2) { background: #fff; color: #1d1d1f; }
 .is-sort .se-a:hover { transform: translateY(-2px); } .is-sort .se-a[aria-pressed="true"] { box-shadow: 0 0 0 4px #1d1d1f, 0 0 0 8px #fff; }
 .is-sort.is-quiet .se-a { background: var(--paper); border-color: var(--ink); color: var(--text-primary); } .is-sort.is-quiet .se-a[aria-pressed="true"] { background: var(--ink); color: var(--ink-text); box-shadow: none; }
 .is-scale .se-answers { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 14px; align-items: end; }
@@ -100,11 +100,11 @@ html.se-sheet .page.on .ctx-scroll-area, html.se-sheet .page.active .ctx-scroll-
 .is-quiet .se-num { width: min(100%, 116px); font-size: 38px; background: var(--paper); color: var(--text-primary); } .is-quiet.is-scale .se-a:hover .se-num { background: var(--mist-strong); } .is-quiet.is-scale .se-a[aria-pressed="true"] .se-num { background: var(--ink); color: var(--ink-text); }
 .se-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .se-keys { font-size: 16px; }
 .se-card .btn-secondary { color: inherit; border-color: currentColor; } .se-card .btn-secondary:hover:not(:disabled) { background: rgba(128,128,128,.25); color: inherit; }
-.se-done.se-card { background: #ffc933; color: #1d1d1f; } .se-done h2 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.6rem); line-height: 1.03; outline: none; } .se-done .btn-sun { background: #1d1d1f; color: #fff; }
+.se-done.se-card { background: var(--sun); color: var(--sun-ink); } .se-done h2 { margin: 0; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.6rem); line-height: 1.03; outline: none; } .se-done .btn-sun { background: #1d1d1f; color: #fff; }
 
 /* ---- piles ---- */
 .se-piles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; align-items: stretch; }
-.se-pile { border-radius: 32px; padding: 22px; display: flex; flex-direction: column; gap: 9px; background: var(--mist); color: var(--text-primary); min-height: 190px; } .se-pile.p0 { background: #ffc933; color: #1d1d1f; } .se-pile.p2 { background: var(--paper); box-shadow: inset 0 0 0 3px var(--mist-strong); } .se-pile.is-other { grid-column: 1 / -1; min-height: 0; }
+.se-pile { border-radius: 32px; padding: 22px; display: flex; flex-direction: column; gap: 9px; background: var(--mist); color: var(--text-primary); min-height: 190px; } .se-pile.p0 { background: var(--sun); color: var(--sun-ink); } .se-pile.p2 { background: var(--paper); box-shadow: inset 0 0 0 3px var(--mist-strong); } .se-pile.is-other { grid-column: 1 / -1; min-height: 0; }
 .eval-layout .se-pile h3 { display: flex; justify-content: space-between; margin: 0 4px 4px; font: 600 26px/1.1 var(--font-sans); letter-spacing: -.02em; text-transform: none; color: inherit; } .se-empty { margin: 0 4px; font-size: 17px; }
 .se-pile.p2 .se-chip { background: var(--mist); }
 .se-chip { width: 100%; min-height: 56px; padding: 11px 18px; border: 0; border-radius: 18px; background: var(--paper); color: var(--text-primary); font: 500 17px/1.3 var(--font-sans); text-align: left; cursor: pointer; } .se-chip:hover { box-shadow: 0 0 0 3px currentColor; }
@@ -122,7 +122,7 @@ html.se-sheet .page.on .ctx-scroll-area, html.se-sheet .page.active .ctx-scroll-
 .eval-layout .nav-row, .eval-layout .btn-row { margin-top: 26px !important; gap: 12px; flex-wrap: wrap; }
 .eval-layout .ef-item:is(.ef-current, .ef-open) { transform: none !important; box-shadow: 0 0 0 4px var(--ink) !important; }
 .eval-layout :is(.layers, .layer-list) { gap: 18px !important; } .eval-layout :is(.layer-row, .layer-item):nth-child(n) { transform: none !important; box-shadow: none !important; border-radius: 32px !important; padding: 30px !important; min-height: 230px; }
-.eval-layout :is(.layer-row, .layer-item):nth-child(1) { background: #ffc933 !important; color: #1d1d1f !important; } .eval-layout :is(.layer-row, .layer-item):nth-child(2) { background: #1d1d1f !important; color: #fff !important; } .eval-layout :is(.layer-row, .layer-item):nth-child(3) { background: var(--mist) !important; color: var(--text-primary) !important; }
+.eval-layout :is(.layer-row, .layer-item):nth-child(1) { background: var(--sun) !important; color: var(--sun-ink) !important; } .eval-layout :is(.layer-row, .layer-item):nth-child(2) { background: #1d1d1f !important; color: #fff !important; } .eval-layout :is(.layer-row, .layer-item):nth-child(3) { background: var(--mist) !important; color: var(--text-primary) !important; }
 .eval-layout .layer-num { display: none !important; } .eval-layout :is(.lt, .layer-name) { font-size: 27px !important; font-weight: 600 !important; line-height: 1.1 !important; letter-spacing: -.025em !important; color: inherit !important; } .eval-layout :is(.ls, .layer-desc) { font-size: 18px !important; opacity: 1 !important; color: inherit !important; }
 .eval-layout textarea { border: 3px solid var(--ink) !important; border-radius: 22px !important; padding: 16px 20px !important; font-size: 18px !important; line-height: 1.5 !important; background: var(--paper) !important; color: var(--text-primary) !important; }
 /* The CANTAB table lost its last column in a narrow window; it scrolls now. */
@@ -139,7 +139,7 @@ html.se-sheet .page.on .ctx-scroll-area, html.se-sheet .page.active .ctx-scroll-
   .eval-layout :is(.rpt-section, .report-section) { transform: none !important; box-shadow: none !important; border: 0 !important; border-radius: 32px !important; background: var(--mist) !important; overflow: hidden; margin-bottom: 18px !important; }
   .eval-layout .rpt-section-head { background: none; padding: 0 !important; border: 0 !important; margin: 0 !important; box-shadow: none !important; color: inherit !important; }
   .eval-layout .se-band { padding: 24px 30px !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: #1d1d1f; color: #fff !important; }
-  .eval-layout .se-band.c-you { background: #ffc933; color: #1d1d1f !important; }
+  .eval-layout .se-band.c-you { background: var(--sun); color: var(--sun-ink) !important; }
   .eval-layout .report-section { padding: 24px !important; } .eval-layout .report-section .report-tool-card { background: var(--paper) !important; }
   .eval-layout .report-tool-card { padding: 0 !important; } .eval-layout .report-tool-card > :not(.se-band) { margin-left: 30px; margin-right: 30px; max-width: calc(100% - 60px); } .eval-layout .report-tool-card { padding-bottom: 26px !important; }
   /* The cover names the case already. */
@@ -160,7 +160,59 @@ html.se-sheet .page.on .ctx-scroll-area, html.se-sheet .page.active .ctx-scroll-
 }
 /* A finding is not an error, so it is never red: it is bold. */
 .eval-layout :is(.yes-cell, .ctab .imp, .ctab .brd, td.imp) { color: var(--text-primary) !important; font-weight: 700 !important; }
-.eval-layout .ss-fill.imp { background: var(--ink) !important; }
 /* Room for the score above its marker, next to "9 of 9 items answered". */
 .eval-layout .sev-head { margin-bottom: 30px; }
 @media (prefers-reduced-motion: reduce) { .is-sort .se-a:hover { transform: none; } }
+
+/* ---- the first step looks the same for all four patients ---- */
+html body .eval-layout :is(#pg0, #p1, #view-intro) .eval-work, html body :is(#pg0, #p1, #view-intro) .eval-work { max-width: 1240px !important; }
+html body :is(#pg0, #p1, #view-intro) .eval-work > :is(.eyebrow, p:first-child) { margin: 6px 0 8px !important; font: 500 17px/1.3 var(--font-sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text-secondary) !important; }
+html body :is(#pg0, #p1, #view-intro) .eval-work > :is(.lead, .page-tagline, .welcome-intro, h1 + p) { margin: 14px 0 0 !important; padding: 0 !important; font-size: 19px !important; line-height: 1.45 !important; color: var(--text-secondary) !important; max-width: 66ch !important; }
+html body :is(#pg0, #p1, #view-intro) .eval-work > :is(.layers, .layer-list) { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)) !important; margin: 28px 0 0 !important; padding: 0 !important; }
+html body :is(#pg0, #p1, #view-intro) :is(.lt, .layer-name) { display: block; font-size: 25px !important; font-weight: 600 !important; line-height: 1.12 !important; }
+html body :is(#pg0, #p1, #view-intro) :is(.ls, .layer-desc) { display: block; margin-top: 8px; font-size: 17px !important; font-weight: 400 !important; line-height: 1.4 !important; }
+html body :is(#pg0, #p1, #view-intro) .methodology-note { margin: 22px 0 0 !important; padding: 0 !important; border: 0 !important; font-size: 16px !important; color: var(--text-secondary) !important; max-width: 80ch; }
+html body :is(#pg0, #p1, #view-intro) .eval-work :is(.nav-row, .btn-row) { justify-content: flex-start !important; border: 0 !important; padding: 0 !important; }
+html body :is(#pg0, #p1, #view-intro) .eval-work > .btn-primary { margin-top: 26px !important; }
+html body .eval-layout :is(.btn, .btn-primary, .btn-secondary):not(.btn-sm):not(.report-print-btn) { min-height: 54px; padding: 10px 26px; border-radius: 18px; font-size: 17px; }
+/* The addiction page fills its outlined buttons; on the black card that hid the words. */
+html body .se-card .btn-secondary { background: transparent !important; color: inherit !important; border-color: currentColor !important; } html body .se-card .btn-secondary:hover:not(:disabled) { background: rgba(128,128,128,.25) !important; }
+/* One bar colour inside a case, whatever the score. */
+.eval-layout .ss-fill, .eval-layout .ss-fill.imp { background: var(--case-line) !important; }
+
+/* ---- readable on screen: nothing in an evaluation under 15px ---- */
+@media screen {
+  html[data-studio-page="assess"] { --text-xs: 15px; --text-sm: 16px; }
+  html body .eval-layout.eval-layout :is(.dx-sub, .cl, .cpill, .sev-band, .sev-answered, .sev-axis span, .dist-note, .rpt-note, .rpt-note *, .rpt-source, .rpt-source *, .canvas-footnote, .canvas-footnote *, .count-desc, .severity-pill, .score-meta, .score-meta *, .score-unit, .interp-q-label, .rpt-answer-q, .q, .kpi-label, .kpi-note, .score-pill, .chart-sub, .tbars-val, .metric-label, .score-interpretation, .instrument-badge, .tool-section-sub, .vignette-section-title, .hitop-scale-name, .callout, .callout *, .ncurve-key, .ncurve-key *) { font-size: 15px !important; line-height: 1.5; }
+  html body .eval-layout.eval-layout .report-doc :is(td, th), html body .eval-layout.eval-layout .ctab :is(td, th) { font-size: 16px !important; }
+  html body .eval-layout.eval-layout .report-doc :is(.rpt-section-body, .report-tool-card, .formulation-box) p:not([class]) { font-size: 16px !important; line-height: 1.55 !important; }
+  html body .eval-layout.eval-layout .sev-seg span, html body .eval-layout.eval-layout .sev-marker span, html body .eval-layout.eval-layout .sev-cut span { font-size: 13px !important; }
+  html body .eval-layout.eval-layout :is(label, .hint, h3 + p, .tool-section div) { font-size: max(15px, 1em); }
+  .eval-layout .btn-sm, .se-card .btn, .se-tools button { font-size: 16px !important; }
+}
+.shell-footer, .shell-footer a { font-size: 15px; }
+
+/* ---- report: one width, one edge ---- */
+@media screen {
+  html body .eval-layout.eval-layout .report-cols { margin: 0 !important; }
+  html body .eval-layout.eval-layout #reflect-block { padding: 0 0 28px !important; margin-top: 0 !important; }
+  html body .eval-layout.eval-layout #reflect-block > :not(.se-band) { margin-left: 30px !important; margin-right: 30px !important; width: auto; max-width: none; }
+  html body .eval-layout.eval-layout #reflect-block > .rpt-section-body { margin: 0 !important; }
+  .eval-layout .rpt-section > :is(p, .dp-ref):not(.se-band) { margin-left: 30px !important; margin-right: 30px !important; }
+  html body .eval-layout.eval-layout .rpt-section > p { font-size: 15px !important; line-height: 1.5 !important; }
+  html body .eval-layout.eval-layout .rpt-section > .interp-block { padding-left: 30px !important; padding-right: 30px !important; }
+  .eval-layout .report-doc .dp-ref { width: calc(100% - 60px); margin-top: 24px; border-collapse: collapse; }
+  .eval-layout .report-doc .dp-ref td { padding: 13px 16px 13px 0; border-bottom: 2px solid var(--mist-strong); text-align: left; } .eval-layout .report-doc .dp-ref td:not(:first-child) { width: 13%; white-space: nowrap; }
+  .report-print-btn { font-family: var(--font-sans) !important; font-weight: 600; }
+}
+/* Equal-width digits belong in tables; a single large number looks wrong with them. */
+.eval-layout :is(.sev-score strong, .count-num, .cn, .kpi-value, .metric-value, .score-big, .mini-stat-num, .se-num), .text-metric { font-variant-numeric: normal !important; }
+@media screen {
+  html body .eval-layout.eval-layout #pg4 .eval-work h3, html body #pg4 .eval-work h3 { font-size: 22px !important; font-weight: 600 !important; letter-spacing: -.02em !important; text-transform: none !important; color: var(--text-primary) !important; }
+  html body #pg4 .eval-work label, html body #p5 .eval-work label { font-size: 17px !important; font-weight: 500; }
+  html body #p3 .eval-work p, html body #p5 .eval-work td span, html body .report-doc .cl span, html body .report-doc td span { font-size: 15px; }
+  html body .eval-layout.eval-layout .report-doc .rpt-section div { font-size: max(15px, 1em); }
+}
+.eval-layout .ss-norm { background: var(--case-tint) !important; } .eval-layout .ctab .ss-bg { background-color: var(--paper); }
+/* The interview in the case sheet looks like the interview page. */
+.eval-layout .ctx-chat .chat-row.from-patient .chat-bubble { background: var(--case-tint) !important; color: var(--text-primary) !important; } .eval-layout .ctx-chat .chat-row.from-student .chat-bubble { background: var(--mist) !important; color: var(--text-primary) !important; }

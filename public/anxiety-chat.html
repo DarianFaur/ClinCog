@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-studio-page="talk">
+<html lang="en" data-studio-page="talk" data-case="anxiety">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
@@ -31,7 +31,7 @@
 
 <div id="shell-content">
   <section class="st-room" id="st-room" aria-label="Interview with Alex">
-    <div class="st-who" style="--c:var(--domain-anxiety-soft);--c-ink:var(--domain-anxiety-ink)">
+    <div class="st-who">
       <div class="st-who-text">
         <h1>Alex, 24</h1>
         <p class="st-who-summary" id="case-summary">Alex is a 24-year-old undergraduate student referred by their general practitioner because of long-standing difficulties with studying and with other people. In the first session Alex sits near the door, keeps their coat on and speaks quietly, glancing up only briefly, and asks at the start whether the session is being recorded. “I know it sounds silly,” Alex says, “but I just feel like everyone is watching me.”</p>
@@ -56,8 +56,12 @@
         <div id="chat-status" role="status" class="text-secondary"></div>
       </div>
     </div>
+
+    <!-- The diagnosis step takes the conversation's place, beside the patient. -->
+    <div class="st-dx" id="st-next">
+      <div class="st-talk-top"><button type="button" class="btn btn-secondary" id="st-back"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Back to Alex</button></div>
+    </div>
   </section>
-  <section class="st-next" id="st-next"></section>
 </div>
 
 <dialog class="st-dialog" id="case-dialog" aria-labelledby="case-dialog-h">

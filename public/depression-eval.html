@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-studio-page="assess">
+<html lang="en" data-studio-page="assess" data-case="depression">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
@@ -867,7 +867,7 @@ textarea.interp::placeholder,
 .reflect-block textarea::placeholder { color: var(--text-tertiary); }
 </style>
 <link rel="stylesheet" href="/alpha-eval.css">
-<style>:root { --case: var(--domain-mood); --case-soft: var(--domain-mood-soft); --case-ink: var(--domain-mood-ink); --case-line: var(--domain-mood-line); --case-tint: var(--domain-mood-tint);  --print-case-soft: #202020; --print-case-ink: #ffffff; --print-case-line: #202020; --print-case-tint: #e8e8e8; }</style>
+<style>:root { --case: var(--domain-mood); --case-soft: var(--domain-mood-soft); --case-ink: var(--domain-mood-ink); --case-line: var(--domain-mood-line); --case-tint: var(--domain-mood-tint);  --print-case-soft: #ffc933; --print-case-ink: #1d1d1f; --print-case-line: #1d1d1f; --print-case-tint: #fff3cc; }</style>
 <link rel="stylesheet" href="/studio.css">
 <link rel="stylesheet" href="/studio-eval.css">
 </head>
@@ -1227,7 +1227,7 @@ textarea.interp::placeholder,
     </div>
 
     <div class="callout" style="margin-bottom:28px;font-size:.8rem;">
-      The shaded green band = normal range (±1 SD). Bars left of centre line = below average. Red = significantly impaired; amber = borderline.<br><br>
+      The pale band is the normal range (±1 SD). Bars that end left of the centre line are below average; scores in bold are borderline or significantly impaired.<br><br>
       <strong>SWM</strong> - ability to retain and manipulate spatial information; sensitive to prefrontal executive control.<br>
       <strong>OTS</strong> - spatial planning and problem-solving (computerised Tower of London); assesses frontal executive function.
     </div>
@@ -2021,7 +2021,7 @@ function buildReport(){
   for(const it of items){const v=document.querySelector(`input[name="cddr_${it}"]:checked`);if(v&&v.value==='present'){n++;if(it==='a')coreLabels.push('Depressed mood');if(it==='b')coreLabels.push('Diminished interest');}}
   const dx=document.querySelector('input[name="sdx"]:checked')?.value;
   const dxMap={with:['Meets requirements for a Depressive Episode (6A70)','pos','✓'],without:['Does not meet requirements for a Depressive Episode (6A70)','neg','–']};
-  const[name,cls,icon]=dxMap[dx]||['-','neg','?'];
+  const[name,cls,icon]=dxMap[dx]||['No conclusion recorded','neg','?'];
   document.getElementById('r-dx').innerHTML=`<div class="dx-badge ${cls}"><span class="dx-icon">${icon}</span><div><div class="dx-name">${name}</div><div class="dx-sub">Student judgment, ICD-11 CDDR</div></div></div>`;
   const excl=document.querySelector('input[name="cddr_exclusion"]:checked')?.value||'';
   document.getElementById('r-counts').innerHTML=`<div class="count-cell"><div class="cn">${n}/10</div><div class="cl">Symptoms (a\u2013j)<br><span style="font-size:.7rem;color:var(--ink3)">${n>=CDDR_THRESHOLD?'\u2265 5 met':'5 required'}</span></div></div><div class="count-cell"><div class="cn">${coreLabels.length?'\u2713':'\u2717'}</div><div class="cl">Affective cluster<br><span style="font-size:.7rem;color:var(--ink3)">${coreLabels.join(', ')||'None'}</span></div></div>`;

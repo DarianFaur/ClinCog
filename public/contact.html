@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-studio-page="read" data-tone="sun">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,114 +19,37 @@
 <link rel="stylesheet" href="/components.css">
 <link rel="stylesheet" href="/shell.css">
 <link rel="icon" href="/favicon.svg">
-<style>
-  /* Prose-heavy page: narrow the column so running text fills its box. */
-  :root { --shell-content-max: 940px; }
-
-  .ct-lede { font-size: var(--text-base); color: var(--text-secondary); line-height: 1.7; margin: var(--sp-3) 0 var(--sp-7); }
-
-  /* Who you're writing to. Identity block built on the shared kv pattern:
-     a domain-tinted tile, the name, the role, and the address as a
-     selectable value rather than a link that hides what it is. */
-  .ct-person {
-    display: flex; gap: var(--sp-5); align-items: flex-start;
-    padding: 28px; margin-bottom: var(--sp-4);
-  }
-  .ct-person .icon-tile { width: 48px; height: 48px; border-radius: var(--radius-md); }
-  .ct-person .icon-tile svg { width: 22px; height: 22px; }
-  .ct-person-body { min-width: 0; flex: 1; }
-  .ct-person-name { font-size: var(--text-lg); font-weight: 600; letter-spacing: -.012em; color: var(--text-primary); }
-  .ct-person-role { font-size: var(--text-sm); color: var(--text-tertiary); margin-top: 2px; }
-  .ct-person-note { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.65; margin: var(--sp-4) 0 0; }
-  .ct-address-row { display: flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-4); flex-wrap: wrap; }
-  .ct-address {
-    font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-primary);
-    background: var(--bg-surface-alt); border-radius: var(--radius-sm); padding: 7px 12px;
-    user-select: all;
-  }
-  .ct-copy {
-    border: none; background: transparent; color: var(--text-secondary); cursor: pointer;
-    font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 500;
-    padding: 7px 12px; border-radius: var(--radius-pill);
-    transition: background var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard);
-  }
-  .ct-copy:hover { background: var(--bg-surface-alt); color: var(--text-primary); }
-
-  /* Form */
-  .ct-form-card { padding: 28px; }
-  .ct-field { margin-bottom: var(--sp-5); }
-  .ct-field:last-of-type { margin-bottom: var(--sp-6); }
-  .ct-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
-  @media (max-width: 640px) { .ct-two { grid-template-columns: 1fr; } }
-  .ct-label {
-    display: block; font-size: var(--text-xs); font-weight: 500;
-    letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary);
-    margin-bottom: var(--sp-2);
-  }
-  .ct-input, .ct-textarea {
-    width: 100%; box-sizing: border-box; border: none; border-radius: var(--radius-md);
-    background: var(--bg-surface-alt); color: var(--text-primary);
-    font-family: var(--font-sans); font-size: var(--text-base); line-height: 1.6;
-    padding: 13px 16px;
-  }
-  .ct-textarea { min-height: 170px; resize: vertical; }
-  .ct-input:focus, .ct-textarea:focus {
-    outline: 2px solid var(--accent); outline-offset: -2px; background: var(--bg-surface);
-  }
-  .ct-input::placeholder, .ct-textarea::placeholder { color: var(--text-tertiary); }
-
-  /* Topic picker, using the shared segmented control. */
-  .ct-topics { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-  .ct-topic {
-    border: none; cursor: pointer; font-family: var(--font-sans);
-    font-size: var(--text-sm); font-weight: 500; color: var(--text-secondary);
-    background: var(--bg-surface-alt); padding: 9px 16px; border-radius: var(--radius-pill);
-    transition: background var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard);
-  }
-  .ct-topic:hover { background: var(--border); color: var(--text-primary); }
-  .ct-topic[aria-pressed="true"] {
-    background: var(--domain-anxiety-soft); color: var(--domain-anxiety-ink); font-weight: 600;
-  }
-
-  .ct-actions { display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; }
-  .ct-hint { font-size: var(--text-sm); color: var(--text-tertiary); line-height: 1.5; flex: 1 1 260px; min-width: 0; }
-
-  .ct-sent { display: flex; gap: var(--sp-4); align-items: flex-start; }
-  .ct-sent .icon-tile { width: 44px; height: 44px; }
-  .ct-sent-title { font-size: var(--text-lg); font-weight: 600; letter-spacing: -.012em; color: var(--text-primary); }
-  .ct-sent-note { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.65; margin: var(--sp-2) 0 0; }
-
-  .ct-unconfigured .ct-person-note { margin-top: var(--sp-3); max-width: var(--measure); }
-  .ct-unconfigured code { font-family: var(--font-mono); font-size: var(--text-sm);
-    background: var(--bg-surface-alt); border-radius: var(--radius-sm); padding: 2px 6px; }
-
-  .ct-foot { font-size: var(--text-sm); color: var(--text-tertiary); line-height: 1.7; margin-top: var(--sp-6); }
-  .ct-foot a { color: var(--accent-ink); }
-
-  @media (max-width: 767px) {
-    .ct-person, .ct-form-card { padding: var(--sp-5); }
-    .ct-person { flex-direction: column; gap: var(--sp-4); }
-  }
-</style>
 <link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/studio-pages.css">
+<style>
+  .ct { max-width: 1000px; margin-top: 28px; } .ct [hidden] { display: none !important; }
+  .ct-person { display: flex; gap: 22px; align-items: flex-start; } .ct .icon-tile { width: 62px; height: 62px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: var(--c-ink); } .ct .icon-tile svg { width: 28px; height: 28px; }
+  .ct-person-body { flex: 1; min-width: 0; } .ct-person-name, .ct-sent-title { font-size: 28px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; } .ct-person-role { font-size: 17px; color: var(--text-secondary); } .rd-body :is(.ct-person-note, .ct-sent-note) { margin: 14px 0 0; font-size: 18px; }
+  .ct-address-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; } .ct-address { padding: 12px 18px; border-radius: 16px; background: var(--paper); font-size: 18px; font-weight: 500; user-select: all; overflow-wrap: anywhere; } .ct-copy { min-height: 50px; padding: 8px 18px; border: 3px solid var(--ink); border-radius: 16px; background: transparent; color: var(--text-primary); font: 600 17px/1.2 var(--font-sans); cursor: pointer; } .ct-copy:hover { background: var(--mist-strong); }
+  .ct-field + .ct-field { margin-top: 24px; } .ct-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 18px; }
+  .ct-input, .ct-textarea { width: 100%; box-sizing: border-box; min-height: 60px; padding: 14px 20px; border: 3px solid var(--ink); border-radius: 18px; background: var(--paper); color: var(--text-primary); font: 400 18px/1.5 var(--font-sans); } .ct-textarea { min-height: 190px; resize: vertical; } .ct-input:focus, .ct-textarea:focus { outline: 3px solid var(--accent); outline-offset: 2px; } .ct ::placeholder { color: var(--text-placeholder); opacity: 1; }
+  .ct-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px; } .ct-hint { flex: 1 1 260px; font-size: 16.5px; line-height: 1.45; color: var(--text-secondary); } .ct-sent { display: flex; gap: 22px; align-items: flex-start; }
+  .rd-body .ct-foot { margin-top: 26px; font-size: 16.5px; color: var(--text-secondary); } .ct code { padding: 2px 8px; border-radius: 8px; background: var(--paper); font-size: .92em; overflow-wrap: anywhere; }
+</style>
 </head>
 <body>
 
 <div id="shell-content">
 
-  <div style="margin-bottom:var(--sp-6);">
-    <p class="ct-lede">
-      Something unclear, something broken, or an idea for a case? Write to the person
-      who maintains this platform. Every message goes straight to a single inbox - there is
-      no ticket system and no one else in between.
-    </p>
-  </div>
+  <header class="rd-cover">
+    <div class="rd-cover-copy">
+      <h1>Contact</h1>
+      <p class="rd-cover-sub">Something unclear, something broken, or an idea for a case? Write to the person who maintains this platform. Every message goes straight to a single inbox - there is no ticket system and no one else in between.</p>
+    </div>
+    <div class="rd-cover-art"><svg aria-hidden="true" viewBox="0 0 300 200" fill="none"><path d="M30 20h170a26 26 0 0 1 26 26v58a26 26 0 0 1-26 26H92l-40 34v-34H30A26 26 0 0 1 4 104V46a26 26 0 0 1 26-26Z" fill="#1d1d1f"/><path d="M46 60h138M46 88h92" stroke="#ffc933" stroke-width="12" stroke-linecap="round"/><path d="M250 74h20a26 26 0 0 1 26 26v44a26 26 0 0 1-26 26h-10v26l-32-26h-52" stroke="#1d1d1f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </header>
 
+  <article class="rd-body ct">
   <!-- Nothing renders until /api/contact/info says who this instance writes
        to. An instance that was deployed without the contact secrets shows the
        notice below instead of a stranger's address. -->
-  <div class="card ct-unconfigured" id="ct-unconfigured" hidden>
-    <div class="card-body">
+  <div class="rd-panel ct-unconfigured" id="ct-unconfigured" hidden>
+    <div>
       <div class="ct-person-name">Contact is not set up on this instance</div>
       <p class="ct-person-note">
         Whoever deployed this copy of ClinCog has not set a contact address yet.
@@ -137,7 +60,7 @@
     </div>
   </div>
 
-  <div class="card ct-person" id="ct-person" hidden>
+  <div class="rd-panel ct-person" id="ct-person" hidden>
     <span class="icon-tile domain-anxiety" id="ct-person-icon"></span>
     <div class="ct-person-body">
       <div class="ct-person-name" id="ct-name-out">&nbsp;</div>
@@ -153,10 +76,10 @@
     </div>
   </div>
 
-  <div class="card ct-form-card" id="ct-form" hidden>
+  <div class="rd-panel ct-form-card" id="ct-form" hidden>
     <div class="ct-field">
-      <span class="ct-label">What is this about</span>
-      <div class="ct-topics" id="ct-topics" role="group" aria-label="Message topic">
+      <span class="rd-label">What is this about</span>
+      <div class="ct-topics rd-choice" id="ct-topics" role="group" aria-label="Message topic">
         <button type="button" class="ct-topic" data-topic="Question about a case" aria-pressed="false">Question about a case</button>
         <button type="button" class="ct-topic" data-topic="Something is broken" aria-pressed="false">Something is broken</button>
         <button type="button" class="ct-topic" data-topic="Suggestion" aria-pressed="false">Suggestion</button>
@@ -167,17 +90,17 @@
 
     <div class="ct-field ct-two">
       <div>
-        <label class="ct-label" for="ct-name">Your name</label>
+        <label class="rd-label" for="ct-name">Your name</label>
         <input class="ct-input" id="ct-name" type="text" autocomplete="name" placeholder="So a reply can be addressed to you">
       </div>
       <div>
-        <label class="ct-label" for="ct-email">Your email</label>
+        <label class="rd-label" for="ct-email">Your email</label>
         <input class="ct-input" id="ct-email" type="email" autocomplete="email" placeholder="So a reply can reach you">
       </div>
     </div>
 
     <div class="ct-field">
-      <label class="ct-label" for="ct-message">Message</label>
+      <label class="rd-label" for="ct-message">Message</label>
       <textarea class="ct-textarea" id="ct-message"
         placeholder="If something went wrong, it helps to say which case and which step you were on."></textarea>
     </div>
@@ -194,6 +117,7 @@
     arrives, there is just no way to answer it. If sending fails for any reason, the button
     switches to <strong>Copy message</strong> so you can paste it into your own email instead.
   </p>
+  </article>
 
 </div>
 

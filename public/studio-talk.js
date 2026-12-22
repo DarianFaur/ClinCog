@@ -1,15 +1,15 @@
 // ============================================================
 // studio-talk.js - the parts of the interview page around the chat:
-// the case dialog, the full-window view, the way down to the ICD-11
-// step, and the room's height when the accessibility menu zooms.
+// the case dialog, the full-window view, the ICD-11 step that takes the
+// conversation's place, and the room's height when the page is zoomed.
 // The conversation itself is chat.js, unchanged.
 // ============================================================
 (function () {
   const $ = (id) => document.getElementById(id);
   const talk = $("chat-card"), chat = $("chat"), full = $("chat-fullscreen-btn"), dialog = $("case-dialog");
 
-  // icd-select.js puts its card at the end of the page; give it its band.
-  const picker = document.querySelector(".icd-picker");
+  // icd-select.js puts its card at the end of the page; it belongs here.
+  const room = $("st-room"), picker = document.querySelector(".icd-picker");
   if (picker) $("st-next").append(picker);
 
   $("case-open").addEventListener("click", () => dialog.showModal());
@@ -25,20 +25,29 @@
   full.addEventListener("click", () => setFull(!talk.classList.contains("is-fullscreen")));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && talk.classList.contains("is-fullscreen")) setFull(false); });
 
-  $("st-ready").addEventListener("click", () => {
+  // Conversation or diagnosis. The address carries the choice, so the
+  // browser's Back button returns to the conversation.
+  function show(dx, focus) {
     if (!picker) return;
-    setFull(false);
-    picker.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (dx) setFull(false);
+    room.classList.toggle("is-dx", dx);
+    if (!dx) chat.scrollTop = chat.scrollHeight;
+    if (!focus) return;
+    if (!dx) { $("st-ready").focus({ preventScroll: true }); return; }
     // The WHO widget disables its field when it cannot sign in; a keyboard
     // user should still land on this step.
     const input = picker.querySelector(".ctw-input");
     picker.tabIndex = -1;
     (input && !input.disabled && input.offsetParent ? input : picker).focus({ preventScroll: true });
-  });
+  }
+  $("st-ready").addEventListener("click", () => { history.pushState(null, "", "#diagnosis"); show(true, true); });
+  $("st-back").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); show(false, true); });
+  window.addEventListener("popstate", () => show(location.hash === "#diagnosis", true));
+  show(location.hash === "#diagnosis", false);
 
   // Page zoom multiplies 100dvh as well; the room divides it back out so the
   // question field stays on screen.
-  const html = document.documentElement, room = $("st-room");
+  const html = document.documentElement;
   const zoom = () => room.style.setProperty("--st-zoom", parseFloat(html.style.zoom) || 1);
   zoom();
   new MutationObserver(zoom).observe(html, { attributes: true, attributeFilter: ["style"] });

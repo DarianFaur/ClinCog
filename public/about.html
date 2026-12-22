@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-studio-page="read" data-tone="sun">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
@@ -22,47 +22,47 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/components.css">
 <link rel="stylesheet" href="/shell.css">
-<style>
-  /* Prose-heavy page: narrow the column so running text fills its box
-     instead of stopping short inside a wide one. */
-  :root { --shell-content-max: 940px; }
-
-  .about-meta { margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--border); font-size: var(--text-xs); color: var(--text-tertiary); line-height: 1.8; }
-</style>
 <link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/studio-pages.css">
 </head>
 <body>
 
 <div id="shell-content">
 
-  <div style="margin-bottom:var(--sp-5);">
-    <span class="text-eyebrow">About</span>
-    <h2 class="text-page-title" style="font-size:var(--text-lg);margin-top:4px;">ClinCog</h2>
-  </div>
+  <header class="rd-cover">
+    <div class="rd-cover-copy">
+      <h1>About the course</h1>
+      <p class="rd-cover-full">ClinCog</p>
+    </div>
+    <div class="rd-cover-art"><div class="rd-four" aria-hidden="true"><span data-portrait="schizophrenia" data-size="120" data-decorative></span><span data-portrait="depression" data-size="120" data-decorative></span><span data-portrait="anxiety" data-size="120" data-decorative></span><span data-portrait="addiction" data-size="120" data-decorative></span></div></div>
+  </header>
 
-  <div class="card"><div class="card-body">
-    <p class="text-secondary" style="margin:0 0 var(--sp-4);">
+  <div class="rd">
+    <nav class="rd-toc" aria-label="On this page"></nav>
+    <article class="rd-body">
+      <section class="rd-sec">
+      <p class="rd-lead">
       ClinCog is a teaching platform for psychopathology and clinical
       assessment: students work through the same clinical case from three
       angles - categorical, dimensional, and cognitive - and see how the
       framework they use changes what they notice. It is written for any
       instructor teaching psychopathology, not for one course.
-    </p>
-    <p class="text-secondary" style="margin:0 0 var(--sp-4);">
+      </p>
+      <p>
       It was originally created by Darian Faur for the <em>Introduction to Clinical Cognitive Science</em>
       module in the <a href="https://fpse.uvt.ro/psihologie-cognitive-science/" target="_blank" rel="noopener">Psychology &ndash; Cognitive Science</a> programme at the Faculty of Psychology and
       Educational Sciences, West University of Timișoara, and has since been generalised so that
       any psychopathology module can adopt it.
-    </p>
-    <p class="text-secondary" style="margin:0 0 var(--sp-4);">
+      </p>
+      <p>
       Conceptualization conversations are grounded strictly in each case's
       written file; the model in the chat cannot invent symptoms, events, or
       details beyond what's documented. Evaluations (ICD-11 diagnostic
       criteria, dimensional questionnaires, self-administered cognitive
       tasks) are static and identical for every student, so what's being
       assessed is your understanding, not the luck of a conversation.
-    </p>
-    <p class="text-secondary" style="margin:0;">
+      </p>
+      <p>
       Your name, ratings, reflections and a copy of your conversations are kept only
       in this browser, on this device, and you can carry them to another machine
       with the backup file on the <a href="/progress.html">My progress</a> page.
@@ -70,23 +70,25 @@
       the language-model company that plays the patient. The
       <a href="/help.html#privacy">how to use</a> page explains which company, and
       what it does with the conversation.
-    </p>
+      </p>
+      </section>
 
-    <div class="about-meta">
-      Version 1.0.0<br>
+    <div class="rd-note rd-meta">Version 1.0.0<br>
       A teaching platform for clinical psychology and psychopathology courses<br>
       © 2026 ClinCog. Built for classroom use.<br><br>
       Originally created at <a href="https://clincog.net">clincog.net</a> - this
-      instance may be a self-hosted deployment of the same open-source project.
-    </div>
-  </div></div>
+      instance may be a self-hosted deployment of the same open-source project.</div>
+    </article>
+  </div>
 
 </div>
 
 <script>window.CLINCOG_SHELL = { activeNav: "about", breadcrumb: [{ label: "About the course" }] };</script>
 <script src="/storage.js"></script>
 <script src="/icons.js"></script>
+<script src="/portraits.js"></script>
 <script src="/shell.js?v=3"></script>
 <script src="/a11y.js"></script>
+<script src="/studio-pages.js"></script>
 </body>
 </html>

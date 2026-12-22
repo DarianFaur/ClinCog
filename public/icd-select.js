@@ -163,6 +163,9 @@
         // documented mobile fix specifically, just the only other
         // "simplify the layout" lever the official settings expose.
         wordsAvailable: false,
+        // The small on-screen keyboard is for characters a search here
+        // does not need.
+        enableKeyboard: false,
       },
       {
         getNewTokenFunction: async () => {

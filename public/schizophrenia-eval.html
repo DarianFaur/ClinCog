@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-studio-page="assess">
+<html lang="en" data-studio-page="assess" data-case="schizophrenia">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
@@ -844,7 +844,7 @@ textarea.interp::placeholder,
 .reflect-block textarea::placeholder { color: var(--text-tertiary); }
 </style>
 <link rel="stylesheet" href="/alpha-eval.css">
-<style>:root { --case: var(--domain-psychosis); --case-soft: var(--domain-psychosis-soft); --case-ink: var(--domain-psychosis-ink); --case-line: var(--domain-psychosis-line); --case-tint: var(--domain-psychosis-tint);  --print-case-soft: #fbe1d1; --print-case-ink: #5d2a1a; --print-case-line: #5d2a1a; --print-case-tint: #fbe1d1; }</style>
+<style>:root { --case: var(--domain-psychosis); --case-soft: var(--domain-psychosis-soft); --case-ink: var(--domain-psychosis-ink); --case-line: var(--domain-psychosis-line); --case-tint: var(--domain-psychosis-tint);  --print-case-soft: #2b68e0; --print-case-ink: #ffffff; --print-case-line: #2459cf; --print-case-tint: #dfe9fd; }</style>
 <link rel="stylesheet" href="/studio.css">
 <link rel="stylesheet" href="/studio-eval.css">
 </head>
@@ -1085,7 +1085,7 @@ textarea.interp::placeholder,
     </div>
 
     <div class="callout" style="margin-bottom:28px;font-size:.8rem;">
-      <strong>Fictional results.</strong> These values belong to the case; the z-scores (mean 0, SD 1) are part of the case and were not computed from a published normative sample. The shaded green band = normal range (±1 SD). Bars left of centre line = below average. Red = significantly impaired; amber = borderline.<br><br>
+      <strong>Fictional results.</strong> These values belong to the case; the z-scores (mean 0, SD 1) are part of the case and were not computed from a published normative sample. The pale band is the normal range (±1 SD). Bars that end left of the centre line are below average; scores in bold are borderline or significantly impaired.<br><br>
       <strong>Trail Making Test (Part A)</strong> - connect numbered circles in ascending order as quickly as possible; a pure measure of visuomotor processing speed, frequently slowed in first-episode psychosis independent of task complexity.<br>
       <strong>Letter–Number Span</strong> - hold and mentally reorder increasingly long strings of letters and numbers; taps working memory capacity, one of the most consistently impaired domains in schizophrenia.
     </div>
@@ -1743,7 +1743,7 @@ function buildReport() {
   const dx = dxEl ? dxEl.value : null;
 
   const dxMap = { with: ['Meets requirements for Schizophrenia (6A20)','pos','\u2713'], without: ['Does not meet requirements for Schizophrenia (6A20)','neg','\u2013'] };
-  const picked = dxMap[dx] || ['-','neg','?'];
+  const picked = dxMap[dx] || ['No conclusion recorded','neg','?'];
   document.getElementById('r-dx').innerHTML = '<div class="dx-badge ' + picked[1] + '"><span class="dx-icon">' + picked[2] + '</span><div><div class="dx-name">' + picked[0] + '</div><div class="dx-sub">Student judgment, ICD-11 CDDR</div></div></div>';
 
   document.getElementById('r-counts').innerHTML =

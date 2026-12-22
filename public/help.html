@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-studio-page="read" data-tone="sun">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
@@ -22,91 +22,101 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/components.css">
 <link rel="stylesheet" href="/shell.css">
-<style>
-  /* Prose-heavy page: narrow the column so running text fills its box
-     instead of stopping short inside a wide one. */
-  :root { --shell-content-max: 940px; }
-
-  .help-num {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 22px; height: 22px; border-radius: 50%; background: var(--domain-anxiety-soft);
-    color: var(--domain-anxiety-ink); font-size: var(--text-xs); font-weight: 600; margin-right: 8px; flex-shrink: 0;
-  }
-  .help-section-title { display: flex; align-items: center; margin-bottom: 8px; }
-  .help-note { margin-top: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--bg-surface-alt); border-radius: var(--radius-md); font-size: var(--text-xs); color: var(--text-secondary); }
-  .help-list { margin: 0; padding-left: 20px; color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.8; }
-</style>
 <link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/studio-pages.css">
+<style>
+  .hp { position: relative; padding-left: 84px; } .hp-num { position: absolute; left: 0; top: -8px; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: var(--c-ink); font-size: 26px; font-weight: 600; }
+  .help-list { margin: 0; padding-left: 22px; } .help-list li + li { margin-top: 10px; } .hp-btn { margin-top: 22px; }
+  @media (max-width: 640px) { .hp { padding-left: 0; } .hp-num { position: static; margin-bottom: 12px; } }
+</style>
 </head>
 <body>
 
 <div id="shell-content">
 
-  <div style="margin-bottom:var(--sp-6);">
-    <span class="text-eyebrow">Guide</span>
-    <h2 class="text-page-title" style="font-size:var(--text-lg);margin-top:4px;">How to use ClinCog</h2>
-    <p class="text-secondary" style="margin-top:8px;">Everything you need to know to get through a week's case smoothly - five minutes, once, and you're set for the rest of the term.</p>
-  </div>
+  <header class="rd-cover no-art-small">
+    <div class="rd-cover-copy">
+      <h1>Help</h1>
+      <p class="rd-cover-full">How to use ClinCog</p>
+      <p class="rd-cover-sub">Everything you need to know to get through a week's case smoothly - five minutes, once, and you're set for the rest of the term.</p>
+    </div>
+    <div class="rd-cover-art"><p class="rd-cover-aa" aria-hidden="true">?</p></div>
+  </header>
 
-  <div class="card" style="margin-bottom:var(--sp-4);"><div class="card-body">
-    <div class="help-section-title"><span class="help-num">1</span><span class="text-card-title">Set your name, once</span></div>
-    <p class="text-secondary" style="margin:0;">The first time you open ClinCog, it asks for your first name. This personalizes the site and lets it recognize you the next time you visit - nothing more.</p>
-  </div></div>
+  <div class="rd">
+    <nav class="rd-toc" aria-label="On this page"></nav>
+    <article class="rd-body">
+      <section class="rd-sec hp" id="step-1">
+      <span class="hp-num" aria-hidden="true">1</span>
+      <h2>Set your name, once</h2>
+      <p>The first time you open ClinCog, it asks for your first name. This personalizes the site and lets it recognize you the next time you visit - nothing more.</p>
+      </section>
 
-  <div class="card" style="margin-bottom:var(--sp-4);"><div class="card-body">
-    <div class="help-section-title"><span class="help-num">2</span><span class="text-card-title">Conceptualize: talk to the patient</span></div>
-    <p class="text-secondary" style="margin:0;">Each case opens with a short written summary, followed by a chat where you interview the patient directly - ask about onset, duration, severity, anything relevant to building your own clinical picture. You have up to 20 exchanges per case. The patient can only discuss what's documented in their file; if you ask about something outside it, they'll say so rather than invent an answer.</p>
-  </div></div>
+      <section class="rd-sec hp" id="step-2">
+      <span class="hp-num" aria-hidden="true">2</span>
+      <h2>Conceptualize: talk to the patient</h2>
+      <p>Each case opens with a short written summary, followed by a chat where you interview the patient directly - ask about onset, duration, severity, anything relevant to building your own clinical picture. You have up to 20 exchanges per case. The patient can only discuss what's documented in their file; if you ask about something outside it, they'll say so rather than invent an answer.</p>
+      </section>
 
-  <div class="card" style="margin-bottom:var(--sp-4);"><div class="card-body">
-    <div class="help-section-title"><span class="help-num">3</span><span class="text-card-title">Evaluate: apply the three instruments</span></div>
-    <p class="text-secondary" style="margin:0;">Once you're done exploring, move to that case's evaluation page - a categorical interview (ICD-11 diagnostic criteria), a dimensional questionnaire, and a cognitive task. For the cognitive task, you're the one being measured, not the patient; use your own result as a point of comparison, not a diagnosis.</p>
-  </div></div>
+      <section class="rd-sec hp" id="step-3">
+      <span class="hp-num" aria-hidden="true">3</span>
+      <h2>Evaluate: apply the three instruments</h2>
+      <p>Once you're done exploring, move to that case's evaluation page - a categorical interview (ICD-11 diagnostic criteria), a dimensional questionnaire, and a cognitive task. For the cognitive task, you're the one being measured, not the patient; use your own result as a point of comparison, not a diagnosis.</p>
+      </section>
 
-  <div class="card" style="margin-bottom:var(--sp-4);"><div class="card-body">
-    <div class="help-section-title"><span class="help-num">4</span><span class="text-card-title">Your progress is saved automatically</span></div>
-    <p class="text-secondary" style="margin:0;">Every conversation is saved as you go. Close the tab, come back tomorrow, and you'll find each case exactly where you left it. If you want a clean slate, <a href="/dashboard.html">Restart all progress</a> on the dashboard clears every case at once; there is no way to wipe a single interview by accident.</p>
-    <div class="help-note">This all happens in this specific browser, on this specific device. Switching browsers (e.g. Chrome → Safari) or devices starts that case fresh - so stick to one browser and one device for the whole term.</div>
-    <p class="text-secondary" style="margin:var(--sp-4) 0 0;">If you do need to change device, or you are about to clear your browsing data, go to <a href="/progress.html">My progress</a> and use <strong>Download backup</strong>. That gives you a small file holding every conversation, rating and reflection; <strong>Restore from a file</strong> on the other machine puts it all back. The file never contains API keys, so it is safe to email to yourself.</p>
-  </div></div>
+      <section class="rd-sec hp" id="step-4">
+      <span class="hp-num" aria-hidden="true">4</span>
+      <h2>Your progress is saved automatically</h2>
+      <p>Every conversation is saved as you go. Close the tab, come back tomorrow, and you'll find each case exactly where you left it. If you want a clean slate, <a href="/dashboard.html">Restart all progress</a> on the dashboard clears every case at once; there is no way to wipe a single interview by accident.</p>
+      <div class="rd-note">This all happens in this specific browser, on this specific device. Switching browsers (e.g. Chrome → Safari) or devices starts that case fresh - so stick to one browser and one device for the whole term.</div>
+      <p>If you do need to change device, or you are about to clear your browsing data, go to <a href="/progress.html">My progress</a> and use <strong>Download backup</strong>. That gives you a small file holding every conversation, rating and reflection; <strong>Restore from a file</strong> on the other machine puts it all back. The file never contains API keys, so it is safe to email to yourself.</p>
+      </section>
 
-  <div class="card" style="margin-bottom:var(--sp-4);"><div class="card-body">
-    <div class="help-section-title"><span class="help-num">5</span><span class="text-card-title">If something looks broken</span></div>
-    <ul class="help-list">
+      <section class="rd-sec hp" id="step-5">
+      <span class="hp-num" aria-hidden="true">5</span>
+      <h2>If something looks broken</h2>
+      <ul class="help-list">
       <li>Refresh the page before assuming something's wrong - most display hiccups clear on reload.</li>
       <li>If a chat reply fails, it won't count against your 20 exchanges - just try again.</li>
       <li>Still stuck? <a href="/contact.html">Write to the person who maintains this platform</a> - say which case and which step you were on.</li>
       <li>Before clearing your browsing data or reinstalling a browser, take a backup from <a href="/progress.html">My progress</a>. Clearing site data erases everything ClinCog has stored, and there is no copy on any server.</li>
-    </ul>
-  </div></div>
+      </ul>
+      </section>
 
-  <div class="card" style="margin-bottom:var(--sp-4);" id="privacy"><div class="card-body">
-    <div class="help-section-title"><span class="help-num">6</span><span class="text-card-title">What happens to what you type</span></div>
-    <p class="text-secondary" style="margin:0 0 var(--sp-3);">Your name, your ratings, your reflections and a copy of your conversations are kept only in this browser, on this device. None of it is stored on a ClinCog server.</p>
-    <p class="text-secondary" style="margin:0 0 var(--sp-3);"><strong>What the server does keep is a usage count, never the words.</strong> For each reply a patient gives, ClinCog records when it happened, which case, which model, how long it took and how many tokens (pieces of text) it used - not what was said. On a course instance such as uvt.clincog.net that record is kept under your student number, together with how many exchanges you have used with each patient, so the limits hold on every device you use. On the public site it is kept under a random code your browser makes up, which says nothing about who you are. Only the person running the instance can see these records, and they are deleted after 90 days.</p>
-    <p class="text-secondary" style="margin:0 0 var(--sp-3);"><strong>How ClinCog is used.</strong> The first time you open the app, a short notice explains that ClinCog also records how it is used: the time you spend active on its pages, how many messages you exchange with each patient and how long they are (in characters), which steps of each case you reach, whether you use a phone or a computer, and your answers to any short questionnaire, which you can always skip. This is kept under your student number on a course instance, under the random browser code on the public site - never what you or the patients write - until the person running the instance deletes it; on a course instance, ask your seminar leader to delete yours. You can read the notice again from “Your data” at the bottom of every page.</p>
-    <p class="text-secondary" style="margin:0 0 var(--sp-3);"><strong>The chat is the exception.</strong> Each message you send to a patient - together with the earlier messages in that conversation and the case vignette - goes through ClinCog&rsquo;s server to the company whose language model plays the patient. ClinCog&rsquo;s server passes it on without keeping a copy, and your name is not sent. Which company that is depends on where you use ClinCog: on a course instance such as uvt.clincog.net, whichever of Anthropic (Claude), Google (Gemini) or OpenAI your instructor has chosen; Google (Gemini) on the public site, clincog.net; and, on a copy adopted by an instructor with their own key, whichever of Anthropic, Google or OpenAI that instructor chose.</p>
-    <p class="text-secondary" style="margin:0 0 var(--sp-3);">Under the terms that apply to how ClinCog uses them, none of the three uses these conversations to train its models. Each keeps them for a limited time to detect misuse: OpenAI for up to 30 days, Google for a limited period, and Anthropic for up to two years if a conversation is flagged for breaking its usage policy.</p>
-    <p class="text-secondary" style="margin:0 0 var(--sp-3);"><strong>So treat the chat as a place other people could read.</strong> Don&rsquo;t type real names, details about real people, or anything about your own health. The patients are fictional; keep everything you write about them fictional too.</p>
-    <p class="text-secondary" style="margin:0;">Two smaller things. To block automated abuse, requests pass through Cloudflare, which checks your IP address and a bot-protection token; neither is passed to the language-model companies. And messages sent from the <a href="/contact.html">Contact</a> page are delivered by email to your instructor.</p>
-  </div></div>
+      <section class="rd-sec hp" id="privacy">
+      <span class="hp-num" aria-hidden="true">6</span>
+      <h2>What happens to what you type</h2>
+      <p>Your name, your ratings, your reflections and a copy of your conversations are kept only in this browser, on this device. None of it is stored on a ClinCog server.</p>
+      <p><strong>What the server does keep is a usage count, never the words.</strong> For each reply a patient gives, ClinCog records when it happened, which case, which model, how long it took and how many tokens (pieces of text) it used - not what was said. On a course instance such as uvt.clincog.net that record is kept under your student number, together with how many exchanges you have used with each patient, so the limits hold on every device you use. On the public site it is kept under a random code your browser makes up, which says nothing about who you are. Only the person running the instance can see these records, and they are deleted after 90 days.</p>
+      <p><strong>How ClinCog is used.</strong> The first time you open the app, a short notice explains that ClinCog also records how it is used: the time you spend active on its pages, how many messages you exchange with each patient and how long they are (in characters), which steps of each case you reach, whether you use a phone or a computer, and your answers to any short questionnaire, which you can always skip. This is kept under your student number on a course instance, under the random browser code on the public site - never what you or the patients write - until the person running the instance deletes it; on a course instance, ask your seminar leader to delete yours. You can read the notice again from “Your data” at the bottom of every page.</p>
+      <p><strong>The chat is the exception.</strong> Each message you send to a patient - together with the earlier messages in that conversation and the case vignette - goes through ClinCog&rsquo;s server to the company whose language model plays the patient. ClinCog&rsquo;s server passes it on without keeping a copy, and your name is not sent. Which company that is depends on where you use ClinCog: on a course instance such as uvt.clincog.net, whichever of Anthropic (Claude), Google (Gemini) or OpenAI your instructor has chosen; Google (Gemini) on the public site, clincog.net; and, on a copy adopted by an instructor with their own key, whichever of Anthropic, Google or OpenAI that instructor chose.</p>
+      <p>Under the terms that apply to how ClinCog uses them, none of the three uses these conversations to train its models. Each keeps them for a limited time to detect misuse: OpenAI for up to 30 days, Google for a limited period, and Anthropic for up to two years if a conversation is flagged for breaking its usage policy.</p>
+      <p><strong>So treat the chat as a place other people could read.</strong> Don&rsquo;t type real names, details about real people, or anything about your own health. The patients are fictional; keep everything you write about them fictional too.</p>
+      <p>Two smaller things. To block automated abuse, requests pass through Cloudflare, which checks your IP address and a bot-protection token; neither is passed to the language-model companies. And messages sent from the <a href="/contact.html">Contact</a> page are delivered by email to your instructor.</p>
+      </section>
 
-  <div class="card" style="margin-bottom:var(--sp-4);" id="instructor-section"><div class="card-body">
-    <div class="help-section-title"><span class="help-num">7</span><span class="text-card-title">For instructors: adopting ClinCog</span></div>
-    <p class="text-secondary" style="margin:0 0 var(--sp-3);">This demo runs on a shared key with modest limits, meant for trying it out. If you'd like to use ClinCog with a real class, you can adopt it: enter your own Anthropic and WHO ICD-11 credentials, and every conversation from your browser runs on your own account from then on, with none of the demo limits. Takes about two minutes.</p>
-    <a class="btn btn-secondary" href="/adopt.html">Adopt with your own keys →</a>
-  </div></div>
+      <section class="rd-sec hp" id="instructor-section">
+      <span class="hp-num" aria-hidden="true">7</span>
+      <h2>For instructors: adopting ClinCog</h2>
+      <p>This demo runs on a shared key with modest limits, meant for trying it out. If you'd like to use ClinCog with a real class, you can adopt it: enter your own Anthropic and WHO ICD-11 credentials, and every conversation from your browser runs on your own account from then on, with none of the demo limits. Takes about two minutes.</p>
+      <a class="btn btn-secondary hp-btn" href="/adopt.html">Adopt with your own keys →</a>
+      </section>
 
-  <div class="card" style="display:none;margin-bottom:var(--sp-4);" id="student-redirect-section"><div class="card-body">
-    <div class="help-section-title"><span class="help-num">7</span><span class="text-card-title">Using your own API keys</span></div>
-    <p class="text-secondary" style="margin:0;">This is a course instance of ClinCog, running on the instructor's own credentials - there's nothing to configure here. If you're an instructor looking to adopt the platform with your own API keys for your own class, visit <a href="https://clincog.net/adopt.html">clincog.net</a> and follow the instructions there.</p>
-  </div></div>
+      <section class="rd-sec hp" id="student-redirect-section" style="display:none">
+      <span class="hp-num" aria-hidden="true">7</span>
+      <h2>Using your own API keys</h2>
+      <p>This is a course instance of ClinCog, running on the instructor's own credentials - there's nothing to configure here. If you're an instructor looking to adopt the platform with your own API keys for your own class, visit <a href="https://clincog.net/adopt.html">clincog.net</a> and follow the instructions there.</p>
+      </section>
+
+    </article>
+  </div>
 
 </div>
 
 <script>window.CLINCOG_SHELL = { activeNav: "help", breadcrumb: [{ label: "Help" }] };</script>
 <script src="/storage.js"></script>
 <script src="/icons.js"></script>
+<script src="/portraits.js"></script>
 <script src="/shell.js?v=3"></script>
 <script src="/a11y.js"></script>
 <script>
@@ -115,5 +125,6 @@
     document.getElementById("student-redirect-section").style.display = "block";
   }
 </script>
+<script src="/studio-pages.js"></script>
 </body>
 </html>

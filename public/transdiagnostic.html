@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-studio-page="read" data-tone="mint">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
@@ -22,71 +22,31 @@
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/components.css">
 <link rel="stylesheet" href="/shell.css">
-<style>
-  :root { --shell-content-max: 1080px; }
-
-  .td-intro { color: var(--text-secondary); margin: 0 0 var(--sp-7); }
-
-  .td-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); }
-  @media (max-width: 1000px) { .td-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 760px) { .td-grid { grid-template-columns: minmax(0, 1fr); } }
-
-  a.td-card {
-    display: flex; flex-direction: column;
-    text-decoration: none; color: inherit; overflow: hidden; padding: 0;
-  }
-  a.td-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  /* Each drawing is an original schematic of how that framework is
-     organised - a diagram of the idea, not a copy of anyone's figure. */
-  .td-art {
-    height: 132px; display: flex; align-items: center; justify-content: center;
-    background: var(--domain-soft, var(--accent-soft));
-    border-bottom: 1px solid var(--border);
-  }
-  .td-art svg { width: 190px; height: 92px; display: block; }
-  .td-art-stroke { stroke: var(--domain-ink, var(--accent-ink)); }
-  .td-art-fill { fill: var(--domain-ink, var(--accent-ink)); }
-
-  .td-card-body { padding: var(--sp-5) var(--sp-5) var(--sp-6); display: flex; flex-direction: column; flex: 1; }
-  .td-card-eyebrow {
-    display: flex; align-items: center; gap: 8px;
-    font-family: var(--font-mono); font-size: var(--text-eyebrow-size);
-    letter-spacing: var(--text-eyebrow-spacing); text-transform: uppercase;
-    color: var(--text-secondary); margin-bottom: var(--sp-3);
-  }
-  .td-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--domain-color, var(--accent)); }
-  .td-card-title { font-size: var(--text-base); font-weight: 600; letter-spacing: -.008em; margin: 0 0 6px; }
-  .td-card-desc { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.6; margin: 0; }
-
-  .td-note {
-    margin-top: var(--sp-7); padding: var(--sp-5);
-    background: var(--bg-surface-alt); border-radius: var(--radius-md);
-    font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.7;
-  }
-  .td-note a { color: var(--accent-ink); }
-</style>
 <link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/studio-pages.css">
 </head>
 <body>
 
 <div id="shell-content">
 
-  <p class="text-secondary td-intro">
-    The cases in this application are worked with ICD-11, which sorts people into categories. That is
-    one answer to the question of how mental illness should be classified, and it is contested. These
-    pages cover three alternatives the field is actively building &ndash; one that replaces categories
-    with dimensions, one that sets classification aside to study mechanisms, and one that asks where a
-    person is along a course rather than which box they belong in. None of them replaces ICD-11 in
-    clinical practice today; knowing why is part of learning to use any of them.
-  </p>
+  <header class="rd-cover">
+    <div class="rd-cover-copy">
+      <a class="rd-up" href="/library.html">Library</a>
+      <h1>Transdiagnostic frameworks</h1>
+      <p class="rd-cover-sub">The cases in this application are worked with ICD-11, which sorts people into categories. That is one answer to the question of how mental illness should be classified, and it is contested. These pages cover three alternatives the field is actively building &ndash; one that replaces categories with dimensions, one that sets classification aside to study mechanisms, and one that asks where a person is along a course rather than which box they belong in. None of them replaces ICD-11 in clinical practice today; knowing why is part of learning to use any of them.</p>
+    </div>
+    <div class="rd-cover-art"><svg aria-hidden="true" viewBox="0 0 300 120" fill="currentColor"><rect x="110" y="4" width="80" height="32" rx="10"/><rect x="60" y="44" width="80" height="32" rx="10"/><rect x="160" y="44" width="80" height="32" rx="10"/><rect x="10" y="84" width="80" height="32" rx="10"/><rect x="110" y="84" width="80" height="32" rx="10"/><rect x="210" y="84" width="80" height="32" rx="10"/></svg></div>
+  </header>
 
-  <div class="td-grid">
 
-    <a class="card card-hoverable td-card" href="/transdiagnostic-hitop.html"
-       style="--domain-color:var(--domain-mood);--domain-soft:var(--domain-mood-soft);--domain-ink:var(--domain-mood-ink);">
-      <div class="td-art">
-        <!-- A hierarchy: many symptoms narrowing upward to one general factor -->
+  
+
+  <div class="rd-tiles">
+
+    <a class="rd-tile" data-tone="blue" href="/transdiagnostic-hitop.html">
+        <span class="rd-tile-who">Dimensional</span>
+        <h3>HiTOP</h3>
+        <p>A hierarchy built from how symptoms actually co-occur: single symptoms at the bottom, spectra such as internalizing and thought disorder in the middle, a general factor of psychopathology at the top.</p>
         <svg viewBox="0 0 190 92" role="img" aria-label="A hierarchy narrowing from many symptoms at the bottom to one general factor at the top">
           <g class="td-art-stroke" fill="none" stroke-width="1.6" stroke-linecap="round" opacity=".55">
             <path d="M95 26 V36 M60 46 V36 H130 V46"/>
@@ -103,18 +63,12 @@
             <rect x="136" y="72" width="24" height="10" rx="3" opacity=".45"/>
           </g>
         </svg>
-      </div>
-      <div class="td-card-body">
-        <div class="td-card-eyebrow"><span class="td-dot"></span>Dimensional</div>
-        <h3 class="td-card-title">HiTOP</h3>
-        <p class="td-card-desc">A hierarchy built from how symptoms actually co-occur: single symptoms at the bottom, spectra such as internalizing and thought disorder in the middle, a general factor of psychopathology at the top.</p>
-      </div>
-    </a>
+      </a>
 
-    <a class="card card-hoverable td-card" href="/transdiagnostic-rdoc.html"
-       style="--domain-color:var(--domain-anxiety);--domain-soft:var(--domain-anxiety-soft);--domain-ink:var(--domain-anxiety-ink);">
-      <div class="td-art">
-        <!-- A matrix: constructs down the side, units of analysis across -->
+    <a class="rd-tile" data-tone="orange" href="/transdiagnostic-rdoc.html">
+        <span class="rd-tile-who">Mechanistic</span>
+        <h3>RDoC</h3>
+        <p>NIMH's research framework: six domains of functioning crossed with units of analysis from genes to self-report. Deliberately not a diagnostic system, and its authors say so in the founding paper.</p>
         <svg viewBox="0 0 190 92" role="img" aria-label="A grid with constructs down one side and units of analysis across the top">
           <g class="td-art-fill" opacity=".5">
             <rect x="30" y="16" width="18" height="8" rx="2"/>
@@ -134,18 +88,12 @@
           </g>
           <rect class="td-art-fill" x="84" y="30" width="24" height="12" rx="3" opacity=".8"/>
         </svg>
-      </div>
-      <div class="td-card-body">
-        <div class="td-card-eyebrow"><span class="td-dot"></span>Mechanistic</div>
-        <h3 class="td-card-title">RDoC</h3>
-        <p class="td-card-desc">NIMH's research framework: six domains of functioning crossed with units of analysis from genes to self-report. Deliberately not a diagnostic system, and its authors say so in the founding paper.</p>
-      </div>
-    </a>
+      </a>
 
-    <a class="card card-hoverable td-card" href="/transdiagnostic-staging.html"
-       style="--domain-color:var(--domain-substance);--domain-soft:var(--domain-substance-soft);--domain-ink:var(--domain-substance-ink);">
-      <div class="td-art">
-        <!-- A course of illness: rising steps from at-risk to persistent -->
+    <a class="rd-tile" data-tone="mint" href="/transdiagnostic-staging.html">
+        <span class="rd-tile-who">Longitudinal</span>
+        <h3>Clinical staging</h3>
+        <p>Borrowed from oncology: the same diagnosis early and late is not the same clinical problem. Stage 0 to 4, from at-risk to treatment resistance, used to match intervention intensity to where someone actually is.</p>
         <svg viewBox="0 0 190 92" role="img" aria-label="Rising steps representing stages from at-risk through first episode to persistent illness">
           <g class="td-art-fill">
             <rect x="26" y="66" width="26" height="10" rx="3" opacity=".35"/>
@@ -156,17 +104,11 @@
           <path class="td-art-stroke" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 d="M30 60 L68 48 L100 36 L138 22 M130 20 l8 2 -2 8"/>
         </svg>
-      </div>
-      <div class="td-card-body">
-        <div class="td-card-eyebrow"><span class="td-dot"></span>Longitudinal</div>
-        <h3 class="td-card-title">Clinical staging</h3>
-        <p class="td-card-desc">Borrowed from oncology: the same diagnosis early and late is not the same clinical problem. Stage 0 to 4, from at-risk to treatment resistance, used to match intervention intensity to where someone actually is.</p>
-      </div>
-    </a>
+      </a>
 
   </div>
 
-  <p class="td-note">
+  <p class="rd-after">
     These three are not competitors with a winner. HiTOP reorganises what we measure, RDoC reorganises
     what we study, and staging reorganises when we act &ndash; and the same authors often appear in more
     than one literature. A useful way in is
@@ -179,7 +121,9 @@
 <script>window.CLINCOG_SHELL = { activeNav: "transdiagnostic", breadcrumb: [{ label: "Transdiagnostic frameworks" }] };</script>
 <script src="/storage.js"></script>
 <script src="/icons.js"></script>
+<script src="/portraits.js"></script>
 <script src="/shell.js?v=3"></script>
 <script src="/a11y.js"></script>
+<script src="/studio-pages.js"></script>
 </body>
 </html>
