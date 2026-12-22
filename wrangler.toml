@@ -1,13 +1,13 @@
-# STUDIO BUILD - a separate Worker, on purpose.
-# It has its own name and no custom domains, so "wrangler deploy" from this
-# folder creates or updates clincog-studio.<your-subdomain>.workers.dev and
-# cannot touch clincog.net. To put Studio live later, see STUDIO.md.
-#
-# Keys never go in this file: it is public. Set them with
-#   wrangler secret put <NAME>
-name = "clincog-studio"
+name = "clincog"
 main = "worker.js"
 compatibility_date = "2026-08-01"
+
+routes = [
+  { pattern = "clincog.net", custom_domain = true },
+  { pattern = "www.clincog.net", custom_domain = true },
+  { pattern = "uvt.clincog.net", custom_domain = true },
+  { pattern = "admin.clincog.net", custom_domain = true }
+]
 
 workers_dev = true
 preview_urls = true
@@ -25,7 +25,7 @@ preview_urls = true
 # on every request regardless.
 [[ratelimits]]
 name = "CHAT_RATE_LIMITER"
-namespace_id = "2001"
+namespace_id = "1001"
 simple = { limit = 200, period = 60 }
 
 # CHAT_RATE_LIMITER_DEMO: root-domain visitors who have NOT entered their
@@ -38,14 +38,14 @@ simple = { limit = 200, period = 60 }
 # does, keeping the friendlier in-app message as the one users actually see.
 [[ratelimits]]
 name = "CHAT_RATE_LIMITER_DEMO"
-namespace_id = "2003"
+namespace_id = "1003"
 simple = { limit = 10, period = 60 }
 
 # ICD-11 lookups are free, so there's no budget reason to tier this one -
 # same generous ceiling for every visitor, purely an abuse backstop.
 [[ratelimits]]
 name = "ICD_RATE_LIMITER"
-namespace_id = "2002"
+namespace_id = "1002"
 simple = { limit = 200, period = 60 }
 
 # CONTACT_RATE_LIMITER: the contact form. Unlike the API routes this is not
@@ -57,7 +57,7 @@ simple = { limit = 200, period = 60 }
 # here, so the ceiling is per minute rather than per ten minutes.
 [[ratelimits]]
 name = "CONTACT_RATE_LIMITER"
-namespace_id = "2004"
+namespace_id = "1004"
 simple = { limit = 2, period = 60 }
 
 # Outbound mail for the contact form. Cloudflare Email Routing only, no

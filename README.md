@@ -1,7 +1,4 @@
-# ClinCog, Studio build
-
-> A separate copy with a new design. How to try it, go back, or make it the
-> live site: [STUDIO.md](./STUDIO.md). Design guide: [DESIGN.md](./DESIGN.md).
+# ClinCog
 
 A teaching platform for clinical psychology and psychopathology courses.
 Students work through the same clinical case three times, through three
@@ -142,7 +139,7 @@ wrangler.toml         Cloudflare Worker configuration (routes, rate limiters,
                       Durable Objects, vars)
 SELF_HOSTING.md       step-by-step deployment guide for a new instance
 DESIGN.md             the design system (Studio)
-STUDIO.md             this copy: trying it, going back, going live
+STUDIO.md             publishing the site and going back to the old design
 public/
   index.html          name-entry gate
   dashboard.html      student's term overview
