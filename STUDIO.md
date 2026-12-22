@@ -42,6 +42,21 @@ In Turnstile, add the new `workers.dev` address to the widget's hostnames, or th
 - Everything in `public/` can be read by any visitor. Never put a key there.
 - The value starting with `0x4AAAA` in `chat.js` and `contact.html` is the Turnstile *site* key. It is meant to be public.
 
+## Pushing it to GitHub
+
+This folder is not connected to GitHub, so nothing can be pushed by accident. When you want it there, create a new empty repository and connect it:
+
+```
+git remote add origin <address of the new repository>
+git push -u origin studio
+```
+
+Before any push, this shows exactly which files git knows about. No key file should be in the list:
+
+```
+git ls-files
+```
+
 ## Making it the real site
 
 When you are happy with it, in `wrangler.toml`:
