@@ -114,8 +114,8 @@
   <p class="ct-foot">
     Your message is delivered to the address above and nothing else is kept - no account,
     no log of what you wrote. Leaving your email is optional; without it the message still
-    arrives, there is just no way to answer it. If sending fails for any reason, the button
-    switches to <strong>Copy message</strong> so you can paste it into your own email instead.
+    arrives, there is just no way to answer it. If sending fails for any reason, a
+    <strong>Copy message</strong> button appears so you can paste it into your own email instead.
   </p>
   </article>
 
@@ -126,6 +126,7 @@
 <script src="/icons.js"></script>
 <script src="/shell.js?v=3"></script>
 <script src="/toast.js"></script>
+<script src="/human-check.js"></script>
 <script src="/a11y.js"></script>
 <script>
 (function () {
@@ -195,42 +196,11 @@
     copyText(ADDRESS, "Copied", copyBtn, "Copy address");
   });
 
-  // ---- Turnstile ----------------------------------------------------------
-  // Same invisible widget the chat pages use. A public contact form is a spam
-  // target from day one, so every submission is challenged before the Worker
-  // will send anything.
-  var TURNSTILE_SITE_KEY = "0x4AAAAAAEnj-1VYzxHm_t9H";
-  var widgetId = null, tsReady = false, pendingResolve = null, pendingReject = null;
-
-  (function initTurnstile() {
-    var script = document.createElement("script");
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-    script.async = true; script.defer = true;
-    script.onload = function () {
-      var holder = document.createElement("div");
-      holder.style.display = "none";
-      document.body.appendChild(holder);
-      widgetId = turnstile.render(holder, {
-        sitekey: TURNSTILE_SITE_KEY,
-        size: "invisible",
-        execution: "execute",
-        callback: function (t) { if (pendingResolve) pendingResolve(t); },
-        "error-callback": function () { if (pendingReject) pendingReject(new Error("challenge failed")); }
-      });
-      tsReady = true;
-    };
-    document.head.appendChild(script);
-  })();
-
-  function turnstileToken() {
-    return new Promise(function (resolve, reject) {
-      if (!tsReady) { reject(new Error("not ready")); return; }
-      pendingResolve = resolve; pendingReject = reject;
-      setTimeout(function () { reject(new Error("timeout")); }, 8000);
-      turnstile.reset(widgetId);
-      turnstile.execute(widgetId);
-    });
-  }
+  // ---- browser check ------------------------------------------------------
+  // A public contact form is a spam target from day one, so every message is
+  // checked before the Worker sends anything (human-check.js). It starts when
+  // someone begins to write, so it is usually done by the time they send.
+  document.getElementById("ct-form").addEventListener("focusin", function () { ClinCheck.prepare(); });
 
   // ---- send ---------------------------------------------------------------
   var sendBtn = document.getElementById("ct-send");
@@ -246,17 +216,30 @@
     };
   }
 
+  // Sending failed: the message stays, "Try again" sends it, and a second
+  // button copies it for the person's own email program.
+  var copyMsg = null;
   function offerCopy(f, reason) {
     hint.textContent = reason;
     sendBtn.disabled = false;
-    sendBtn.textContent = "Copy message";
-    sendBtn.onclick = function () {
-      var text = "To: " + ADDRESS +
-                 "\nSubject: ClinCog - " + (f.topic || "Message") + "\n\n" +
-                 f.message + (f.name ? "\n\n- " + f.name : "") +
-                 (f.email ? "\n" + f.email : "");
-      copyText(text, "Copied", sendBtn, "Copy message");
-    };
+    sendBtn.textContent = "Try again";
+    if (!copyMsg) {
+      copyMsg = document.createElement("button");
+      copyMsg.type = "button"; copyMsg.className = "btn btn-secondary"; copyMsg.textContent = "Copy message";
+      sendBtn.insertAdjacentElement("afterend", copyMsg);
+      copyMsg.addEventListener("click", function () {
+        var now = fields();
+        copyText("To: " + ADDRESS + "\nSubject: ClinCog - " + (now.topic || "Message") + "\n\n" +
+          now.message + (now.name ? "\n\n- " + now.name : "") + (now.email ? "\n" + now.email : ""),
+          "Copied", copyMsg, "Copy message");
+      });
+    }
+  }
+  function why(err) {
+    var m = err && err.message;
+    if (m === "timeout" || m === "refused") return "The check that keeps spam out did not finish on this device.";
+    if (m === "blocked") return "Your browser blocked the check that keeps spam out. An ad blocker or a private window can do that.";
+    return m || "Sending failed.";
   }
 
   function succeeded() {
@@ -292,8 +275,10 @@
     sendBtn.disabled = true;
     sendBtn.textContent = "Sending\u2026";
     hint.textContent = "";
+    var slow = setTimeout(function () { hint.textContent = "Still checking that you are a person. This can take half a minute."; }, 5000);
 
-    turnstileToken()
+    ClinCheck.token()
+      .finally(function () { clearTimeout(slow); hint.textContent = ""; })
       .then(function (token) {
         return fetch("/api/contact", {
           method: "POST",
@@ -315,8 +300,7 @@
         sending = false;
         // Whatever went wrong - challenge, rate limit, mail transport - the
         // person should not lose what they wrote. Hand them the copy route.
-        offerCopy(f, (err && err.message ? err.message : "Sending failed.") +
-                     " Copy the message and send it from your own email instead.");
+        offerCopy(f, why(err) + " Try again, or copy the message and send it from your own email.");
       });
   });
 })();

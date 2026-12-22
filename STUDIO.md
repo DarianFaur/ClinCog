@@ -34,5 +34,5 @@ That puts the old design back on the same addresses, with the same keys and the 
 - Keys live in Cloudflare only (`wrangler secret put <NAME>`), never in a file that git tracks.
 - `.dev.vars`, `.env` files and `restricted/` are ignored by git.
 - Everything in `public/` can be read by any visitor. Never put a key there.
-- The value starting with `0x4AAAA` in `chat.js` and `contact.html` is the Turnstile *site* key. It is meant to be public.
+- The value starting with `0x4AAAA` in `human-check.js` is the Turnstile *site* key. It is meant to be public.
 - `git ls-files` shows every file that would go to GitHub.

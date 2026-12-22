@@ -193,14 +193,25 @@ html[data-studio-page="talk"] .icd-picker .icd-confirmed button { font-family: v
 html[data-studio-page="talk"] .icd-picker .icd-continue-row .btn { background: var(--ink); color: var(--ink-text); } html[data-studio-page="talk"] .icd-picker .icd-continue-row .btn:hover { background: var(--ink-hover); }
 html[data-studio-page="talk"] .icd-picker .icd-error { font-size: 16px; }
 /* In the interview the whole step scrolls as one; the field stays in reach. */
-.st-dx .icd-picker .ctw-input { position: sticky; top: 14px; z-index: 5; box-shadow: 0 0 0 14px var(--paper); }
+.st-dx .icd-picker .ctw-input { position: sticky; top: 14px; z-index: 5; background-color: var(--paper); box-shadow: 0 0 0 14px var(--paper); }
+/* The WHO list asks for layer 1000: keep it under the search box and the phone bar. */
+.st-dx .icd-picker .ctw-window { z-index: 1 !important; }
+@media (max-width: 900px) { .st-dx .icd-picker .ctw-input { position: static; box-shadow: none; } }
 .st-dx .icd-picker .ctw-window { overflow: visible; border: 0; border-radius: 0; box-shadow: none; background: none; }
 .st-dx .ctw-window :is(.ectComponent, .ectComponent > div, .ectComponent > div > div, .ectComponent > div > div > div, .searchresults, .overflowBox) { height: auto !important; max-height: none !important; overflow: visible !important; }
+/* The small print, inside the column (studio-talk.js puts it there). */
+.st-room .shell-footer { max-width: none; margin: 0; padding: 0; font-size: 15px; line-height: 1.4; }
+.st-ask .shell-footer { margin-top: 12px; } .st-dx .shell-footer { margin-top: auto; padding: 34px var(--pad) 0; }
+.st-talk .chat-scroll .shell-footer { order: -1; max-width: none; padding-bottom: 6px; }
 .st-dialog { width: min(820px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 0; border-radius: 32px; background: var(--paper); color: var(--text-primary); box-shadow: var(--shadow-lg); }
 .st-dialog::backdrop { background: rgba(29,29,31,.6); }
 .st-dialog-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 30px 14px; background: var(--paper); }
 .st-dialog-head h2 { margin: 0; font-size: 30px; } .st-dialog-body { padding: 0 30px 30px; font-size: 18px; line-height: 1.6; }
 .st-dialog-body .vignette-section-title { font-size: 20px !important; text-transform: none !important; letter-spacing: -.02em !important; color: var(--text-primary) !important; }
+@media (max-width: 900px) {
+  /* The diagnosis step is an ordinary page here: one scroll, nothing pinned. */
+  .st-room.is-dx { height: auto; min-height: calc((100dvh - 72px) / var(--st-zoom, 1)); } .st-room.is-dx .st-dx { overflow: visible; }
+}
 @media (max-width: 900px) {
   .st-room { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); height: calc((100dvh - 72px) / var(--st-zoom, 1)); min-height: 540px; }
   .st-who { display: grid; grid-template-columns: minmax(0, 1fr) 96px; max-height: 42vh; }
@@ -268,3 +279,26 @@ html[data-studio-page="talk"] .icd-picker .icd-error { font-size: 16px; }
 @media (max-width: 640px) {
   .ctw-window .ectComponent .entityHead { flex-wrap: wrap; gap: 0 6px; padding: 6px 8px; } .ctw-window .ectComponent .entityTheCode { flex: 1 0 100%; font-size: 15px; } .ctw-window .ectComponent .entityPv { margin-left: 8px; }
 }
+
+/* ============================================================
+   Small floating parts: the pop-up message, the notice and
+   questionnaires of the study, expanded tasks
+============================================================ */
+.cc-toast { align-items: center; gap: 18px; min-width: 340px; max-width: min(620px, calc(100vw - 32px)); padding: 18px 14px 22px 20px; border-radius: 26px; background: #1d1d1f; color: #ffffff; box-shadow: var(--shadow-lg); -webkit-backdrop-filter: none; backdrop-filter: none; z-index: 960; }
+html[data-theme="dark"] .cc-toast { background: #37373d; }
+.cc-toast-n { flex-shrink: 0; min-width: 58px; height: 58px; padding: 0 8px; box-sizing: border-box; display: grid; place-items: center; border-radius: 29px; background: var(--sun); color: var(--sun-ink); font-family: var(--font-sans); font-size: 26px; font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: normal; }
+.cc-toast-stack { flex: 1; gap: 2px; } .cc-toast-hd { font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; } .cc-toast-sub { font-size: 16.5px; line-height: 1.4; color: #d9dae0; }
+.cc-toast-x { width: 44px; height: 44px; align-self: flex-start; border-radius: 14px; font-size: 16px; color: #ffffff; } .cc-toast-x:hover { background: rgba(255,255,255,.16); color: #ffffff; } .cc-toast-x:focus-visible { outline: 3px solid var(--sun); outline-offset: -3px; }
+.cc-toast-bar { height: 6px; background: rgba(255,255,255,.16); } .cc-toast-bar i { background: var(--sun); }
+@media (max-width: 1023px) { .cc-toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 640px) { .cc-toast { min-width: 0; max-width: none; gap: 14px; padding: 16px 8px 20px 16px; border-radius: 24px; } .cc-toast-n { min-width: 48px; height: 48px; font-size: 22px; } .cc-toast-hd { font-size: 18px; } .cc-toast-sub { font-size: 16px; } }
+
+.study-backdrop { background: rgba(29,29,31,.6); } .study-dialog { padding: 32px 34px 28px; border-radius: 32px; }
+.study-eyebrow { font-size: 16px; letter-spacing: 0; color: var(--text-secondary); } .study-title { font-family: var(--font-sans); font-weight: 600; font-size: clamp(1.8rem, 1.5rem + 1vw, 2.4rem); line-height: 1.05; letter-spacing: -.035em; }
+.study-text p { font-size: 18px; line-height: 1.5; color: var(--text-primary); } .study-status, .study-err { font-size: 16px; } .study-err { color: var(--danger); } .study-check { font-size: 17px; gap: 12px; } .study-check input { width: 22px; height: 22px; }
+.study-item { padding: 20px 22px; border-radius: 24px; } .study-item.missing { box-shadow: inset 0 0 0 3px var(--danger); } .study-item legend { font-size: 18px; line-height: 1.4; font-weight: 600; } .study-opt { color: var(--text-secondary); }
+.study-pt { min-width: 44px; height: 52px; border-radius: 16px; font-size: 18px; font-weight: 600; } .study-choice { min-height: 48px; padding: 8px 20px; border-radius: 16px; font-size: 17px; } .study-pt:hover, .study-choice:hover { box-shadow: 0 0 0 3px var(--ink); }
+.study-pt[aria-pressed="true"], .study-choice[aria-pressed="true"] { background: var(--sun); color: var(--sun-ink); box-shadow: 0 0 0 3px var(--ink); } .study-ends { font-size: 16px; color: var(--text-secondary); }
+.study-textarea { padding: 14px 18px; border: 3px solid var(--ink); border-radius: 18px; font-size: 18px; } @media (max-width: 560px) { .study-dialog { padding: 24px 20px 20px; border-radius: 28px; } .study-scale { gap: 5px; } .study-pt { height: 46px; font-size: 16px; border-radius: 12px; } }
+
+.tt-host.tt-expanded { border: 0; border-radius: 32px; } .tt-backdrop { background: rgba(29,29,31,.6); -webkit-backdrop-filter: none; backdrop-filter: none; }

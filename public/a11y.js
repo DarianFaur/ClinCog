@@ -12,43 +12,44 @@
   const LAYOUT_KEY = "clincog_layout";
   const ZOOM_STEPS = [0.85, 1, 1.15, 1.3, 1.45];
 
+  // The chosen option takes --sun, as everywhere: yellow, or the patient's
+  // colour on a case page.
   const css = `
-  #ccg-fab-toggle{position:fixed;bottom:20px;right:20px;z-index:902;width:52px;height:52px;border-radius:50%;
-    background:var(--ink,#17191c);color:var(--ink-text,#fff);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
-    box-shadow:var(--shadow-lg);transition:transform .2s ease, box-shadow .2s ease;
+  #ccg-fab-toggle{position:fixed;bottom:20px;right:20px;z-index:902;width:56px;height:56px;border-radius:50%;
+    background:var(--ink,#1d1d1f);color:var(--ink-text,#fff);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow-md);transition:background .15s ease,color .15s ease;
     transform:translateZ(0);-webkit-transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden;
     touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
-  @media (hover:hover) and (pointer:fine){
-    #ccg-fab-toggle:hover{transform:scale(1.04);}
-  }
-  #ccg-fab-toggle svg{width:22px;height:22px;}
-  #ccg-fab-panel{position:fixed;bottom:82px;right:20px;z-index:901;width:260px;background:var(--paper,#fff);
-    color:var(--text-primary,#17191c);border:0;border-radius:20px;padding:20px;
-    box-shadow:var(--shadow-lg);display:none;font-family:'Inter',system-ui,sans-serif;
+  #ccg-fab-toggle[aria-expanded="true"]{background:var(--sun,#ffc933);color:var(--sun-ink,#1d1d1f);}
+  #ccg-fab-toggle:focus-visible{outline:3px solid var(--ink,#1d1d1f);outline-offset:3px;}
+  #ccg-fab-toggle svg{width:26px;height:26px;}
+  #ccg-fab-panel{position:fixed;bottom:90px;right:20px;z-index:901;width:min(360px,calc(100vw - 24px));box-sizing:border-box;background:var(--paper,#fff);
+    color:var(--text-primary,#1d1d1f);border:3px solid var(--ink,#1d1d1f);border-radius:32px;padding:24px;
+    box-shadow:var(--shadow-lg);display:none;font-family:var(--font-sans,Outfit,system-ui,sans-serif);
     transform:translateZ(0);-webkit-transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden;
-    max-height:calc(100dvh - 110px);overflow-y:auto;}
+    max-height:calc(100dvh - 120px);overflow-y:auto;}
   #ccg-fab-panel.open{display:block;animation:ccg-fab-rise .18s ease both;}
   @keyframes ccg-fab-rise{from{opacity:0;transform:translateY(8px) translateZ(0)}to{opacity:1;transform:translateY(0) translateZ(0)}}
-  .ccg-fab-row{margin-bottom:16px;}
+  @media (prefers-reduced-motion: reduce){#ccg-fab-panel.open{animation:none;}}
+  .ccg-fab-row{margin-bottom:22px;}
   .ccg-fab-row:last-child{margin-bottom:0;}
-  .ccg-fab-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--text-tertiary,#6b6e76);margin-bottom:8px;display:block;}
-  .ccg-seg{display:flex;background:var(--mist,#f2f2f3);border-radius:999px;padding:3px;gap:2px;}
-  .ccg-seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;
-    border:none;background:none;border-radius:999px;cursor:pointer;color:var(--text-secondary,#55585f);
-    font-family:'Inter',sans-serif;font-size:11.5px;font-weight:500;transition:background .15s ease,color .15s ease;
+  .ccg-fab-label{display:block;margin-bottom:10px;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--text-primary,#1d1d1f);}
+  .ccg-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .ccg-seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:72px;padding:8px 4px;box-sizing:border-box;
+    border:3px solid transparent;background:var(--mist,#f1f1f3);border-radius:18px;cursor:pointer;color:var(--text-primary,#1d1d1f);
+    font:500 16px/1.1 var(--font-sans,Outfit,system-ui,sans-serif);transition:background .15s ease;touch-action:manipulation;}
+  .ccg-seg button svg{width:22px;height:22px;}
+  .ccg-seg button.active{background:var(--sun,#ffc933);color:var(--sun-ink,#1d1d1f);font-weight:600;}
+  .ccg-seg button:focus-visible,.ccg-zoom-btn:focus-visible{outline:3px solid var(--ink,#1d1d1f);outline-offset:2px;}
+  .ccg-zoom-row{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;gap:8px;}
+  .ccg-zoom-btn{height:56px;border-radius:18px;border:3px solid transparent;background:var(--mist,#f1f1f3);
+    color:var(--text-primary,#1d1d1f);cursor:pointer;font:600 26px/1 var(--font-sans,Outfit,system-ui,sans-serif);display:flex;align-items:center;justify-content:center;
     touch-action:manipulation;}
-  .ccg-seg button svg{width:14px;height:14px;}
-  .ccg-seg button.active{background:var(--ink,#17191c);color:var(--ink-text,#fff);box-shadow:none;}
-  .ccg-zoom-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
-  .ccg-zoom-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--hairline,#e8e8e8);background:var(--paper,#fff);
-    color:var(--text-primary,#17191c);cursor:pointer;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;
-    transition:border-color .15s ease,color .15s ease;touch-action:manipulation;}
   @media (hover:hover) and (pointer:fine){
-    .ccg-zoom-btn:hover{border-color:var(--text-primary,#17191c);}
+    .ccg-seg button:hover,.ccg-zoom-btn:hover:not(:disabled){border-color:var(--ink,#1d1d1f);}
   }
-  .ccg-zoom-btn:disabled{opacity:.35;cursor:not-allowed;}
-  .ccg-zoom-val{font-family:'DM Mono',monospace;font-size:12px;color:var(--text-secondary,#55585f);min-width:38px;text-align:center;}
+  .ccg-zoom-btn:disabled{opacity:.4;cursor:not-allowed;}
+  .ccg-zoom-val{font-size:24px;font-weight:600;letter-spacing:-.02em;text-align:center;}
   #ccg-fab-backdrop{position:fixed;inset:0;z-index:899;display:none;transform:translateZ(0);-webkit-transform:translateZ(0);
     touch-action:manipulation;}
   #ccg-fab-backdrop.open{display:block;}
@@ -63,6 +64,7 @@
   toggle.id = "ccg-fab-toggle";
   toggle.type = "button";
   toggle.setAttribute("aria-label", "Accessibility and display options");
+  toggle.setAttribute("aria-expanded", "false");
   toggle.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="1.4" fill="currentColor" stroke="none"/><path d="M7 11.5c1.5.7 3.2 1 5 1s3.5-.3 5-1M12 12.5V17M9.5 17l-1 3M14.5 17l1 3"/></svg>`;
   document.body.appendChild(toggle);
 
@@ -71,7 +73,7 @@
   panel.innerHTML = `
     <div class="ccg-fab-row">
       <span class="ccg-fab-label">Theme</span>
-      <div class="ccg-seg" id="ccg-fab-theme" role="radiogroup" aria-label="Theme">
+      <div class="ccg-seg" id="ccg-fab-theme" role="group" aria-label="Theme">
         <button type="button" data-mode="light" aria-label="Light theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           Light
@@ -96,7 +98,7 @@
     </div>
     <div class="ccg-fab-row">
       <span class="ccg-fab-label">Layout preview</span>
-      <div class="ccg-seg" id="ccg-fab-layout" role="radiogroup" aria-label="Layout">
+      <div class="ccg-seg" id="ccg-fab-layout" role="group" aria-label="Layout">
         <button type="button" data-layout="auto" aria-label="Automatic layout">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg>
           Auto
@@ -122,6 +124,8 @@
   // nothing for it to glitch against.
   let savedScrollY = 0;
   function closePanel() {
+    if (!panel.classList.contains("open")) return; // Escape is pressed for other reasons too
+    toggle.setAttribute("aria-expanded", "false");
     panel.classList.remove("open");
     backdrop.classList.remove("open");
     document.body.style.position = "";
@@ -133,6 +137,7 @@
   }
   function openPanel() {
     savedScrollY = window.scrollY;
+    toggle.setAttribute("aria-expanded", "true");
     panel.classList.add("open");
     backdrop.classList.add("open");
     document.body.style.position = "fixed";
@@ -152,7 +157,7 @@
   const themeButtons = panel.querySelectorAll("#ccg-fab-theme button");
   function paintTheme() {
     const pref = document.documentElement.getAttribute("data-theme-pref") || "system";
-    themeButtons.forEach((b) => b.classList.toggle("active", b.dataset.mode === pref));
+    themeButtons.forEach((b) => b.classList.toggle("active", b.dataset.mode === pref) ? b.setAttribute("aria-pressed", "true") : b.setAttribute("aria-pressed", "false"));
   }
   function applyTheme(pref) {
     const resolved = pref === "system"
@@ -203,7 +208,7 @@
   const layoutButtons = panel.querySelectorAll("#ccg-fab-layout button");
   function paintLayout() {
     const current = document.documentElement.getAttribute("data-force-layout") || "auto";
-    layoutButtons.forEach((b) => b.classList.toggle("active", b.dataset.layout === current));
+    layoutButtons.forEach((b) => b.classList.toggle("active", b.dataset.layout === current) ? b.setAttribute("aria-pressed", "true") : b.setAttribute("aria-pressed", "false"));
   }
   layoutButtons.forEach((btn) => {
     btn.addEventListener("click", () => {

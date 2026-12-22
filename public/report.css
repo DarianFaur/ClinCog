@@ -360,3 +360,6 @@
   .rpt-note, .canvas-footnote, .dist-note, .ncurve-key { font-size: 8.5pt; color: #4d4d4d !important; }
   a { color: inherit !important; text-decoration: none !important; }
 }
+
+/* Printing while the page is still fading in must not give an empty sheet. */
+@media print { .page, .view { animation: none !important; opacity: 1 !important; transform: none !important; } }

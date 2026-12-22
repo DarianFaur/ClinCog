@@ -341,7 +341,7 @@ recommended if your link might circulate publicly:
 1. [dash.cloudflare.com](https://dash.cloudflare.com) → Turnstile → Add
    widget manually → type **Invisible** → note down the Site Key and
    Secret Key.
-2. In `public/chat.js`, find the line `TURNSTILE_SITE_KEY = "..."` and
+2. In `public/human-check.js`, find the line `SITE_KEY = "..."` and
    replace it with your Site Key.
 3. In the terminal: `wrangler secret put TURNSTILE_SECRET_KEY`, paste
    your Secret Key.

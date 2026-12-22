@@ -1617,7 +1617,7 @@ textarea.interp::placeholder,
       <div class="try-task-body">
       <p style="margin:10px 0 0;font-size:var(--text-xs);color:var(--text-tertiary)">Paradigm after: MacLeod, C., Mathews, A., &amp; Tata, P. (1986). Attentional bias in emotional disorders. <em>Journal of Abnormal Psychology</em>, 95(1), 15–20.</p>
     <p style="font-size:var(--text-sm);color:var(--muted);margin:12px 0 16px;max-width:var(--measure)">
-      This is a re-implementation of the dot-probe paradigm written for this platform, Running it shows you what Alex experienced. Your own numbers stay on this screen: they are not saved to
+      This is a re-implementation of the dot-probe paradigm written for this platform. Running it shows you what Alex experienced. Your own numbers stay on this screen: they are not saved to
       the report and are not compared with Alex’s.</p>
   <div class="dp-frame-wrap" id="dp-frame">
     <canvas id="dp-canvas" width="720" height="420" style="display:block;width:100%;background:#000;border-radius:var(--radius-md)"></canvas>
@@ -2517,7 +2517,7 @@ const DotProbe = {
   _text(t,y,size,colour){
     const c=this._ctx();
     c.fillStyle=colour||'#f2f2f2';
-    c.font=`${size||28}px Inter, sans-serif`;
+    c.font=`${size||28}px Outfit, sans-serif`;
     c.textAlign='center'; c.textBaseline='middle';
     c.fillText(t,this.W/2,y);
   },
@@ -2639,6 +2639,9 @@ const DotProbe = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Something to read on the dark screen until the task starts.
+  const idle = () => { if (!DotProbe.trials.length) { DotProbe._bg(); DotProbe._text('Press “Start the task” when you are ready', DotProbe.H / 2, 26); } };
+  idle(); if (document.fonts) document.fonts.load('26px Outfit').then(idle, () => {});
   const b = document.getElementById('dp-start');
   if (b) b.addEventListener('click', () => DotProbe.start());
 });
@@ -3069,15 +3072,15 @@ function _renderCanvas(canvasId, mean, sd, rawScore) {
   ctx.stroke();
 
   ctx.fillStyle = '#1a1a1a';
-  ctx.font = `400 11px 'DM Mono', monospace`;
+  ctx.font = `400 11px Outfit, sans-serif`;
   ctx.fillText(`T = ${tScore.toFixed(1)}`, boxX + 7, boxY + 14);
   ctx.fillStyle = '#888';
-  ctx.font = `300 10px 'DM Mono', monospace`;
+  ctx.font = `300 10px Outfit, sans-serif`;
   ctx.fillText(`${percentile.toFixed(0)}th %ile`, boxX + 7, boxY + 28);
 
   // ── T-axis tick labels ──
   ctx.fillStyle = '#bbb';
-  ctx.font = `300 9px 'DM Mono', monospace`;
+  ctx.font = `300 9px Outfit, sans-serif`;
   ctx.textAlign = 'center';
   [20, 30, 40, 50, 60, 70, 80].forEach(t => {
     ctx.fillText(t, tToX(t), baseY + 13);

@@ -25,12 +25,26 @@
   full.addEventListener("click", () => setFull(!talk.classList.contains("is-fullscreen")));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && talk.classList.contains("is-fullscreen")) setFull(false); });
 
+  // The small print ("For educational use only") belongs to the column beside
+  // the patient, so the patient's panel runs to the bottom of the window. On a
+  // phone it opens the conversation instead of taking room under the field.
+  const footer = document.querySelector(".shell-footer"), phone = matchMedia("(max-width: 900px)");
+  function placeFooter() {
+    if (!footer) return;
+    if (room.classList.contains("is-dx")) $("st-next").append(footer);
+    else if (phone.matches) chat.prepend(footer);
+    else document.querySelector(".st-ask").append(footer);
+  }
+  phone.addEventListener("change", placeFooter);
+
   // Conversation or diagnosis. The address carries the choice, so the
   // browser's Back button returns to the conversation.
   function show(dx, focus) {
     if (!picker) return;
     if (dx) setFull(false);
     room.classList.toggle("is-dx", dx);
+    placeFooter();
+    if (dx && phone.matches) scrollTo(0, 0);
     if (!dx) chat.scrollTop = chat.scrollHeight;
     if (!focus) return;
     if (!dx) { $("st-ready").focus({ preventScroll: true }); return; }

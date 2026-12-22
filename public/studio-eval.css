@@ -174,7 +174,7 @@ html body :is(#pg0, #p1, #view-intro) :is(.ls, .layer-desc) { display: block; ma
 html body :is(#pg0, #p1, #view-intro) .methodology-note { margin: 22px 0 0 !important; padding: 0 !important; border: 0 !important; font-size: 16px !important; color: var(--text-secondary) !important; max-width: 80ch; }
 html body :is(#pg0, #p1, #view-intro) .eval-work :is(.nav-row, .btn-row) { justify-content: flex-start !important; border: 0 !important; padding: 0 !important; }
 html body :is(#pg0, #p1, #view-intro) .eval-work > .btn-primary { margin-top: 26px !important; }
-html body .eval-layout :is(.btn, .btn-primary, .btn-secondary):not(.btn-sm):not(.report-print-btn) { min-height: 54px; padding: 10px 26px; border-radius: 18px; font-size: 17px; }
+html body .eval-layout :is(.btn, .btn-primary, .btn-secondary):not(.btn-sm):not(.report-print-btn) { min-height: 54px; padding: 10px 26px; border-radius: 18px; font-size: 17px !important; }
 /* The addiction page fills its outlined buttons; on the black card that hid the words. */
 html body .se-card .btn-secondary { background: transparent !important; color: inherit !important; border-color: currentColor !important; } html body .se-card .btn-secondary:hover:not(:disabled) { background: rgba(128,128,128,.25) !important; }
 /* One bar colour inside a case, whatever the score. */
@@ -210,9 +210,68 @@ html body .se-card .btn-secondary { background: transparent !important; color: i
 @media screen {
   html body .eval-layout.eval-layout #pg4 .eval-work h3, html body #pg4 .eval-work h3 { font-size: 22px !important; font-weight: 600 !important; letter-spacing: -.02em !important; text-transform: none !important; color: var(--text-primary) !important; }
   html body #pg4 .eval-work label, html body #p5 .eval-work label { font-size: 17px !important; font-weight: 500; }
-  html body #p3 .eval-work p, html body #p5 .eval-work td span, html body .report-doc .cl span, html body .report-doc td span { font-size: 15px; }
+  html body #p3 .eval-work p, html body #p5 .eval-work td span, html body .report-doc .cl span, html body .report-doc td span { font-size: 15px; } html body .eval-work p[style*="font-size:14px"] { font-size: 17px !important; line-height: 1.5; }
   html body .eval-layout.eval-layout .report-doc .rpt-section div { font-size: max(15px, 1em); }
 }
 .eval-layout .ss-norm { background: var(--case-tint) !important; } .eval-layout .ctab .ss-bg { background-color: var(--paper); }
 /* The interview in the case sheet looks like the interview page. */
 .eval-layout .ctx-chat .chat-row.from-patient .chat-bubble { background: var(--case-tint) !important; color: var(--text-primary) !important; } .eval-layout .ctx-chat .chat-row.from-student .chat-bubble { background: var(--mist) !important; color: var(--text-primary) !important; }
+
+/* ============================================================
+   The cognitive step: results, questions, and the task to try
+============================================================ */
+.eval-layout :is(.session-head) { display: flex !important; flex-wrap: wrap; gap: 8px !important; margin: 24px 0 18px !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+.eval-layout .session-head .kv-row { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 9px 18px; border: 0; border-radius: 16px; background: var(--mist); font-size: 16px !important; line-height: 1.35; } .eval-layout .session-head .kv-key { color: var(--text-secondary); } .eval-layout .session-head .kv-val { font-weight: 600; }
+@media screen {
+  html body :is(#pg4, #p5, #view-ana) .eval-work > :is(.eyebrow, p:first-child) { margin: 6px 0 6px !important; font: 500 17px/1.3 var(--font-sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text-secondary) !important; }
+  html body :is(#pg4, #p5, #view-ana) .eval-work > :is(h1, h2, .page-header), html body #view-ana .page-header h1 { margin: 0 !important; padding: 0 !important; border: 0 !important; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem) !important; font-weight: 600 !important; line-height: 1.02 !important; letter-spacing: -.04em !important; }
+  html body :is(#pg4, #p5, #view-ana) .eval-work > :is(.lead, .page-tagline, .page-tagline + p), html body #view-ana .page-header p { margin: 12px 0 0 !important; font-size: 19px !important; font-weight: 400 !important; line-height: 1.45 !important; letter-spacing: 0 !important; color: var(--text-secondary) !important; max-width: 68ch !important; }
+  /* the results */
+  .eval-work > .ctab-wrap { margin: 0 !important; border-radius: 32px; background: var(--mist) !important; padding: 6px 10px 10px; }
+  html body .eval-layout.eval-layout .eval-work > .ctab-wrap .ctab { min-width: 860px; background: none; }
+  html body .eval-layout.eval-layout .eval-work > .ctab-wrap .ctab :is(tr, th, td) { background: none !important; box-shadow: none !important; border: 0; }
+  html body .eval-layout.eval-layout .eval-work > .ctab-wrap .ctab thead th { padding: 18px 14px 8px !important; font-size: 16px !important; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-secondary); vertical-align: bottom; }
+  html body .eval-layout.eval-layout .eval-work > .ctab-wrap .ctab .tr-head td { padding: 20px 14px 4px !important; font-size: 22px !important; font-weight: 600; letter-spacing: -.025em; border-top: 3px solid var(--paper); }
+  html body .eval-layout.eval-layout .eval-work > .ctab-wrap .ctab tbody tr:not(.tr-head) td { padding: 14px !important; font-size: 18px !important; line-height: 1.35; vertical-align: middle; }
+  html body .eval-layout.eval-layout .eval-work > .ctab-wrap .ctab .mn { padding-left: 14px !important; font-style: normal; color: var(--text-primary); }
+  html body .eval-layout.eval-layout .eval-work > .ctab-wrap .ctab tbody tr:not(.tr-head) td:nth-child(3) { font-size: 26px !important; font-weight: 400; letter-spacing: -.03em; }
+  /* bold keeps its meaning (see the note under the table): borderline or impaired */
+  html body .eval-layout.eval-layout .eval-work > .ctab-wrap .ctab tbody tr:not(.tr-head) td:is(.imp, .brd):nth-child(3) { font-weight: 700; }
+  html body .eval-layout.eval-layout .eval-work > .ctab-wrap .ctab :is(th, td) { overflow-wrap: normal; hyphens: manual; }
+  .eval-work > .ctab-wrap .ctab:not(:has(th:nth-child(7))) th:nth-child(1) { width: 28% !important; } .eval-work > .ctab-wrap .ctab:not(:has(th:nth-child(7))) th:nth-child(2) { width: 13% !important; } .eval-work > .ctab-wrap .ctab:not(:has(th:nth-child(7))) th:nth-child(3) { width: 13% !important; }
+  .eval-work > .ctab-wrap .ctab:not(:has(th:nth-child(7))) th:nth-child(4) { width: 18% !important; } .eval-work > .ctab-wrap .ctab:not(:has(th:nth-child(7))) th:nth-child(5) { width: 11% !important; } .eval-work > .ctab-wrap .ctab:not(:has(th:nth-child(7))) th:nth-child(6) { width: 17% !important; }
+  .eval-work > .ctab-wrap .ss-chart { max-width: 220px; height: 22px; } .eval-work > .ctab-wrap .ss-bg { top: 3px; height: 16px; background: repeating-linear-gradient(-45deg, var(--mist-strong) 0 5px, var(--paper) 5px 10px); } .eval-work > .ctab-wrap .ss-mid { top: 0; width: 3px; height: 22px; background: var(--text-primary); }
+  #pg4 .ctab:has(th:nth-child(7)) th:nth-child(1) { width: 25% !important; } #pg4 .ctab:has(th:nth-child(7)) th:nth-child(2) { width: 10% !important; } #pg4 .ctab:has(th:nth-child(7)) th:nth-child(3) { width: 12% !important; } #pg4 .ctab:has(th:nth-child(7)) th:nth-child(4) { width: 17% !important; } #pg4 .ctab:has(th:nth-child(7)) th:nth-child(5) { width: 10% !important; } #pg4 .ctab:has(th:nth-child(7)) th:nth-child(6) { width: 12% !important; } #pg4 .ctab:has(th:nth-child(7)) th:nth-child(7) { width: 14% !important; }
+  /* where the score sits in the population: the filled bars are the share below it */
+  .pop-diag { display: flex; align-items: flex-end; gap: 2px; height: 34px; } .pop-diag .pb { min-width: 0; border-radius: 2px 2px 0 0; background: var(--mist-strong); transform: scaleY(2.6); transform-origin: bottom; } .pop-diag .pb.f { background: var(--c-line, var(--ink)); }
+  /* notes */
+  html body :is(#pg4, #p5, #view-ana) .eval-work .callout { margin: 16px 0 0 !important; padding: 24px 28px !important; border: 0 !important; border-radius: 28px !important; background: var(--case-tint) !important; color: var(--text-primary) !important; box-shadow: none !important; font-size: 17px !important; line-height: 1.55 !important; } html body :is(#pg4, #p5, #view-ana) .eval-work .callout :is(strong, em, span) { font-size: inherit !important; color: inherit !important; }
+  /* questions */
+  html body :is(#pg4, #p5) .eval-work > h3 { margin: 44px 0 18px !important; font-size: clamp(1.7rem, 1.4rem + 1vw, 2.3rem) !important; font-weight: 600 !important; line-height: 1.08 !important; letter-spacing: -.035em !important; }
+  html body :is(#pg4, #p5) .eval-work label { display: block; margin: 0 0 12px !important; font-size: 20px !important; font-weight: 600 !important; line-height: 1.35 !important; letter-spacing: -.012em; color: var(--text-primary) !important; max-width: 74ch; }
+  html body #p5 .dp-q label span { display: block; margin: 0 0 4px; font: 500 17px/1.3 var(--font-sans) !important; letter-spacing: 0; text-transform: none; color: var(--text-secondary) !important; } #p5 .dp-questions { display: grid; gap: 30px; } #p5 .dp-q { margin: 0; padding: 0; border: 0; background: none; }
+  html body :is(#pg4, #p5) .eval-work textarea { min-height: 130px !important; }
+  /* the task to try */
+  .eval-layout .try-task { margin-top: 44px; } .eval-layout .try-task > summary { padding: 22px 26px; border: 0; border-radius: 32px; background: var(--mist); } .eval-layout .try-task > summary:hover { background: var(--mist-strong); } .eval-layout .try-task[open] > summary { border-radius: 32px 32px 0 0; }
+  .eval-layout .try-task-icon { width: 60px; height: 60px; border-radius: 50%; background: var(--sun); color: var(--sun-ink); } .eval-layout .try-task-icon svg { width: 28px; height: 28px; }
+  .eval-layout .try-task-title { font-family: var(--font-sans); font-size: 25px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; } .eval-layout .try-task-sub { font-size: 17px; }
+  .eval-layout .try-task-body { padding: 4px 26px 28px; border: 0; border-radius: 0 0 32px 32px; background: var(--mist); }
+  html body .eval-layout.eval-layout .try-task-body p { font-size: 17px !important; line-height: 1.55 !important; color: var(--text-primary) !important; } html body .eval-layout.eval-layout .try-task-body p:has(em) { font-size: 16px !important; color: var(--text-secondary) !important; }
+  html body .eval-layout.eval-layout .try-task-body h4 { margin: 30px 0 8px !important; font-size: 23px !important; font-weight: 600; letter-spacing: -.025em; }
+  .eval-layout .try-task-body [data-try-task], .eval-layout .dp-frame-wrap { margin-top: 14px; padding: 22px; border: 0; border-radius: 28px; background: var(--paper); } .eval-layout .dp-frame-wrap { padding: 14px; } .eval-layout .try-task-body canvas { border-radius: 20px !important; }
+  html body .eval-layout.eval-layout .try-task-body [data-try-task] :is(span, div, td) { font-size: max(16px, 1em); } .eval-layout .try-task-body [data-try-task] input { min-height: 54px; border: 3px solid var(--ink) !important; border-radius: 18px !important; padding: 0 18px !important; background: var(--paper); font: 500 19px var(--font-sans) !important; }
+  .eval-layout .try-task-body .tt-show { border-radius: 24px !important; }
+  /* stop-signal */
+  .eval-layout .tool-section { margin: 14px 0 0; } .eval-layout .tool-section-header { margin: 0 0 14px; padding: 0; border: 0; gap: 14px; } .eval-layout .tool-section-icon { width: 52px; height: 52px; border-radius: 50%; } .eval-layout .tool-section-title { font-size: 23px; letter-spacing: -.025em; } .eval-layout .tool-section-sub { font-size: 16px !important; }
+  .eval-layout .instrument-card { border: 0 !important; border-radius: 28px !important; background: var(--paper) !important; box-shadow: none !important; } .eval-layout #sst-intro > div:first-child { font-size: 34px !important; font-weight: 600; letter-spacing: -.035em; } .eval-layout #sst-intro div { text-transform: none !important; letter-spacing: normal !important; font-size: max(16px, 1em); }
+  .eval-layout #sst-intro > div:first-child { letter-spacing: -.035em !important; } .eval-layout #sst-intro > div:nth-child(3) { max-width: 560px !important; } .eval-layout #sst-intro > div:nth-child(3) > div { border-radius: 24px !important; padding: 22px !important; background: var(--mist) !important; }
+  .eval-layout .sst-tap-btn { border-radius: 20px; font: 600 22px var(--font-sans); } .eval-layout .sst-kbd-hint { padding: 14px; font-size: 16px; } .eval-layout #sst-done > div { font-size: 17px !important; } .eval-layout #sst-done > div:first-child { font-size: 28px !important; letter-spacing: -.03em; } .eval-layout #sst-done [style*="border-radius"] { border-radius: 24px !important; }
+  .eval-layout #sst-ssrt-explainer { background: var(--case-tint) !important; border: 0 !important; } .eval-layout .metric-card { border-radius: 20px; }
+}
+@media (max-width: 700px) { .eval-layout .try-task > summary { flex-wrap: wrap; padding: 20px; } .eval-layout .try-task-body { padding: 4px 14px 18px; } .eval-layout .try-task-body [data-try-task] { padding: 14px; } }
+/* Jordan's pages use the bare class for the way back */
+@media screen { html body .eval-layout .btn-secondary:not(.btn), html body .view > .btn-secondary:not(.btn) { border: 3px solid var(--ink); background: transparent; } }
+@media screen { html body .page > .btn, html body .view > :is(.btn, .btn-primary, .btn-secondary):not(.btn-sm):not(.report-print-btn), html body .report-actions :is(.btn, .btn-primary, .btn-secondary):not(.report-print-btn) { font-size: 17px !important; } }
+#reflect-done { font-size: 17px !important; }
+/* The small line above a title, also when a notice comes before it */
+@media screen { html body :is(.page, .view) p[style*="text-transform:uppercase"] { font: 500 17px/1.3 var(--font-sans) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text-secondary) !important; } }

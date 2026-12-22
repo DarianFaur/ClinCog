@@ -206,7 +206,7 @@
         ctx.fillStyle = i === flash ? k.danger : i < next ? k.accent : k.surface; ctx.fill();
         ctx.strokeStyle = k.ink; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.fillStyle = i < next || i === flash ? '#fff' : k.ink;
-        ctx.font = '600 15px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = '600 15px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(String(i + 1), p.x, p.y + 1);
       });
     }
@@ -243,9 +243,9 @@
     const f = frame(host, 'A mix of numbers and letters appears one at a time. Afterwards, type the numbers in ascending order, then the letters in alphabetical order. The series get longer until two at the same length are missed, up to eight items.');
     f.stage.append(el('p', { style: 'margin:0 0 8px;font-size:var(--text-xs);color:var(--text-tertiary)' },
       'In the original paradigm the series is read aloud. Here it is shown on screen, which is a real difference: treat it as an illustration, not as the same task.'));
-    const show = el('div', { class: 'tt-show', style: 'max-width:640px;margin-inline:auto;height:96px;display:flex;align-items:center;justify-content:center;font:600 44px/1 Inter, sans-serif;background:var(--bg-surface-alt);border-radius:10px;letter-spacing:.04em' });
+    const show = el('div', { class: 'tt-show', style: 'max-width:640px;margin-inline:auto;height:96px;display:flex;align-items:center;justify-content:center;font:600 44px/1 Outfit, sans-serif;background:var(--bg-surface-alt);border-radius:10px;letter-spacing:.04em' });
     const form = el('div', { style: 'display:none;gap:8px;margin:10px auto 0;max-width:640px;flex-wrap:wrap;justify-content:center' });
-    const input = el('input', { type: 'text', autocomplete: 'off', 'aria-label': 'Your answer', style: 'flex:1;min-width:180px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);font:500 16px Inter, sans-serif' });
+    const input = el('input', { type: 'text', autocomplete: 'off', 'aria-label': 'Your answer', style: 'flex:1;min-width:180px;padding:10px 12px;border-radius:8px;border:1px solid var(--border);font:500 16px Outfit, sans-serif' });
     const ok = el('button', { type: 'button', class: 'btn btn-secondary' }, 'Submit');
     form.append(input, ok); f.stage.append(show, form);
     const LETTERS = 'BCDFGHJKLMNPRSTVXZ'.split(''), NUMS = '123456789'.split('');
@@ -328,7 +328,7 @@
         ctx.strokeStyle = k.ink; ctx.lineWidth = 1.5; ctx.strokeRect(b.x, b.y, S, S);
         if (i === reveal) { ctx.beginPath(); ctx.arc(b.x + S / 2, b.y + S / 2, S / 4, 0, Math.PI * 2); ctx.fillStyle = k.danger; ctx.fill(); }
       });
-      ctx.fillStyle = k.ink; ctx.font = '500 14px Inter, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+      ctx.fillStyle = k.ink; ctx.font = '500 14px Outfit, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
       ctx.fillText('Tokens found: ' + found + ' / ' + boxes.length, W - 12, H - 24);
     }
     c.addEventListener('pointerdown', ev => {
@@ -422,11 +422,11 @@
     function draw() {
       const k = colours();
       ctx.fillStyle = k.bg; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = k.muted; ctx.font = '500 13px Inter, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+      ctx.fillStyle = k.muted; ctx.font = '500 13px Outfit, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
       const label = (txt, x, y) => {
         // drawTower leaves fillStyle on the last ball it painted, so every
         // label re-states its own colour and font before drawing.
-        ctx.fillStyle = k.muted; ctx.font = '500 13px Inter, sans-serif';
+        ctx.fillStyle = k.muted; ctx.font = '500 13px Outfit, sans-serif';
         ctx.fillText(txt, x, y);
       };
       label('Goal', 20, 14);

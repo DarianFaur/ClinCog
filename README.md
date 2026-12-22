@@ -169,6 +169,7 @@ public/
   storage.js          all client-side state (localStorage) lives here
   shell.js            the menu strip shared by every page
   chat.js             shared conceptualization chat logic
+  human-check.js      browser check (Turnstile) for chat and contact form
   eval-focus.js       the "active postcard" rhythm on the evaluation pages
   eval-memory.js      keeps a student's answers across visits
   charts.js, norms.js severity bars, distribution panels, reference norms

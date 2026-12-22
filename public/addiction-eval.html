@@ -1290,12 +1290,12 @@ textarea.interp::placeholder,
         <div style="font-size:var(--text-xs);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:var(--space-6)">72 trials · Inhibitory control</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);max-width:420px;margin:0 auto var(--space-6);text-align:left;">
           <div style="background:var(--color-surface-offset);border-radius:var(--radius-lg);padding:var(--space-4);">
-            <div style="width:36px;height:36px;border-radius:50%;background:rgba(250,250,251,0.15);border:2px solid rgba(250,250,251,0.4);margin:0 auto var(--space-2);"></div>
+            <div style="width:36px;height:36px;border-radius:50%;background:#fafafb;border:3px solid #1d1d1f;margin:0 auto var(--space-2);"></div>
             <div style="font-size:var(--text-xs);font-weight:600;text-align:center;margin-bottom:4px">Go signal</div>
             <div style="font-size:var(--text-xs);color:var(--color-text-muted);text-align:center;line-height:1.5">White circle → press <strong>SPACE</strong> / tap as fast as possible</div>
           </div>
           <div style="background:var(--color-surface-offset);border-radius:var(--radius-lg);padding:var(--space-4);">
-            <div style="width:36px;height:36px;border-radius:50%;background:rgba(255,104,44,0.15);border:2px solid rgba(255,104,44,0.5);margin:0 auto var(--space-2);"></div>
+            <div style="width:36px;height:36px;border-radius:50%;background:#ff682c;border:3px solid #1d1d1f;margin:0 auto var(--space-2);"></div>
             <div style="font-size:var(--text-xs);font-weight:600;text-align:center;margin-bottom:4px">Stop signal</div>
             <div style="font-size:var(--text-xs);color:var(--color-text-muted);text-align:center;line-height:1.5">Circle turns <span style="display:inline-block;width:.7em;height:.7em;border-radius:50%;background:#ff682c;vertical-align:-.05em;margin-right:3px"></span><strong>orange</strong> → <strong>do not press</strong></div>
           </div>
@@ -2359,7 +2359,7 @@ const SST = {
 
   _drawCounter(){
     const c=this._ctx(),W=this.W();
-    c.save(); c.fillStyle='rgba(255,255,255,0.12)'; c.font='500 12px Inter,sans-serif';
+    c.save(); c.fillStyle='rgba(255,255,255,0.12)'; c.font='500 12px Outfit,sans-serif';
     c.textAlign='right'; c.textBaseline='top'; c.fillText(this.trialIdx+'/'+this.N_TRIALS,W-14,12); c.restore();
   },
 
@@ -2433,9 +2433,9 @@ const SST = {
       c.beginPath(); c.moveTo(ix,iy-r*0.6); c.lineTo(ix,iy+r*0.6); c.stroke();
     }
     c.restore();
-    c.fillStyle=cfg.accent; c.font='600 15px Inter,sans-serif'; c.textAlign='center'; c.textBaseline='middle';
+    c.fillStyle=cfg.accent; c.font='600 15px Outfit,sans-serif'; c.textAlign='center'; c.textBaseline='middle';
     c.fillText(cfg.h1,cx,cy+12);
-    c.fillStyle=cfg.accent+'88'; c.font='12px Inter,sans-serif';
+    c.fillStyle=cfg.accent+'88'; c.font='12px Outfit,sans-serif';
     c.fillText(cfg.h2,cx,cy+32);
   },
 
@@ -2543,9 +2543,9 @@ const SST = {
     this._cleanup();
     this._bg();
     const c=this._ctx(),W=this.W(),H=this.H(),cx=W/2,cy=H/2;
-    c.fillStyle='rgba(250,250,251,0.8)'; c.font='600 20px Inter,sans-serif';
+    c.fillStyle='rgba(250,250,251,0.8)'; c.font='600 20px Outfit,sans-serif';
     c.textAlign='center'; c.textBaseline='middle'; c.fillText('All done!',cx,cy-10);
-    c.fillStyle='rgba(255,255,255,0.3)'; c.font='13px Inter,sans-serif';
+    c.fillStyle='rgba(255,255,255,0.3)'; c.font='13px Outfit,sans-serif';
     c.fillText('Calculating results…',cx,cy+18);
     const r=this._computeResults();
     this._results=r; state.stopResult=r; updateAll();

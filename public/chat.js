@@ -20,12 +20,6 @@
 
   const HEAD_ICON = '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="5" r="3"/><path d="M2 13c0-3 2-4.5 5-4.5s5 1.5 5 4.5"/></svg>';
 
-  // Replace with the real Turnstile site key once you've created a
-  // Turnstile widget (Invisible type) in the Cloudflare dashboard - this
-  // value is public by design, unlike the secret key (which lives only
-  // as a Cloudflare secret on the Worker, never in this file).
-  const TURNSTILE_SITE_KEY = "0x4AAAAAAEnj-1VYzxHm_t9H";
-
   // The case summary and the full vignette come from vignettes.json, the same
   // file the Worker grounds the simulated patient in. The summary used to be
   // a separately written paraphrase that had picked up details the vignette
@@ -105,47 +99,6 @@
       paint();
       modelBar.hidden = false;
     };
-  }
-
-  // ---- Turnstile: an invisible, dormant widget we trigger on demand,
-  // right before each send, rather than once per page load - keeps
-  // every chat request individually verified without any visible UI. ----
-  let turnstileWidgetId = null;
-  let turnstileReady = false;
-  let pendingResolve = null;
-  let pendingReject = null;
-
-  function initTurnstile() {
-    const script = document.createElement("script");
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-    script.async = true;
-    script.defer = true;
-    script.onload = function () {
-      const container = document.createElement("div");
-      container.style.display = "none";
-      document.body.appendChild(container);
-      turnstileWidgetId = turnstile.render(container, {
-        sitekey: TURNSTILE_SITE_KEY,
-        size: "invisible",
-        execution: "execute",
-        callback: function (token) { if (pendingResolve) pendingResolve(token); },
-        "error-callback": function () { if (pendingReject) pendingReject(new Error("challenge failed")); },
-      });
-      turnstileReady = true;
-    };
-    document.head.appendChild(script);
-  }
-  initTurnstile();
-
-  function getTurnstileToken() {
-    return new Promise(function (resolve, reject) {
-      if (!turnstileReady) { reject(new Error("not ready")); return; }
-      pendingResolve = resolve;
-      pendingReject = reject;
-      setTimeout(function () { reject(new Error("timeout")); }, 8000);
-      turnstile.reset(turnstileWidgetId);
-      turnstile.execute(turnstileWidgetId);
-    });
   }
 
   function renderMessage(text, who) {
@@ -305,6 +258,10 @@
   }
   restore();
 
+  // The browser check takes a few seconds: start it while the question is
+  // being typed, so that the reply does not have to wait for it.
+  input.addEventListener("input", () => { if (input.value.trim()) ClinCheck.prepare(); });
+
   form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -327,7 +284,7 @@
     const historyToSend = [...history, newMessage];
 
     try {
-      const turnstileToken = await getTurnstileToken();
+      const turnstileToken = await ClinCheck.token(); // a fresh check for every message, see human-check.js
       showTypingIndicator();
 
       const response = await fetch(URL_PROXY, {

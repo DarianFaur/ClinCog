@@ -325,7 +325,7 @@
     ctx.setLineDash([]);
 
     ctx.fillStyle = faint;
-    ctx.font = "400 " + Math.round(10 * big) + "px 'DM Mono', ui-monospace, monospace";
+    ctx.font = "400 " + Math.round(13 * big) + "px Outfit, sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("mean", x(50), padT - 8);
     ctx.fillText("T60", x(60), padT - 8);
@@ -341,15 +341,15 @@
       ctx.fillStyle = ink; ctx.fill();
       ctx.beginPath(); ctx.moveTo(mx, my - 14); ctx.lineTo(mx, baseY);
       ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.font = "600 " + Math.round(11 * big) + "px 'DM Mono', ui-monospace, monospace";
+      ctx.font = "600 " + Math.round(14 * big) + "px Outfit, sans-serif";
       var label = "T = " + opts.t.toFixed(1) + (opts.t > tMax ? " (off scale)" : "");
       var lw = ctx.measureText(label).width;
       var lx = Math.min(Math.max(mx, padL + lw / 2 + 2), W - padR - lw / 2 - 2);
-      var ly = Math.max(padT + 10, my - 32);
+      var ly = Math.max(padT + 13, my - 32);
       /* A plate behind the label: at high T the marker sits inside the
          shaded band and plain text on it is hard to read. */
       ctx.fillStyle = resolve(css("--bg-surface", "#ffffff"), "#ffffff");
-      ctx.fillRect(lx - lw / 2 - 5, ly - 11 * big, lw + 10, 15 * big);
+      ctx.fillRect(lx - lw / 2 - 5, ly - 13 * big, lw + 10, 18 * big);
       ctx.fillStyle = ink;
       ctx.fillText(label, lx, ly);
     }
@@ -521,14 +521,14 @@
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = ink;
-    ctx.font = "500 11px 'DM Mono', ui-monospace, monospace";
+    ctx.font = "500 13px Outfit, sans-serif";
     ctx.fillText("T = " + t.toFixed(1), bx + 8, by + 14);
     ctx.fillStyle = faint;
-    ctx.font = "400 10px 'DM Mono', ui-monospace, monospace";
+    ctx.font = "400 12px Outfit, sans-serif";
     ctx.fillText(pct.toFixed(0) + "th %ile", bx + 8, by + 27);
 
     ctx.fillStyle = faint;
-    ctx.font = "400 9px 'DM Mono', ui-monospace, monospace";
+    ctx.font = "400 12px Outfit, sans-serif";
     ctx.textAlign = "center";
     [20, 30, 40, 50, 60, 70, 80].forEach(function (v3) {
       ctx.fillText(String(v3), x(v3), baseY + 13);

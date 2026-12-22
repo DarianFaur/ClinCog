@@ -415,7 +415,7 @@ a:not([class]):focus-visible, .text-link:focus-visible {
   padding: var(--sp-8) var(--sp-5); gap: var(--sp-3); color: var(--text-tertiary); }
 .empty-state svg { color: var(--text-tertiary); }
 .empty-state .empty-title { font-size: var(--text-base); font-weight: 600; color: var(--text-primary); }
-.empty-state .empty-note { font-size: var(--text-sm); color: var(--text-secondary); max-width: 36ch; }
+.empty-state .empty-note { font-size: 17px; color: var(--text-secondary); max-width: 36ch; }
 
 /* ---------------------------------------------------------------
    Activity row - a single timeline entry (dashboard "Recent
