@@ -121,6 +121,13 @@
     inputEl.focus();
   }
 
+  // The message promises that the student can go on, so the way on always
+  // comes with it. Used for every way the search can fail to start.
+  function showUnavailable() {
+    errorBox.classList.add("on");
+    continueRow.classList.add("on");
+  }
+
   changeBtn.addEventListener("click", showSearch);
 
   // Restore a previously-chosen hypothesis, if the student already picked
@@ -134,7 +141,7 @@
   const ectScript = document.createElement("script");
   ectScript.src = `https://icdcdn.who.int/embeddedct/icd11ect-${ECT_VERSION}.js`;
   ectScript.onload = function () {
-    if (!window.ECT) return;
+    if (!window.ECT) { showUnavailable(); return; }
     ECT.Handler.configure(
       {
         apiServerUrl: "https://id.who.int",
@@ -171,7 +178,7 @@
             errorBox.classList.remove("on");
             return data.token;
           } catch (e) {
-            errorBox.classList.add("on");
+            showUnavailable();
             throw e;
           }
         },
@@ -188,9 +195,6 @@
       }
     );
   };
-  ectScript.onerror = function () {
-    errorBox.classList.add("on");
-    continueRow.classList.add("on"); // don't block the student if WHO's CDN is unreachable
-  };
+  ectScript.onerror = showUnavailable; // WHO's CDN is unreachable
   document.body.appendChild(ectScript);
 })();

@@ -2741,9 +2741,9 @@ function buildSection1() {
         <span class="verdict-text">${diagLabel}</span>
       </div>
       <div class="count-strip">
-        <div class="count-cell"><span class="count-num">${plus}/6</span><span class="count-desc">Criteria present (a–e)</span></div>
+        <div class="count-cell"><span class="count-num">${plus}/6</span><span class="count-desc">Criteria present (a–f)</span></div>
         <div class="count-cell"><span class="count-num">${coreMet ? '✓' : '✗'}</span><span class="count-desc">Core symptom (a) present</span></div>
-        <div class="count-cell"><span class="count-num">${diagMet ? 'Met' : 'Not met'}</span><span class="count-desc">Student judgment</span></div>
+        <div class="count-cell"><span class="count-num">${diagMet ? 'Met' : S.diag === 'none' ? 'Not met' : 'Not recorded'}</span><span class="count-desc">Student judgment</span></div>
       </div>
       <p class="rpt-note">Diagnostic criteria reproduced verbatim from WHO's ICD-11 CDDR, licensed CC BY-NC-ND 3.0 IGO.</p>
     </div>
