@@ -295,5 +295,52 @@
     rebuild();
   });
 
-  window.ClinCogEvalFocus = { refresh: refresh };
+  /* ---- For the Studio stage (studio-eval.js) ----
+     Every question of a step as plain data, read from the page as it is
+     now. The stage draws its own large version and answers by clicking the
+     real control, so each page keeps scoring from its own handlers. */
+  var CODE_SEL = ".scid-code, .item-code, .item-q-label";
+  var HINT_SEL = ".question-followup, .scid-note, .item-sublabel, .item-note, .scid-hint";
+  // Text with a space wherever the layout has a break ("Sometimes<br>True").
+  function plain(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll("br").forEach(function (b) { b.replaceWith(" "); });
+    c.querySelectorAll("div, p, span, em, strong, label").forEach(function (e) { if (e.nextSibling && /^(DIV|P)$/.test(e.tagName)) e.after(" "); });
+    return c.textContent.replace(/\s+/g, " ").trim();
+  }
+  function describe(view) {
+    return groupsIn(view).map(function (g) {
+      var item = itemFor(g, view);
+      if (!item || item.matches(EXCLUDE) || item.querySelector(EXCLUDE) || item.closest(EXCLUDE)) return null;
+      var legend = legendFor(item, view);
+      var selected = -1;
+      var options = g.controls.map(function (c, i) {
+        var host = g.kind === "button" ? c : labelFor(c);
+        var on = g.kind === "button" ? c.matches(CLASS_SELECTED)
+          : c.checked || !!(c.closest(".radio-option") && c.closest(".radio-option").matches(CLASS_SELECTED));
+        if (on) selected = i;
+        var numEl = host.querySelector(".num, .opt-n, .radio-num, .option-num");
+        var all = plain(host);
+        var num = numEl ? numEl.textContent.trim() : (/^\d+$/.test(all) ? all : "");
+        var text = num && all.indexOf(num) === 0 ? all.slice(num.length).trim() : all;
+        if (!text && legend.length === g.controls.length) text = legend[i];
+        return { num: num, text: text, press: function () { (host || c).click(); } };
+      });
+      // The question itself, without its answers.
+      var box = controlsBox(g, item);
+      box.setAttribute("data-ef-box", "");
+      var copy = item.cloneNode(true);
+      box.removeAttribute("data-ef-box");
+      copy.querySelectorAll("[data-ef-box], .ef-chip, script, style").forEach(function (e) { e.remove(); });
+      var take = function (sel) { return Array.prototype.map.call(copy.querySelectorAll(sel), function (e) { var t = plain(e); e.remove(); return t; }).filter(Boolean).join(" "); };
+      var code = take(CODE_SEL);
+      var hint = take(HINT_SEL).replace(/^\u21b3\s*/, "");
+      var label = "";
+      if (copy.querySelector(".question-probe")) label = take(".question-label");
+      if (/^\d+$/.test(label)) { code = label; label = ""; }
+      return { key: g.key, item: item, code: code, label: label, text: plain(copy), hint: hint, options: options, selected: selected };
+    }).filter(Boolean);
+  }
+
+  window.ClinCogEvalFocus = { refresh: refresh, describe: describe };
 })();

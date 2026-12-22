@@ -202,6 +202,13 @@ Copyright 2020 The Newsreader Project Authors
 Licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/).
 Self-hosted in `public/fonts/`.
 
+### Outfit
+
+Copyright 2021 The Outfit Project Authors
+(https://github.com/Outfitio/Outfit-Fonts).
+Licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/).
+Self-hosted in `public/fonts/`.
+
 ### DM Mono
 
 Copyright (c) 2019 The DM Mono Project Authors. Licensed under the

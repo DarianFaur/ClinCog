@@ -116,6 +116,9 @@
       var inkC = resolve(css("--text-primary", "#17191c"), "#17191c");
       var paperC = resolve(css("--paper", "#ffffff"), "#ffffff");
       var labelC = contrast(inkC, bg) >= contrast(paperC, bg) ? inkC : paperC;
+      /* On a middle grey neither theme colour reaches 4.5:1; pure black or
+         white always does. */
+      if (contrast(labelC, bg) < 4.5) labelC = contrast("rgb(0, 0, 0)", bg) >= contrast("rgb(255, 255, 255)", bg) ? "rgb(0, 0, 0)" : "rgb(255, 255, 255)";
       return (
         '<div class="sev-seg' + (i === active ? " is-active" : "") + '"' +
         ' style="flex:' + width.toFixed(3) + ";background:" + bg + '"' +

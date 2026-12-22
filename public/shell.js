@@ -44,82 +44,55 @@
   const cfg = window.CLINCOG_SHELL || {};
   const DOMAIN_CLASS = { schizophrenia: "psychosis", depression: "mood", anxiety: "anxiety", addiction: "substance" };
 
-  const name = typeof ClinCog !== "undefined" ? ClinCog.getName() : "";
+  // Which patient the Talk, Assess and Report buttons are about: the one on
+  // this page, else the first case that is not finished, else the last.
   const modules = typeof ClinCog !== "undefined" ? ClinCog.MODULES : [];
-  const completedCount = typeof ClinCog !== "undefined"
-    ? modules.filter((m) => ClinCog.getCaseStatus(m.id).state === "complete").length
-    : 0;
+  const here = modules.find((m) => m.id === cfg.activeCaseId) ||
+    (typeof ClinCog !== "undefined" && ClinCog.getCurrentCase()) || modules[modules.length - 1];
 
-  // ---- sidebar markup -------------------------------------------------
-  const caseRows = modules.map((m) => {
-    const isActive = cfg.activeCaseId === m.id;
-    return `
-      <a href="${m.chat}" class="shell-case-row${isActive ? " active" : ""}">
-        <span class="shell-case-dot domain-${DOMAIN_CLASS[m.id]}"></span>
-        <span class="shell-case-name">${m.patient}</span>
-      </a>`;
-  }).join("");
-
-  const navItem = (icon, label, href, key, extra = "") => `
-    <a href="${href}" class="shell-nav-item${cfg.activeNav === key ? " active" : ""}" data-icon="${icon}">
-      <span class="shell-nav-icon"></span><span class="shell-nav-label">${label}</span>${extra}
-    </a>`;
-
-  // On the admin console the front page is live monitoring; everything
+  // On the admin address the front page is live monitoring; everything
   // else is the ordinary app.
   const isAdminHost = location.hostname === "admin.clincog.net";
   const homeHref = isAdminHost ? "/" : "/dashboard.html";
 
+  // ---- the strip ------------------------------------------------------
+  const RESOURCES = ["library", "icd-glossary", "cddr-guide", "cognitive-tests", "transdiagnostic"];
+  const nav = cfg.activeNav || "";
+  const onCase = !!cfg.activeCaseId;
+  const onEval = onCase && /-eval(\.html)?$/.test(location.pathname);
+  const active = nav === "dashboard" ? "patients"
+    : onCase ? (onEval ? "assess" : "talk")
+    : RESOURCES.includes(nav) || cfg.library ? "library"
+    : /^(admin|monitor)/.test(nav) ? "console"
+    : nav ? "help" : "";
+  const tile = (key, icon, label, href, hint) =>
+    `<a class="shell-tile${active === key ? " active" : ""}" data-tile="${key}" data-icon="${icon}" href="${href}"${hint ? ` title="${hint}"` : ""}${active === key ? ' aria-current="page"' : ""}><span class="shell-tile-icon"></span>${label}</a>`;
+  const opener = (key, icon, label, cls) =>
+    `<button type="button" class="shell-tile ${cls}${active === key ? " active" : ""}" data-menu="${key}" data-icon="${icon}" aria-expanded="false" aria-controls="shell-menu-${key}"><span class="shell-tile-icon"></span>${label}</button>`;
+  const link = (key, label, href) => `<a href="${href}"${nav === key ? ' class="active" aria-current="page"' : ""}>${label}</a>`;
+
   const sidebarHtml = `
-    <div class="shell-sidebar-top">
-      <a href="${homeHref}" class="shell-brand">
-        <img class="shell-brand-mark" src="/favicon.svg" alt="" />
-        <span class="shell-brand-word">ClinCog</span>
-      </a>
-    </div>
-    <nav class="shell-nav">
-      ${isAdminHost ? `<div class="shell-nav-group">
-        <div class="shell-nav-eyebrow">Admin</div>
-        ${navItem("activity", "Live monitoring", "/", "monitor")}
-        ${navItem("calendar", "Course", "/admin/course", "admin-course")}
-        ${navItem("users", "Students", "/admin/students", "admin-students")}
-        ${navItem("globe", "Demo", "/admin/demo", "admin-demo")}
-        ${navItem("cpu", "AI models", "/admin/models", "admin-provider")}
-        ${navItem("bar-chart", "Participant data", "/admin/participants", "admin-participants")}
-        ${navItem("history", "History & backup", "/admin/history", "admin-history")}
-      </div>` : ""}
-      <div class="shell-nav-group">
-        <div class="shell-nav-eyebrow">Main</div>
-        ${navItem("grid", "Dashboard", "/dashboard.html", "dashboard")}
-        <div class="shell-nav-item shell-nav-expandable${cfg.activeNav === "cases" || cfg.activeCaseId ? " active" : ""}" id="shell-cases-toggle" data-icon="layers">
-          <span class="shell-nav-icon"></span><span class="shell-nav-label">Cases</span>
-          <span class="shell-nav-chevron"></span>
-        </div>
-        <div class="shell-case-list" id="shell-case-list">${caseRows}</div>
-        ${navItem("bar-chart", "My progress", "/progress.html", "progress")}
-      </div>
-      <div class="shell-nav-group">
-        <div class="shell-nav-eyebrow">Resources</div>
-        ${navItem("book", "ICD-11 glossary", "/icd-glossary.html", "icd-glossary")}
-        ${navItem("info", "CDDR criteria guide", "/cddr-guide.html", "cddr-guide")}
-        ${navItem("layers", "Cognitive tasks", "/cognitive-tests.html", "cognitive-tests")}
-        ${navItem("grid", "Transdiagnostic models", "/transdiagnostic.html", "transdiagnostic")}
-      </div>
-      <div class="shell-nav-group">
-        <div class="shell-nav-eyebrow">Seminar</div>
-        ${navItem("info", "About the course", "/about.html", "about")}
-        ${navItem("help", "Help", "/help.html", "help")}
-        ${navItem("target", "Assessment benchmarks", "/benchmarks.html", "benchmarks")}
-        ${navItem("sparkle", "Adopt with your own keys", "/adopt.html", "adopt")}
-        ${navItem("message-square", "Contact", "/contact.html", "contact")}
-      </div>
-    </nav>
-    <div class="shell-sidebar-bottom">
-      <div class="shell-term-badge">
-        <span class="shell-term-badge-text"><strong>${completedCount}</strong> / ${modules.length} cases complete</span>
-        <div class="progress-track" style="height:4px;"><div class="progress-fill" style="width:${modules.length ? (completedCount / modules.length) * 100 : 0}%"></div></div>
-      </div>
-    </div>`;
+    <a href="${homeHref}" class="shell-brand" aria-label="ClinCog, home"><img src="/favicon.svg" alt="" /></a>
+    ${isAdminHost ? opener("console", "activity", "Console", "") : ""}
+    ${tile("patients", "users", "Patients", "/dashboard.html")}
+    ${here ? tile("talk", "message-circle", "Talk", here.chat, "Interview " + here.patient) : ""}
+    ${here ? tile("assess", "check-square", "Assess", here.eval, "Assess " + here.patient) : ""}
+    ${here ? tile("report", "file-text", "Report", here.eval + "?step=report", here.patient + "'s report") : ""}
+    ${tile("library", "book", "Library", "/library.html")}
+    ${opener("help", "help", "Help", "shell-tile-more")}`;
+
+  const menuHtml = `
+    ${isAdminHost ? `<nav class="shell-menu is-top" id="shell-menu-console" aria-label="Admin console" hidden>
+      ${link("monitor", "Live monitoring", "/")}${link("admin-course", "Course", "/admin/course")}${link("admin-students", "Students", "/admin/students")}
+      ${link("admin-demo", "Demo", "/admin/demo")}${link("admin-provider", "AI models", "/admin/models")}
+      ${link("admin-participants", "Participant data", "/admin/participants")}${link("admin-history", "History &amp; backup", "/admin/history")}
+    </nav>` : ""}
+    <nav class="shell-menu" id="shell-menu-help" aria-label="Help and more" hidden>
+      ${link("help", "How to use ClinCog", "/help.html")}${link("progress", "My progress and backup", "/progress.html")}
+      ${link("about", "About the course", "/about.html")}${link("contact", "Contact", "/contact.html")}
+      <p class="shell-menu-note">For instructors</p>
+      ${link("adopt", "Adopt with your own keys", "/adopt.html")}${link("benchmarks", "Assessment benchmarks", "/benchmarks.html")}
+    </nav>`;
 
   // ---- topbar markup ----------------------------------------------------
   const crumbs = (cfg.breadcrumb || [{ label: "ClinCog" }]);
@@ -138,16 +111,8 @@
   }).join("");
 
   const topbarHtml = `
-    <button type="button" class="shell-hamburger" id="shell-hamburger" aria-label="Toggle sidebar">
-      <span class="shell-nav-icon"></span>
-    </button>
-    <div class="shell-topbar-main">
-      <nav class="shell-breadcrumb">${breadcrumbHtml}</nav>
-      <div class="shell-topbar-title" id="shell-topbar-title">${crumbs[crumbs.length - 1].label}</div>
-    </div>
-    <div class="shell-topbar-right">
-      <a href="/help.html" class="btn btn-ghost btn-sm">Help</a>
-    </div>`;
+    <nav class="shell-breadcrumb" aria-label="Breadcrumb">${breadcrumbHtml}</nav>
+    <div class="shell-topbar-title" id="shell-topbar-title">${crumbs[crumbs.length - 1].label}</div>`;
 
   // The topbar title doubles as the page's <h1>, but the evaluation pages
   // supply their own heading per view, and two competing <h1>s on one page
@@ -155,7 +120,9 @@
   // already declared one.
   function promoteTopbarTitle() {
     const el = document.getElementById("shell-topbar-title");
-    if (!el || document.querySelector("h1")) return;
+    if (!el) return;
+    // The page has a headline of its own: the frame does not repeat it.
+    if (document.querySelector("h1")) { el.remove(); return; }
     const h1 = document.createElement("h1");
     h1.className = el.className;
     h1.id = el.id;
@@ -185,8 +152,8 @@
     frame.style.setProperty("--shell-case-line", `var(--domain-${d}-line)`);
   }
   frame.innerHTML = `
-    <aside class="shell-sidebar" id="shell-sidebar">${sidebarHtml}</aside>
-    <div class="shell-backdrop" id="shell-backdrop"></div>
+    <nav class="shell-sidebar" id="shell-sidebar" aria-label="Main menu">${sidebarHtml}</nav>
+    ${menuHtml}
     <div class="shell-main">
       <header class="shell-topbar">${topbarHtml}</header>
       <div class="shell-body" id="shell-body"></div>
@@ -265,90 +232,45 @@
 
   // ---- icons --------------------------------------------------------------
   if (typeof ClinIcons !== "undefined") {
-    frame.querySelectorAll(".shell-nav-icon").forEach((el) => {
-      const item = el.closest("[data-icon]");
-      el.innerHTML = ClinIcons.get(item ? item.dataset.icon : "help", 18);
+    frame.querySelectorAll(".shell-tile").forEach((el) => {
+      el.querySelector(".shell-tile-icon").outerHTML = ClinIcons.get(el.dataset.icon, 28);
     });
-    frame.querySelector(".shell-hamburger .shell-nav-icon").innerHTML = ClinIcons.get("menu", 18);
-    frame.querySelector(".shell-nav-chevron").innerHTML = ClinIcons.get("chevron-down", 14);
   }
-
-  // ---- interactions ---------------------------------------------------
-  const sidebar = document.getElementById("shell-sidebar");
-  const backdrop = document.getElementById("shell-backdrop");
-  const hamburger = document.getElementById("shell-hamburger");
-  const SIDEBAR_KEY = "clincog_sidebar";
-
-  let drawerScrollY = 0;
-  function isMobile() { return window.matchMedia("(max-width: 1023px)").matches; }
-
-  function openDrawer() {
-    drawerScrollY = window.scrollY;
-    sidebar.classList.add("open");
-    backdrop.classList.add("open");
-    document.body.style.position = "fixed";
-    document.body.style.top = `-${drawerScrollY}px`;
-    document.body.style.left = "0";
-    document.body.style.right = "0";
-    document.body.style.width = "100%";
-  }
-  function closeDrawer() {
-    sidebar.classList.remove("open");
-    backdrop.classList.remove("open");
-    document.body.style.position = "";
-    document.body.style.top = "";
-    document.body.style.left = "";
-    document.body.style.right = "";
-    document.body.style.width = "";
-    window.scrollTo({ top: drawerScrollY, left: 0, behavior: "instant" });
-  }
-
-  // theme-init.js already resolved this in <head> and shell.css painted the
-  // boot band at that width. Read its answer back rather than recomputing,
-  // so the real sidebar can never disagree with what was already on screen.
-  if (document.documentElement.getAttribute("data-shell-sidebar") === "collapsed") {
-    frame.classList.add("shell-collapsed");
-  } else if (cfg.autoCollapse && !isMobile()) {
-    frame.classList.add("shell-collapsed");
-  } else if (localStorage.getItem(SIDEBAR_KEY) === "collapsed" && !isMobile()) {
-    frame.classList.add("shell-collapsed");
-  }
-
-  // Hand over from the boot layout to the assembled chrome. Everything is
-  // in place by this point, so the boot rules can switch off with nothing
-  // left to move.
   document.documentElement.classList.add("shell-ready");
 
-  hamburger.addEventListener("click", () => {
-    if (isMobile()) {
-      sidebar.classList.contains("open") ? closeDrawer() : openDrawer();
-    } else {
-      const collapsed = frame.classList.toggle("shell-collapsed");
-      document.documentElement.setAttribute("data-shell-sidebar", collapsed ? "collapsed" : "open");
-      // On conceptualization/evaluation pages, the collapse is enforced
-      // per-page, not a real preference - toggling there for the current
-      // session shouldn't overwrite what the user actually wants on
-      // every other page (like the dashboard).
-      if (!cfg.autoCollapse) {
-        localStorage.setItem(SIDEBAR_KEY, collapsed ? "collapsed" : "open");
-      }
-    }
+  // ---- the two menus ------------------------------------------------------
+  const openers = [...frame.querySelectorAll("[data-menu]")];
+  const menuOf = (b) => document.getElementById("shell-menu-" + b.dataset.menu);
+  function toggle(b, on) {
+    openers.forEach((o) => {
+      const show = o === b && on;
+      o.setAttribute("aria-expanded", String(show));
+      menuOf(o).hidden = !show;
+    });
+  }
+  openers.forEach((b) => b.addEventListener("click", () => {
+    const on = b.getAttribute("aria-expanded") !== "true";
+    toggle(b, on);
+    if (on) menuOf(b).querySelector("a").focus();
+  }));
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".shell-menu, [data-menu]")) toggle(null, false);
   });
-  backdrop.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const b = openers.find((o) => o.getAttribute("aria-expanded") === "true");
+    if (b) { toggle(b, false); b.focus(); }
+  });
 
-  const casesToggle = document.getElementById("shell-cases-toggle");
-  const caseList = document.getElementById("shell-case-list");
-  if (cfg.activeNav === "cases" || cfg.activeCaseId) caseList.classList.add("open");
-  casesToggle.addEventListener("click", () => {
-    // In the collapsed rail the case list is hidden, so a click used to do
-    // nothing at all. Open the rail first (for this page only - it is not
-    // saved as a preference), then show the list.
-    if (!isMobile() && frame.classList.contains("shell-collapsed")) {
-      frame.classList.remove("shell-collapsed");
-      document.documentElement.setAttribute("data-shell-sidebar", "open");
-      caseList.classList.add("open");
-      return;
-    }
-    caseList.classList.toggle("open");
-  });
+  // The evaluation pages hold the report as their last step; studio-eval.js
+  // calls this when the step changes so the right button is lit.
+  window.ClinShell = {
+    setActive(key) {
+      frame.querySelectorAll(".shell-tile[data-tile]").forEach((t) => {
+        const on = t.dataset.tile === key;
+        t.classList.toggle("active", on);
+        if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
+      });
+    },
+  };
 })();

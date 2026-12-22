@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" data-shell-autocollapse>
+<html lang="en" data-studio-page="talk">
 <head>
 <meta charset="UTF-8" />
 <meta name="color-scheme" content="light dark">
 <script src="/theme-init.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ClinCog - Conceptualize</title>
+<title>ClinCog - Talk with Jordan</title>
 <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ClinCog">
@@ -17,7 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/favicon-180.png">
 
-<link rel="preload" as="script" href="/shell.js?v=2">
+<link rel="preload" as="script" href="/shell.js?v=3">
 <link rel="preload" as="style" href="/shell.css">
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/components.css">
@@ -25,101 +25,54 @@
 <script>
   if (!localStorage.getItem("clincog_name")) { location.replace("/"); }
 </script>
-<style>
-  /* Prose-heavy page: narrow the column so running text fills its box
-     instead of stopping short inside a wide one. */
-  :root { --shell-content-max: 940px; }
-
-  .chat-page-intro { font-size: var(--text-sm); color: var(--text-secondary); margin: 0 0 var(--sp-5); font-style: italic; }
-  .chat-card { display: flex; flex-direction: column; height: 680px; margin-bottom: var(--sp-3); position: relative; }
-  .chat-card .chat-scroll { flex: 1; }
-  .chat-fullscreen-btn {
-    position: absolute; top: 10px; right: 10px; z-index: 5;
-    width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;
-    border: none; border-radius: var(--radius-md); background: var(--bg-surface-alt);
-    color: var(--text-secondary); cursor: pointer;
-    transition: background var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard);
-  }
-  .chat-fullscreen-btn:hover { background: var(--border); color: var(--text-primary); }
-  .chat-card.is-fullscreen {
-    position: fixed; inset: 16px; z-index: 1000; height: auto; width: auto;
-    box-shadow: var(--shadow-lg); margin-bottom: 0;
-  }
-  .chat-fullscreen-backdrop { display: none; }
-  .chat-fullscreen-backdrop.on { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 999; }
-</style>
+<link rel="stylesheet" href="/studio.css">
 </head>
 <body>
 
 <div id="shell-content">
-
-  <div style="margin-bottom:var(--sp-5);">
-    <span class="text-eyebrow">Week 4 · Substance use · Conceptualization</span>
-    <h2 class="text-page-title" style="margin-top:4px;">Jordan, 25</h2>
-  </div>
-
-<details class="content-note" role="note" style="background:var(--bg-surface-alt);padding:10px 16px;border-radius:var(--radius-md);margin:0 0 8px;font-size:var(--text-sm);line-height:1.6;"><summary style="cursor:pointer;list-style:none;"><strong>Content note: alcohol dependence.</strong> <span class="text-link">More</span></summary><p style="margin:8px 0 0;">This case describes alcohol dependence, including withdrawal, drinking in the morning and driving after drinking. If this is difficult material for you right now, you can pause and come back later, or speak to your instructor.</p></details>
-    <div class="card" style="margin-bottom:var(--sp-4);">
-    <div class="card-body">
-      <strong>Case summary:</strong> <span id="case-summary">Jordan is a 25-year-old software engineer. He refers himself after a formal performance review in which his manager noted missed deadlines, late starts and a clear drop in the quality of his work over the past six months. He works from home most days. He is articulate and friendly but plays the problem down: “Everyone in my job drinks to unwind. I just need to dial it back a little.” He rates his motivation to change at five out of ten.</span>
-      <details class="case-full" style="margin-top:var(--sp-3);">
-        <summary style="cursor:pointer;font-weight:600;font-size:var(--text-sm);">Read the full vignette</summary>
-        <div id="case-full" style="margin-top:var(--sp-3);"></div>
-      </details>
+  <section class="st-room" id="st-room" aria-label="Interview with Jordan">
+    <div class="st-who" style="--c:var(--domain-substance-soft);--c-ink:var(--domain-substance-ink)">
+      <div class="st-who-text">
+        <h1>Jordan, 25</h1>
+        <p class="st-who-summary" id="case-summary">Jordan is a 25-year-old software engineer. He refers himself after a formal performance review in which his manager noted missed deadlines, late starts and a clear drop in the quality of his work over the past six months. He works from home most days. He is articulate and friendly but plays the problem down: “Everyone in my job drinks to unwind. I just need to dial it back a little.” He rates his motivation to change at five out of ten.</p>
+        <button type="button" class="st-who-btn" id="case-open">Read the full case</button>
+        <details class="content-note" role="note" style="background:var(--bg-surface-alt);padding:10px 16px;border-radius:var(--radius-md);margin:0 0 8px;font-size:var(--text-sm);line-height:1.6;"><summary style="cursor:pointer;list-style:none;"><strong>Content note: alcohol dependence.</strong> <span class="text-link">More</span></summary><p style="margin:8px 0 0;">This case describes alcohol dependence, including withdrawal, drinking in the morning and driving after drinking. If this is difficult material for you right now, you can pause and come back later, or speak to your instructor.</p></details>
+      </div>
+      <div class="st-who-art" data-portrait="addiction" data-size="400" data-bare data-decorative></div>
     </div>
-  </div>
 
-  <p class="chat-page-intro">
-    Talk to Jordan directly, as if conducting a clinical interview. Ask about
-    pattern of use, withdrawal, functional impact, and anything relevant to
-    a diagnostic conceptualization. Jordan can only tell you what's
-    documented in his case - up to 20 exchanges.
-  </p>
-
-  <div class="chat-fullscreen-backdrop" id="chat-fullscreen-backdrop" onclick="toggleChatFullscreen()"></div>
-  <div class="card chat-card" id="chat-card">
-    <button type="button" class="chat-fullscreen-btn" id="chat-fullscreen-btn" onclick="toggleChatFullscreen()" aria-label="Toggle fullscreen">
-      <svg id="chat-fullscreen-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6 2H2v4M10 2h4v4M2 10v4h4M14 10v4h-4"/>
-      </svg>
-    </button>
-    <div id="chat" class="chat-scroll"></div>
-    <form id="chat-form" class="chat-composer">
-      <input id="chat-input" type="text" placeholder="e.g. Can you tell me what's been happening lately?" autocomplete="off" />
-      <button type="submit" id="chat-send" class="btn btn-primary">Ask</button>
-    </form>
-  </div>
-  <div id="chat-status" class="text-secondary" style="font-size:var(--text-sm);margin-bottom:var(--sp-3);"></div>
-
+    <div class="st-talk" id="chat-card">
+      <div class="st-talk-top">
+        <button type="button" class="st-icon-btn" id="chat-fullscreen-btn" aria-label="Show only the conversation" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M2 10v4h4M14 10v4h-4"/></svg></button>
+        <button type="button" class="btn btn-primary" id="st-ready">Choose a diagnosis</button>
+      </div>
+      <div id="chat" class="chat-scroll"></div>
+      <div class="st-ask">
+        <form id="chat-form" class="chat-composer">
+          <label class="sr-only" for="chat-input">Your question for Jordan</label>
+          <input id="chat-input" type="text" placeholder="e.g. Can you tell me what's been happening lately?" autocomplete="off" />
+          <button type="submit" id="chat-send" class="btn">Ask</button>
+        </form>
+        <div id="chat-status" role="status" class="text-secondary"></div>
+      </div>
+    </div>
+  </section>
+  <section class="st-next" id="st-next"></section>
 </div>
 
-<script>window.CLINCOG_SHELL = { autoCollapse: true, activeCaseId: "addiction", breadcrumb: [{ label: "Dashboard", href: "/dashboard.html" }, { label: "Cases", href: "/dashboard.html" }, { label: "Jordan", href: "/addiction-chat.html" }, { label: "Conceptualization" }] };</script>
+<dialog class="st-dialog" id="case-dialog" aria-labelledby="case-dialog-h">
+  <div class="st-dialog-head"><h2 id="case-dialog-h">Jordan’s case</h2><button type="button" class="btn btn-secondary btn-sm" id="case-close">Close</button></div>
+  <div class="st-dialog-body"><p>Talk to Jordan directly, as if conducting a clinical interview. Ask about pattern of use, withdrawal, functional impact, and anything relevant to a diagnostic conceptualization. Jordan can only tell you what's documented in his case - up to 20 exchanges.</p><div id="case-full"></div></div>
+</dialog>
+
+<script>window.CLINCOG_SHELL = { activeCaseId: "addiction", breadcrumb: [{ label: "Patients", href: "/dashboard.html" }, { label: "Jordan" }] };</script>
 <script src="/storage.js"></script>
 <script src="/icons.js"></script>
-<script src="/shell.js?v=2"></script>
+<script src="/portraits.js"></script>
+<script src="/shell.js?v=3"></script>
 <script src="/chat.js" data-module="addiction" data-patient-name="Jordan"></script>
 <script src="/icd-select.js" data-module="addiction" data-eval-href="/addiction-eval.html"></script>
-<script src="/reveal.js"></script>
+<script src="/studio-talk.js"></script>
 <script src="/a11y.js"></script>
-<script>
-function toggleChatFullscreen() {
-  const card = document.getElementById('chat-card');
-  const backdrop = document.getElementById('chat-fullscreen-backdrop');
-  const icon = document.getElementById('chat-fullscreen-icon');
-  const isFs = card.classList.toggle('is-fullscreen');
-  backdrop.classList.toggle('on', isFs);
-  document.body.style.overflow = isFs ? 'hidden' : '';
-  icon.innerHTML = isFs
-    ? '<path d="M3 6V3h3M13 6V3h-3M3 10v3h3M13 10v3h-3"/>'
-    : '<path d="M6 2H2v4M10 2h4v4M2 10v4h4M14 10v4h-4"/>';
-  const chatScroll = document.getElementById('chat');
-  if (chatScroll) chatScroll.scrollTop = chatScroll.scrollHeight;
-}
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && document.getElementById('chat-card')?.classList.contains('is-fullscreen')) {
-    toggleChatFullscreen();
-  }
-});
-</script>
 </body>
 </html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-studio-page="library">
+<head>
+<meta charset="UTF-8" />
+<meta name="color-scheme" content="light dark">
+<script src="/theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ClinCog - Library</title>
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ClinCog">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/favicon-180.png">
+
+<link rel="preload" as="script" href="/shell.js?v=3">
+<link rel="preload" as="style" href="/shell.css">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/components.css">
+<link rel="stylesheet" href="/shell.css">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+
+<div id="shell-content">
+  <header class="st-top">
+    <h1>Library</h1>
+    <form class="st-search" role="search" id="lib-form"><label class="sr-only" for="lib-q">Search the library</label><input id="lib-q" type="search" placeholder="Search a word, a task or a model" autocomplete="off" /></form>
+  </header>
+  <p class="sr-only" id="lib-status" role="status"></p>
+  <ul class="st-results" id="lib-results"></ul>
+
+  <div class="st-blocks">
+    <a class="st-block st-tile is-sun" href="/icd-glossary.html"><h2>Words</h2><p>46 terms with their ICD-11 definition</p><p class="st-tile-aa" aria-hidden="true">Aa</p></a>
+    <a class="st-block st-tile is-grey" href="/cognitive-tests.html"><h2>Tasks</h2><p>Six cognitive tasks you can try yourself</p>
+      <svg aria-hidden="true" viewBox="0 0 300 120"><path d="M30 95 100 30l70 55 90-60" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/><g fill="#fff"><circle cx="30" cy="95" r="24"/><circle cx="100" cy="30" r="24"/><circle cx="170" cy="85" r="24"/><circle cx="262" cy="26" r="24"/></g><g font-family="Outfit,sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#1d1d1f"><text x="30" y="103">1</text><text x="100" y="38">2</text><text x="170" y="93">3</text><text x="262" y="34">4</text></g></svg></a>
+    <a class="st-block st-tile is-grey" href="/transdiagnostic.html"><h2>Models</h2><p>HiTOP, RDoC and clinical staging</p>
+      <svg aria-hidden="true" viewBox="0 0 300 120" fill="currentColor"><rect x="110" y="4" width="80" height="32" rx="10"/><rect x="60" y="44" width="80" height="32" rx="10"/><rect x="160" y="44" width="80" height="32" rx="10"/><rect x="10" y="84" width="80" height="32" rx="10"/><rect x="110" y="84" width="80" height="32" rx="10"/><rect x="210" y="84" width="80" height="32" rx="10"/></svg></a>
+    <a class="st-block st-tile is-ink" href="/cddr-guide.html"><h2>Criteria</h2><p>What the CDDR is, and a live search of ICD-11</p>
+      <svg aria-hidden="true" viewBox="0 0 300 120" fill="none" stroke="#ffc933" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 26 12 12 22-26M14 66l12 12 22-26M14 106l12 12 22-26" transform="translate(0 -6)"/><path d="M80 20h200M80 60h150M80 100h180" stroke="#fff"/></svg></a>
+  <section class="st-panel st-word" aria-labelledby="word-h">
+    <div><p style="color:var(--text-secondary)">A word from the cases</p><h2 id="word-h">Anhedonia</h2><p style="font-size:21px">An inability to experience pleasure from normally pleasurable activities.</p></div>
+    <div class="st-word-case"><span data-portrait="depression" data-size="92" data-decorative></span><p>Books and running, which he used to love, “feel like nothing now”.</p></div>
+  </section>
+  </div>
+</div>
+
+<script>window.CLINCOG_SHELL = { library: true, breadcrumb: [{ label: "Library" }] };</script>
+<script src="/storage.js"></script>
+<script src="/icons.js"></script>
+<script src="/portraits.js"></script>
+<script src="/shell.js?v=3"></script>
+<script src="/a11y.js"></script>
+<script>
+(function () {
+  // The other reference pages. The 46 glossary terms are read from the
+  // glossary itself, so the WHO wording lives in one place only.
+  const PAGES = [
+    ["ICD-11 glossary", "46 terms from the CDDR and ICD-11", "/icd-glossary.html", "words terms definitions"],
+    ["CDDR criteria guide", "What the CDDR is, and a live ICD-11 search", "/cddr-guide.html", "criteria diagnosis requirements who icd"],
+    ["MATRICS Consensus Cognitive Battery", "Task, Dennis: Trail Making A and Letter–Number Span", "/cognitive-matrics.html", "trail making letter number span working memory psychosis"],
+    ["CANTAB", "Task, Darren: spatial working memory and planning", "/cognitive-cantab.html", "swm stockings of cambridge planning depression"],
+    ["Dot-probe task", "Task, Alex: attention towards threat", "/cognitive-dot-probe.html", "attentional bias anxiety reaction time"],
+    ["Stop-signal task", "Task, Jordan: response inhibition", "/cognitive-stop-signal.html", "ssrt inhibition impulse"],
+    ["Alcohol Purchase Task", "Task, Jordan: demand for alcohol", "/cognitive-apt.html", "behavioural economics breakpoint intensity"],
+    ["Build your own task", "Open platforms for programming a task", "/cognitive-build-your-own.html", "psytoolkit jspsych"],
+    ["HiTOP", "Model: a hierarchy built from how symptoms co-occur", "/transdiagnostic-hitop.html", "dimensional spectra internalizing"],
+    ["RDoC", "Model: domains of functioning and units of analysis", "/transdiagnostic-rdoc.html", "nimh mechanisms"],
+    ["Clinical staging", "Model: where a person is along a course", "/transdiagnostic-staging.html", "stage prodrome"],
+  ].map(([t, d, h, k]) => ({ t, d, h, k: (t + " " + d + " " + k).toLowerCase() }));
+  let terms = null;
+  const load = () => terms || (terms = fetch("/icd-glossary.html").then((r) => (r.ok ? r.text() : "")).then((html) =>
+    [...new DOMParser().parseFromString(html, "text/html").querySelectorAll(".gl-term")].map((e) => {
+      const t = e.querySelector(".gl-term-name").textContent.trim(), d = e.querySelector(".gl-term-def").textContent.trim();
+      return { t, d, h: "/icd-glossary.html?q=" + encodeURIComponent(t), k: (t + " " + d).toLowerCase() };
+    })).catch(() => []));
+  const q = document.getElementById("lib-q"), out = document.getElementById("lib-results"), say = document.getElementById("lib-status");
+  let run = 0;
+  async function search() {
+    const w = q.value.trim().toLowerCase(), me = ++run;
+    if (w.length < 2) { out.textContent = ""; say.textContent = ""; return; }
+    const all = PAGES.concat(await load());
+    if (me !== run) return;
+    const rank = (x) => (x.t.toLowerCase().startsWith(w) ? 0 : x.t.toLowerCase().includes(w) ? 1 : 2);
+    const hits = all.filter((x) => x.k.includes(w)).sort((a, b) => rank(a) - rank(b)).slice(0, 8);
+    out.textContent = "";
+    hits.forEach((x) => {
+      const li = document.createElement("li"), a = document.createElement("a"), b = document.createElement("strong"), s = document.createElement("span");
+      a.href = x.h; b.textContent = x.t; s.textContent = x.d.length > 150 ? x.d.slice(0, 147) + "…" : x.d;
+      a.append(b, s); li.append(a); out.append(li);
+    });
+    if (!hits.length) { const li = document.createElement("li"); li.textContent = "Nothing found for “" + q.value.trim() + "”. Try a shorter word."; out.append(li); }
+    say.textContent = hits.length + (hits.length === 1 ? " result" : " results");
+  }
+  q.addEventListener("input", search);
+  q.addEventListener("focus", load, { once: true });
+  document.getElementById("lib-form").addEventListener("submit", (e) => { e.preventDefault(); const a = out.querySelector("a"); if (a) a.focus(); });
+})();
+</script>
+</body>
+</html>

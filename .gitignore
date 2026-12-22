@@ -1,4 +1,10 @@
+# Keys. Never commit these.
 .dev.vars
+.dev.vars.*
+.env
+.env.*
+*.pem
+*.key
 # Licensed content that must never be published. The SPIN is used under a
 # written licence that restricts it to one password-protected instance; its items are supplied to the Worker as a secret and must not
 # be committed. See the "Restricted instruments" section of SELF_HOSTING.md.

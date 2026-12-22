@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-shell-autocollapse>
+<html lang="en" data-studio-page="assess">
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
@@ -8,7 +8,7 @@
 <title>ClinCog - Evaluate</title>
 <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17191c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#18181b" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ClinCog">
@@ -19,7 +19,7 @@
 
 
 <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
-<link rel="preload" as="script" href="/shell.js?v=2">
+<link rel="preload" as="script" href="/shell.js?v=3">
 <link rel="preload" as="style" href="/shell.css">
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/components.css">
@@ -55,7 +55,7 @@
   --shadow-lg:0 12px 32px oklch(0.2 0.01 80/0.12);
   --radius-sm:0.375rem;--radius-md:0.5rem;--radius-lg:0.75rem;--radius-xl:1rem;--radius-full:9999px;
   --transition-interactive:180ms cubic-bezier(0.16,1,0.3,1);
-  --font-body:'Inter','Helvetica Neue',sans-serif;
+  --font-body:var(--font-sans);
   --font-display:var(--font-sans);
   --text-xs:clamp(0.75rem,0.7rem + 0.25vw,0.875rem);
   --text-sm:clamp(0.875rem,0.8rem + 0.35vw,1rem);
@@ -221,8 +221,8 @@ body.mobile-mode .sst-kbd-hint{display:none;}
 .tool-section-icon.gold svg{color:var(--color-gold);}
 .tool-section-icon.green{background:var(--color-success-highlight);}
 .tool-section-icon.green svg{color:var(--color-success);}
-.tool-section-icon.purple{background:var(--color-error-highlight);}
-.tool-section-icon.purple svg{color:var(--color-error);}
+.tool-section-icon.purple{background:var(--color-primary-highlight);}
+.tool-section-icon.purple svg{color:var(--color-primary);}
 .tool-section-title{font-size:var(--text-lg);font-weight:600;}
 .tool-section-sub{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:2px;}
 
@@ -1004,6 +1004,8 @@ textarea.interp::placeholder,
 </script>
 <link rel="stylesheet" href="/alpha-eval.css">
 <style>:root { --case: var(--domain-substance); --case-soft: var(--domain-substance-soft); --case-ink: var(--domain-substance-ink); --case-line: var(--domain-substance-line); --case-tint: var(--domain-substance-tint);  --print-case-soft: #ebe6dd; --print-case-ink: #816729; --print-case-line: #816729; --print-case-tint: #ebe6dd; }</style>
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/studio-eval.css">
 </head>
 <body>
 <script>
@@ -1417,11 +1419,12 @@ textarea.interp::placeholder,
 </main>
 </div>
 
-<script>window.CLINCOG_SHELL = { autoCollapse: true, activeCaseId: "addiction", breadcrumb: [{ label: "Dashboard", href: "/dashboard.html" }, { label: "Cases", href: "/dashboard.html" }, { label: "Jordan", href: "/addiction-chat.html" }, { label: "Evaluation" }] };</script>
+<script>window.CLINCOG_SHELL = { autoCollapse: true, activeCaseId: "addiction", breadcrumb: [{ label: "Patients", href: "/dashboard.html" }, { label: "Jordan", href: "/addiction-chat.html" }, { label: "Evaluation" }] };</script>
 <script src="/storage.js"></script>
 <script src="/norms.js"></script>
 <script src="/icons.js"></script>
-<script src="/shell.js?v=2"></script>
+<script src="/portraits.js"></script>
+<script src="/shell.js?v=3"></script>
 <script src="/toast.js"></script>
 <script src="/a11y.js"></script>
 <script>
@@ -3037,10 +3040,10 @@ function getTheme() {
     text: dark ? '#fafafb' : '#17191c',
     muted: dark ? '#979799' : '#777b86',
     grid: dark ? '#2b2b2b' : '#e8e8e8',
-    primary: dark ? '#ebe6dd' : '#816729',
+    primary: dark ? '#fafafb' : '#1d1d1f',
     blue: dark ? '#a3a6af' : '#4d4d4d',
     error: dark ? '#fbe1d1' : '#5d2a1a',
-    gold: dark ? '#ebe6dd' : '#816729',
+    gold: dark ? '#ffc933' : '#5d5f68',
     success: dark ? '#fafafb' : '#17191c'
   };
 }
@@ -3273,5 +3276,6 @@ initHelperFab();
 })();
 </script>
 
+<script src="/studio-eval.js"></script>
 </body>
 </html>

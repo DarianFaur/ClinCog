@@ -1,4 +1,7 @@
-# ClinCog
+# ClinCog, Studio build
+
+> A separate copy with a new design. How to try it, go back, or make it the
+> live site: [STUDIO.md](./STUDIO.md). Design guide: [DESIGN.md](./DESIGN.md).
 
 A teaching platform for clinical psychology and psychopathology courses.
 Students work through the same clinical case three times, through three
@@ -138,10 +141,12 @@ worker.js             the entire backend: routing, access gates, model calls,
 wrangler.toml         Cloudflare Worker configuration (routes, rate limiters,
                       Durable Objects, vars)
 SELF_HOSTING.md       step-by-step deployment guide for a new instance
-DESIGN.md             the design system ("Paper & Ink")
+DESIGN.md             the design system (Studio)
+STUDIO.md             this copy: trying it, going back, going live
 public/
   index.html          name-entry gate
   dashboard.html      student's term overview
+  library.html        search and the way into every reference page
   progress.html       progress, backup and restore
   {case}-chat.html    conceptualization pages (×4)
   {case}-eval.html    evaluation pages (×4)
@@ -159,15 +164,19 @@ public/
                       shared by the settings pages
   tokens.css, components.css, shell.css, alpha-eval.css, report.css
                       design tokens and shared styles
+  studio.css          the Studio look, last stylesheet on every page
+  studio-eval.*       one question at a time on the evaluation pages
+  studio-talk.js      the interview page around the chat
+  portraits.js        the four drawn patients
   storage.js          all client-side state (localStorage) lives here
-  shell.js            sidebar and top bar shared by every page
+  shell.js            the menu strip shared by every page
   chat.js             shared conceptualization chat logic
   eval-focus.js       the "active postcard" rhythm on the evaluation pages
   eval-memory.js      keeps a student's answers across visits
   charts.js, norms.js severity bars, distribution panels, reference norms
   icd-select.js       ICD-11 diagnosis search widget
   a11y.js, theme-init.js, icons.js, toast.js, reveal.js, try-tasks.js
-  fonts/              self-hosted Inter, Newsreader and DM Mono
+  fonts/              self-hosted Outfit (and the earlier Inter, Newsreader, DM Mono)
 ```
 
 ## Required secrets (for the live three-tier deployment)
